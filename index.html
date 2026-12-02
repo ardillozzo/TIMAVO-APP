@@ -110,7 +110,7 @@ main{padding:20px max(16px,env(safe-area-inset-right)) calc(110px + var(--nlb,0p
 .arr.l{left:8px}.arr.r{right:8px}
 .badge{position:absolute;left:10px;top:10px;background:var(--onY);color:#fff;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px}
 .badge.a{background:var(--y);color:var(--onY)}
-.ref{position:absolute;left:10px;bottom:10px;background:rgb(0 0 0/.55);color:#fff;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}
+.ref{position:absolute;left:10px;bottom:10px;background:#fcc800;color:#17150f;font-size:14px;font-weight:800;padding:4px 10px;border-radius:8px;letter-spacing:.01em;box-shadow:0 2px 8px rgb(0 0 0/.3);font-variant-numeric:tabular-nums}
 .fav{position:absolute;right:8px;top:6px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}
 .fav svg{width:28px;height:28px;filter:drop-shadow(0 1px 2px rgb(0 0 0/.4))}
 .fav path{fill:rgb(0 0 0/.25);stroke:#fff;stroke-width:2}
@@ -366,6 +366,10 @@ dialog.sheet{position:fixed}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}.ic{transition:none}}
 </style>
 <style id="x-css">
+/* riferimento ben visibile */
+.refbig{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#fcc800;color:#17150f;border:0;border-radius:10px;padding:6px 12px;font:800 17px Archivo,sans-serif;font-stretch:108%;letter-spacing:.01em;cursor:pointer;font-variant-numeric:tabular-nums}
+.refbig:active{transform:scale(.97)}
+.mi .mref{display:inline-block;width:max-content;background:#fcc800;color:#17150f!important;font-weight:800;font-size:12.5px!important;border-radius:6px;padding:1px 7px;margin:2px 0}
 /* lingua */
 .lng{position:relative}
 .lngb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid var(--onY);background:transparent;color:var(--onY);font-weight:800;cursor:pointer;font-size:14px}
@@ -917,7 +921,8 @@ function openD(id,push=true){
    ${gn>1?(GU?`<div class="thumbs">${GU.map((u,i)=>`<button data-t="${i}" aria-current="${i===0}" aria-label="Foto ${i+1}"><img src="${esc(u.replace(/\.jpg$/,"_tn.jpg"))}" loading="lazy" alt=""></button>`).join("")}</div>`:`<div class="thumbs" data-l="${esc(o.id)}">${o.fs.map((_,i)=>`<button data-t="${i}" aria-current="${i===0}" aria-label="Foto ${i+1}"><img data-k="${i}" alt=""></button>`).join("")}</div>`):""}
    <div class="sBody"><div>
      ${priceHTML(o)}<h2 style="margin-top:6px">${esc(o.tipo)} ${o.opz==="A"?"in affitto":"in vendita"}</h2>
-     <p class="where" style="margin-top:4px">${esc(o.com)}${o.zona?" · "+esc(o.zona):""} · Rif. ${esc(o.ref)}</p>
+     <p class="where" style="margin-top:4px">${esc(o.com)}${o.zona?" · "+esc(o.zona):""}</p>
+     <button type="button" class="refbig" id="sRef" title="Copia il riferimento"><span>Rif. ${esc(o.ref)}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
      <dl class="kv">${kv}</dl>
      <h3 style="margin-bottom:8px">Descrizione</h3><p class="desc">${esc(o.desc||"Descrizione disponibile in agenzia.")}</p>
      ${o.opz==="V"&&o.pv?mutuoHTML(o):""}
@@ -935,7 +940,7 @@ function openD(id,push=true){
   const goFull=()=>{const i=s?Math.round(s.scrollLeft/s.clientWidth):0;(GU?Promise.resolve(GU):load(o)).then(us=>{if(us&&us.length)lbOpen(us,i,o.tipo+" a "+o.loc,s)})};
   if(s)s.addEventListener("click",e=>{if(e.target.closest("img"))goFull()});if($("gFull"))$("gFull").onclick=goFull;
   $("sIn").querySelectorAll("[data-l]").forEach(fill);
-  $("sX").onclick=closeD;$("sVisit").onclick=()=>visitOpen(o,ufficio);if(o.opz==="V"&&o.pv)mutuoInit();
+  $("sX").onclick=closeD;$("sRef").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(o.ref):Promise.reject()).then(()=>toast("Riferimento copiato: "+o.ref),()=>{})};$("sVisit").onclick=()=>visitOpen(o,ufficio);if(o.opz==="V"&&o.pv)mutuoInit();
   $("sIn").querySelector(".fav").onclick=e=>onGridClick({target:e.currentTarget,stopPropagation(){}});
   $("sShare").onclick=$("sShare2").onclick=()=>shareListing(o);
   if($("sMap"))$("sMap").onclick=()=>{closeD();location.hash="mappa";setTimeout(()=>focusMap(o),350)};
@@ -1125,7 +1130,7 @@ function drawPins(){
   });
   mfCount();
 }
-function miHTML(o){return `<button class="mi${o===sel?" on":""}" data-mid="${esc(o.id)}"><div class="tn" ${o.nf?`data-l="${esc(o.id)}"`:""}>${o.nf?'<img data-k="0" alt="">':""}</div><div><b>${esc(o.pv?o.price:(o.price||"Prezzo su richiesta"))}</b><span>${esc(o.tipo)}</span><span>${esc(o.com)}${o.zona?" · "+esc(o.zona):""}</span><span>${o.mq?o.mq+" m²":""}${o.cam?" · "+esc(o.car.Camere)+" cam.":""}</span></div></button>`}
+function miHTML(o){return `<button class="mi${o===sel?" on":""}" data-mid="${esc(o.id)}"><div class="tn" ${o.nf?`data-l="${esc(o.id)}"`:""}>${o.nf?'<img data-k="0" alt="">':""}</div><div><b>${esc(o.pv?o.price:(o.price||"Prezzo su richiesta"))}</b><span class="mref">Rif. ${esc(o.ref)}</span><span>${esc(o.tipo)}</span><span>${esc(o.com)}${o.zona?" · "+esc(o.zona):""}</span><span>${o.mq?o.mq+" m²":""}${o.cam?" · "+esc(o.car.Camere)+" cam.":""}</span></div></button>`}
 function renderList(arr,title,sub){
   $("mTitle").textContent=title;$("mSub").textContent=sub;
   $("mList").innerHTML=arr.length?arr.slice(0,80).map(miHTML).join(""):'<p style="padding:16px;color:var(--soft)">Nessun immobile in quest\'area. Allarga la mappa o cambia i filtri.</p>';

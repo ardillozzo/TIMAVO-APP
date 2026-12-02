@@ -313,6 +313,7 @@ const D = {
 "Condividi questo immobile": ["Share this property", "Diese Immobilie teilen"],
 "Link dell'immobile": ["Property link", "Link zur Immobilie"],
 "Copia link": ["Copy link", "Link kopieren"],
+"Copia il riferimento": ["Copy the reference", "Referenz kopieren"],
 "Copiato ✓": ["Copied ✓", "Kopiert ✓"],
 // mutuo
 "Calcola la rata del mutuo": ["Mortgage calculator", "Finanzierungsrechner"],
@@ -428,6 +429,7 @@ const R = [
   [/^interessi totali circa (€ [\d.]+)$/, m => [`total interest about ${m[1]}`, `Zinsen insgesamt ca. ${m[1]}`]],
   [/^Stai finanziando il (\d+)% del prezzo: oltre l'80% le banche chiedono di solito garanzie aggiuntive\.$/, m => [`You are financing ${m[1]}% of the price: above 80% banks usually ask for extra guarantees.`, `Sie finanzieren ${m[1]} % des Preises: Über 80 % verlangen Banken meist zusätzliche Sicherheiten.`]],
   [/^(\d+) di (\d+)$/, m => [`${m[1]} of ${m[2]}`, `${m[1]} von ${m[2]}`]],
+  [/^Riferimento copiato: (.+)$/, m => [`Reference copied: ${m[1]}`, `Referenz kopiert: ${m[1]}`]],
   [/^Foto (\d+)$/, m => [`Photo ${m[1]}`, `Foto ${m[1]}`]],
   [/^Rif\. (.+)$/, m => [`Ref. ${m[1]}`, `Ref. ${m[1]}`]],
   [/^Chiama (.+)$/, m => [`Call ${m[1]}`, `${m[1]} anrufen`]],
