@@ -23,7 +23,7 @@ export default async (req: Request, _context: Context) => {
       const h = await r.text();
       const pageTitle = (h.match(/<title>([^<]*)<\/title>/i) || [])[1] || "";
       const price = txt((h.match(/class="z-price"[^>]*>([\s\S]*?)<\//i) || [])[1] || "");
-      const ref = txt((h.match(/Rif\.\s*([^<\n]+)/i) || [])[1] || "");
+      const ref = ((h.match(/Rif\.\s*([A-Za-z0-9][A-Za-z0-9\/\-]*)/) || [])[1] || "").trim();
       const foto = (h.match(/public\/cache\/[A-Z0-9]+\.jpg/) || [])[0];
       const clean = txt(pageTitle.replace(/^Immobiliare Timavo\s*-\s*/i, ""));
       if (clean) title = clean.charAt(0).toUpperCase() + clean.slice(1);
