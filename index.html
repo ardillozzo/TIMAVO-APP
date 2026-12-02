@@ -432,6 +432,7 @@ dialog.sheet{position:fixed}
 dialog.vis{border:0;border-radius:22px;padding:0;width:min(560px,96vw);max-height:92dvh;background:var(--card);color:var(--ink)}
 dialog.vis::backdrop{background:rgb(15 14 12/.6);backdrop-filter:blur(3px)}
 .visIn{padding:20px;overflow:auto;max-height:92dvh;display:flex;flex-direction:column;gap:14px}
+.visIn>*{flex-shrink:0}
 .visIn h2{font-size:22px;padding-right:44px}
 .visIn .sub{color:var(--soft);font-size:14px;margin-top:-8px}
 .visX{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);cursor:pointer;font-size:16px}
@@ -470,7 +471,7 @@ dialog.lb::backdrop{background:#000}
 .lbTop button{width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.16);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(6px)}
 .lbA{position:absolute;z-index:3;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;border:0;background:rgb(255 255 255/.16);color:#fff;font-size:30px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
 .lbA.l{left:14px}.lbA.r{right:14px}
-.lbHint{position:absolute;z-index:3;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;font-size:13px;color:rgb(255 255 255/.75);background:rgb(0 0 0/.4);padding:6px 12px;border-radius:999px;pointer-events:none;transition:opacity .4s}
+.lbHint{position:absolute;z-index:3;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;font-size:13px;color:rgb(255 255 255/.75);background:rgb(0 0 0/.4);padding:6px 12px;border-radius:999px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
 @media(hover:none){.lbA{display:none}}
 .gal .strip.big img{cursor:zoom-in}
 .gfull{position:absolute;right:12px;bottom:12px;z-index:2;width:44px;height:44px;border-radius:12px;border:0;background:rgb(0 0 0/.55);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
@@ -1305,7 +1306,7 @@ function mutuoHTML(o){const a=Math.round(o.pv*.2/1000)*1000;return `<section cla
   <p class="mnote">Calcolo indicativo con tasso fisso, escluse spese, imposte e assicurazioni. Il tasso è modificabile. Per una proposta reale chiedi la nostra consulenza mutui.</p></section>`}
 function mutuoInit(){const g=id=>$(id);const calc=()=>{const P=num(g("mtP").value)||0,A=num(g("mtA").value)||0,Y=+g("mtY").value,T=parseFloat(String(g("mtT").value).replace(",","."))||0;
   const Lm=Math.max(0,P-A),r=T/100/12,n=Y*12,rata=Lm?(r?Lm*r/(1-Math.pow(1+r,-n)):Lm/n):0;
-  g("mtR").textContent=rata?"€ "+Math.round(rata).toLocaleString("it-IT"):"–";
+  g("mtR").textContent=rata?"€ "+Math.round(rata).toLocaleString("it-IT",{useGrouping:"always"}).replace(/^(\d)(\d{3})$/,"$1.$2"):"–";
   g("mtS").textContent=Lm?`Mutuo di € ${fmt(Lm)} per ${Y} anni · interessi totali circa € ${fmt(Math.round(rata*n-Lm))}`:"";
   const ltv=P?Lm/P:0;g("mtW").hidden=ltv<=.8;g("mtW").textContent=`Stai finanziando il ${Math.round(ltv*100)}% del prezzo: oltre l'80% le banche chiedono di solito garanzie aggiuntive.`};
   ["mtP","mtA","mtT"].forEach(id=>{g(id).addEventListener("input",calc);g(id).addEventListener("blur",()=>{if(id!=="mtT")g(id).value=fmt(num(g(id).value))})});g("mtY").onchange=calc;calc()}
@@ -1319,7 +1320,7 @@ function dzStart(){
   const ov=document.createElement("div");ov.className="drawov";const hint=document.createElement("div");hint.className="drawhint";hint.textContent="Traccia col dito il contorno della zona";box.append(ov,hint);
   let pts=[],line=null,id=null;
   const ll=e=>{const r=M.getContainer().getBoundingClientRect();return M.containerPointToLatLng(L.point(e.clientX-r.left,e.clientY-r.top))};
-  ov.addEventListener("pointerdown",e=>{id=e.pointerId;ov.setPointerCapture(id);pts=[ll(e)];line=L.polyline(pts,{color:"#17150f",weight:3,dashArray:"6 6"}).addTo(M)});
+  ov.addEventListener("pointerdown",e=>{id=e.pointerId;try{ov.setPointerCapture(id)}catch(_){}pts=[ll(e)];line=L.polyline(pts,{color:"#17150f",weight:3,dashArray:"6 6"}).addTo(M)});
   ov.addEventListener("pointermove",e=>{if(e.pointerId!==id||!line)return;const p=ll(e),q=pts[pts.length-1];if(M.latLngToContainerPoint(p).distanceTo(M.latLngToContainerPoint(q))<6)return;pts.push(p);line.setLatLngs(pts)});
   const end=e=>{if(e.pointerId!==id)return;id=null;ov.remove();hint.remove();if(line)line.remove();
     if(pts.length<4){$("mDraw").setAttribute("aria-pressed","false");toast("Disegna un'area più grande");return}
