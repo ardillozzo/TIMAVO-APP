@@ -690,7 +690,7 @@ function openD(id,push=true){
   if(push)history.replaceState(null,"","#i-"+o.ref.replace(/[^A-Za-z0-9]/g,"-"));
 }
 function closeD(){if($("sheet").open)$("sheet").close()}
-$("sheet").addEventListener("close",()=>{if(location.hash.startsWith("#i-"))history.replaceState(null,"","#immobili")});
+$("sheet").addEventListener("close",()=>{if(/^#[ip]-/.test(location.hash))history.replaceState(null,"","#immobili")});
 $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeD()});
 document.addEventListener("keydown",e=>{if(!$("sheet").open)return;const s=$("sIn").querySelector(".strip.big");if(!s)return;if(e.key==="ArrowRight")s.scrollBy({left:s.clientWidth,behavior:"smooth"});if(e.key==="ArrowLeft")s.scrollBy({left:-s.clientWidth,behavior:"smooth"})});
 
@@ -745,6 +745,7 @@ $("moreB").onclick=()=>{shown+=24;render()};
 const views=["immobili","mappa","preferiti","valuta","agenzia","contatti"];
 function route(){
   const h=location.hash.slice(1);
+  if(h.startsWith("p-")){const id=h.slice(2);const o=D.find(x=>x.p.split("/")[1]===id);show("immobili");if(o)openD(o.id,false);return}
   if(h.startsWith("i-")){const o=D.find(x=>x.ref.replace(/[^A-Za-z0-9]/g,"-")===h.slice(2));show("immobili");if(o)openD(o.id,false);return}
   closeD();show(views.includes(h)?h:"immobili");
 }
@@ -931,7 +932,7 @@ function applyLive(list,ev){
     else{const ll=zoneLL(x.loc);const o=prep({...x,id:"N"+i,ord:i,nuovo:true,fs:[],urls:x.cover?[x.cover]:[],nfoto:0,lat:ll?ll[0]:null,lon:ll?ll[1]:null,cl:"",ipe:""});next.push(o);n++}});
   const pos=new Map(ev.map((p,i)=>[p,i+1]));next.forEach(o=>{o.ev=pos.get(o.p)||0});
   D=next;fillSelects();renderEv();$("nImm").textContent=D.length;render();if(M)drawPins();
-  if(location.hash.startsWith("#i-")&&!$("sheet").open)route();
+  if(/^#[ip]-/.test(location.hash)&&!$("sheet").open)route();
   $("syncNote").textContent=`Annunci aggiornati in tempo reale dal catalogo di immobiliaretimavo.com (${D.length} immobili).`;
 }
 async function liveDetail(o){
@@ -948,7 +949,7 @@ async function liveDetail(o){
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* share a listing: native share sheet on phones (WhatsApp, Messaggi, Mail...), otherwise a small panel with copy and quick links */
-const appLink=o=>location.origin+location.pathname.replace(/index\.html$/,"")+"#i-"+o.ref.replace(/[^A-Za-z0-9]/g,"-");
+const appLink=o=>location.origin+"/i/"+(o.p.split("/")[1]||"");
 function shareListing(o){
   const url=appLink(o),title=`${o.tipo} ${o.opz==="A"?"in affitto":"in vendita"} · ${o.com}${o.zona?" "+o.zona:""}`,text=`${title} · ${o.pv?o.price:"Prezzo su richiesta"} · Rif. ${o.ref} – Immobiliare Timavo`;
   if(navigator.share){navigator.share({title,text,url}).catch(()=>{});return}
@@ -966,6 +967,7 @@ function shareBox(url,text){
 $("sheet").addEventListener("close",()=>{const b=$("shareBox");if(b)b.hidden=true});
 
 /* boot */
+{const m=location.pathname.match(/^\/i\/([A-Za-z0-9]+)/);if(m)history.replaceState(null,"","/#p-"+m[1])}
 $("grid").innerHTML=Array.from({length:6},()=>'<div class="sk"></div>').join("");
 saveF();
 Promise.all([fetch("data.json").then(r=>r.json()),fetch("zone.json").then(r=>r.json()).catch(()=>({}))]).then(([j,z])=>{ZONE=z;D=j.map(prep);fillSelects();renderEv();$("nImm").textContent=D.length;render();route();liveSync()}).catch(()=>{$("grid").innerHTML='<div class="empty" style="grid-column:1/-1">Non è stato possibile caricare gli immobili. Riprova tra poco.</div>';route()});
