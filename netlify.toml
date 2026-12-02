@@ -1,4 +1,4 @@
 [build]
   publish = "."
-  # segna ogni pubblicazione con il codice della modifica, così l'app capisce quando c'è una versione nuova
-  command = "sed -i \"s/data-build=\\\"[^\\\"]*\\\"/data-build=\\\"${COMMIT_REF:-manual}\\\"/\" index.html"
+  # segna ogni pubblicazione con il codice della modifica (solo nel tag <html>), così l'app capisce quando c'è una versione nuova
+  command = "sed -i \"s/<html lang=\\\"it\\\" data-build=\\\"[^\\\"]*\\\"/<html lang=\\\"it\\\" data-build=\\\"${COMMIT_REF:-manual}\\\"/\" index.html"

@@ -966,7 +966,7 @@ async function liveDetail(o){
 function toast(msg){const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 let SWR=null;
 async function checkUpdate(){try{if(SWR)await SWR.update()}catch(e){}
-  try{const r=await fetch("index.html?v="+Date.now(),{cache:"no-store"});const t=await r.text();const cur=document.documentElement.dataset.build;const nb=(t.match(/data-build="([^"]+)"/)||[])[1];return nb&&cur&&nb!==cur}catch(e){return false}}
+  try{const r=await fetch("index.html?v="+Date.now(),{cache:"no-store"});const t=await r.text();const cur=document.documentElement.dataset.build;const nb=(t.match(new RegExp("<html[^>]*data-"+"build=.([^\"']+)"))||[])[1];return nb&&cur&&nb!==cur}catch(e){return false}}
 function showUpdBar(){let b=$("updBar");if(!b){b=document.createElement("div");b.id="updBar";b.className="updbar";b.setAttribute("role","status");b.innerHTML='<span>È disponibile una nuova versione dell\'app.</span><button type="button" id="updNow">Aggiorna ora</button>';document.body.appendChild(b);$("updNow").onclick=()=>hardReload()}b.hidden=false}
 function hardReload(){try{localStorage.removeItem("tmv-live")}catch(e){}const go=()=>location.reload();if(SWR&&SWR.waiting){SWR.waiting.postMessage("skip");setTimeout(go,300)}else go()}
 $("updBtn").onclick=async()=>{const b=$("updBtn");b.classList.add("spin");b.disabled=true;
