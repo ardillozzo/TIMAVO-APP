@@ -80,6 +80,9 @@ const D = {
 "Lascia una richiesta": ["Leave a request", "Anfrage hinterlassen"],
 "Prezzo su richiesta": ["Price on request", "Preis auf Anfrage"],
 "/mese": ["/month", "/Monat"],
+"Inf. Ns. Uffici": ["Ask our offices", "Preis auf Anfrage"],
+"Via Torino, 1 e Via G. Mazzini, 25": ["Via Torino, 1 and Via G. Mazzini, 25", "Via Torino, 1 und Via G. Mazzini, 25"],
+"© 2026 Immobiliare Timavo S.r.l. · Viale Timavo, 3 · 42121 Reggio Emilia (RE) · R.E.A. RE-308617 · P. IVA 02733150359 · Capitale sociale € 10.000,00": ["© 2026 Immobiliare Timavo S.r.l. · Viale Timavo, 3 · 42121 Reggio Emilia (RE) · R.E.A. RE-308617 · VAT no. 02733150359 · Share capital €10,000.00", "© 2026 Immobiliare Timavo S.r.l. · Viale Timavo, 3 · 42121 Reggio Emilia (RE) · R.E.A. RE-308617 · USt-IdNr. 02733150359 · Stammkapital 10.000,00 €"],
 "Salva nei preferiti": ["Save", "Merken"],
 "Foto precedente": ["Previous photo", "Vorheriges Foto"],
 "Foto successiva": ["Next photo", "Nächstes Foto"],
@@ -424,6 +427,7 @@ const R = [
   [/^Mutuo di (€ [\d.]+) per (\d+) anni$/, m => [`Loan of ${m[1]} over ${m[2]} years`, `Darlehen von ${m[1]} über ${m[2]} Jahre`]],
   [/^interessi totali circa (€ [\d.]+)$/, m => [`total interest about ${m[1]}`, `Zinsen insgesamt ca. ${m[1]}`]],
   [/^Stai finanziando il (\d+)% del prezzo: oltre l'80% le banche chiedono di solito garanzie aggiuntive\.$/, m => [`You are financing ${m[1]}% of the price: above 80% banks usually ask for extra guarantees.`, `Sie finanzieren ${m[1]} % des Preises: Über 80 % verlangen Banken meist zusätzliche Sicherheiten.`]],
+  [/^(\d+) di (\d+)$/, m => [`${m[1]} of ${m[2]}`, `${m[1]} von ${m[2]}`]],
   [/^Foto (\d+)$/, m => [`Photo ${m[1]}`, `Foto ${m[1]}`]],
   [/^Rif\. (.+)$/, m => [`Ref. ${m[1]}`, `Ref. ${m[1]}`]],
   [/^Chiama (.+)$/, m => [`Call ${m[1]}`, `${m[1]} anrufen`]],
@@ -451,7 +455,7 @@ const FACTS = [
 ];
 const LOW = {}; Object.keys(D).forEach(k => { LOW[k.toLowerCase()] = D[k]; });
 let LANG = "it";
-const SKIP = ".desc,.leaflet-pane,.leaflet-control-attribution,script,style,[data-noi18n],#q,.sgi em";
+const SKIP = ".desc,.leaflet-pane,.leaflet-control-attribution,script,style,[data-noi18n],.sgi em";
 function T(s, el) {
   if (!s || LANG === "it") return null;
   const i = L();
