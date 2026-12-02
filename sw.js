@@ -1,5 +1,5 @@
 /* Immobiliare Timavo: keeps the app shell on the phone so it opens fast; listings from /api always go to the network */
-const V = "timavo-v10";
+const V = "timavo-v11";
 const CORE = ["./", "index.html", "data.json", "zone.json", "geo.json", "roads.json", "lib/leaflet.js", "lib/leaflet.css",
   "site/logo.svg", "site/team.jpg", "manifest.webmanifest", "icons/icon-192.png",
   "fonts/archivo-latin-wdth-normal.woff2", "fonts/instrument-sans-latin-400-normal.woff2",
