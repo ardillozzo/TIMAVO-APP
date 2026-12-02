@@ -366,6 +366,59 @@ dialog.sheet{position:fixed}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}.ic{transition:none}}
 </style>
 <style id="x-css">
+/* rifiniture: transizioni tra pagine, comparsa schede, caricamento foto */
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-old(root){animation:vtOut .16s ease-in both}
+ ::view-transition-new(root){animation:vtIn .24s cubic-bezier(.2,.8,.2,1) both}
+ .bar{view-transition-name:appbar}.rail{view-transition-name:tabbar}
+ dialog.sheet[open]{animation:shIn .32s cubic-bezier(.2,.8,.2,1)}
+ dialog.sheet[open]::backdrop{animation:fade .3s}
+ dialog.vis[open],dialog.cpol[open]{animation:shIn .28s cubic-bezier(.2,.8,.2,1)}
+ dialog.lb[open]{animation:fade .2s}
+ .card{transition:transform .2s,box-shadow .2s}
+ @media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgb(0 0 0/.14)}}
+ .card,.sitem{animation:cardIn .38s cubic-bezier(.2,.8,.2,1) both}
+ .grid .card:nth-child(2){animation-delay:.03s}.grid .card:nth-child(3){animation-delay:.06s}.grid .card:nth-child(4){animation-delay:.09s}.grid .card:nth-child(5){animation-delay:.12s}.grid .card:nth-child(6){animation-delay:.15s}
+}
+@keyframes vtOut{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes shIn{from{opacity:0;transform:translateY(28px) scale(.985)}}
+@keyframes fade{from{opacity:0}}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}}
+.strip:not(.big),.thumbs button,.mi .tn,.sgi .tn{background:linear-gradient(90deg,var(--yt),var(--card),var(--yt));background-size:200% 100%;animation:sk 1.4s infinite}
+.strip img{opacity:0;transition:opacity .35s}.strip img[src]{opacity:1}
+.gal .strip.big{background:#1a1916}
+@media(prefers-reduced-motion:reduce){.strip:not(.big),.thumbs button,.mi .tn,.sgi .tn{animation:none}}
+/* invito a installare l'app */
+.inst{position:fixed;z-index:1500;left:12px;right:12px;margin:auto;max-width:480px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgb(0 0 0/.3);padding:14px;display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+.inst img{width:52px;height:52px;border-radius:12px}
+.inst b{display:block;font-size:15.5px}.inst span{font-size:13.5px;color:var(--soft);line-height:1.35;display:block}
+.inst .btn{min-height:42px;padding:0 14px}
+.inst .ix{position:absolute;top:-10px;right:-6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px}
+.inst .ios{grid-column:1/-1;font-size:14px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.inst .ios svg{vertical-align:-4px}
+@media(max-width:860px){.inst{bottom:calc(80px + max(env(safe-area-inset-bottom),var(--nlb,0px)))}}
+
+/* ricerche salvate e avvisi */
+.ssave{border:0;background:var(--yt);color:var(--ink);border-radius:999px;min-height:36px;padding:0 12px;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-right:6px}
+.ssave[hidden]{display:none}
+.facts2 .ssave{margin-right:auto;min-height:48px;border-radius:14px;padding:0 14px}
+.srch{margin:0 0 26px;display:flex;flex-direction:column;gap:12px}
+.srch h2{font-size:22px}
+.pushbox{background:var(--yt);border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;font-size:14.5px}
+.pushbox b{display:block;font-size:15.5px}
+.pushbox .btn{min-height:44px;padding:0 16px}
+.slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.sitem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.sitem b{font-size:15.5px;line-height:1.3}
+.sitem .sm{color:var(--soft);font-size:13.5px}
+.sitem .nw{display:inline-block;background:#d93b1e;color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.sitem .row{display:flex;gap:8px}
+.sitem .row .btn{min-height:40px;padding:0 14px;font-size:14.5px}
+.newbar{position:fixed;left:50%;translate:-50% 0;top:calc(80px + env(safe-area-inset-top));z-index:85;background:#17150f;color:#fff;border-radius:14px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgb(0 0 0/.3);font-weight:600;font-size:14.5px;max-width:calc(100vw - 24px);animation:up .35s}
+.newbar a{background:#fcc800;color:#17150f;border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:700;white-space:nowrap}
+.newbar button{border:0;background:none;color:#fff;font-size:16px;cursor:pointer;width:32px;height:32px}
+
 /* mappa: disegna zona, vicino a me */
 .mtools{display:flex;gap:8px}
 .mtool{gap:6px;font:600 14.5px -apple-system,"Instrument Sans",sans-serif;padding:0 12px}
@@ -523,11 +576,11 @@ dialog.cpol::backdrop{background:rgb(15 14 12/.6)}
             <label class="f" for="fCam">Camere<select id="fCam"><option value="">Qualsiasi</option><option value="1">1 o più</option><option value="2">2 o più</option><option value="3">3 o più</option><option value="4">4 o più</option></select></label>
             <label class="ck fg" for="fGia"><input id="fGia" type="checkbox"><span>Solo con giardino</span></label>
           </div>
-          <div class="facts2"><button class="btn g" id="fReset" type="button">Azzera</button><button class="btn y" id="fGo" type="button">Mostra immobili</button></div>
+          <div class="facts2"><button class="ssave" id="fSave" type="button" hidden>🔔 Salva ricerca</button><button class="btn g" id="fReset" type="button">Azzera</button><button class="btn y" id="fGo" type="button">Mostra immobili</button></div>
         </div>
       </div>
       <div class="meta"><span id="count" aria-live="polite">Caricamento…</span>
-        <span><button class="clear" id="clear" hidden>Azzera filtri</button>
+        <span><button class="ssave" id="sSave" type="button" hidden>🔔 Salva ricerca</button><button class="clear" id="clear" hidden>Azzera filtri</button>
         <label for="ord" class="skip">Ordina</label><select id="ord"><option value="">Più recenti</option><option value="pa">Prezzo crescente</option><option value="pd">Prezzo decrescente</option><option value="mq">Superficie maggiore</option></select></span></div>
       <div class="grid" id="grid"></div>
       <div class="more"><button class="btn g" id="moreB" hidden>Mostra altri immobili</button></div>
@@ -561,6 +614,8 @@ dialog.cpol::backdrop{background:rgb(15 14 12/.6)}
     <!-- PREFERITI -->
     <section class="view" id="v-preferiti" aria-labelledby="hP" hidden>
       <div class="head"><div><h1 id="hP">I tuoi preferiti</h1><p>Gli immobili salvati restano su questo dispositivo.</p></div></div>
+      <section class="srch" id="srch" aria-labelledby="hS" hidden><h2 id="hS">Ricerche salvate</h2><div id="pushBox"></div><div class="slist" id="sList"></div></section>
+      <h2 style="font-size:22px;margin-bottom:12px" id="hFav2" hidden>Immobili preferiti</h2>
       <div class="grid" id="favGrid"></div>
     </section>
 
@@ -807,8 +862,9 @@ function render(){
   $("grid").innerHTML=r.length?r.slice(0,shown).map(card).join(""):`<div class="empty" style="grid-column:1/-1"><h3>Nessun immobile con questi filtri</h3><p style="margin-top:6px">Prova ad allargare la ricerca, oppure lasciaci la tua richiesta: ti avvisiamo noi.</p><div class="acts" style="justify-content:center;margin-top:14px"><button class="btn g" data-clear>Azzera filtri</button><a class="btn y" href="#contatti">Lascia una richiesta</a></div></div>`;
   watch($("grid"));fSummary();$("fGo").textContent=r.length?`Mostra ${r.length} immobili`:"Nessun risultato";$("moreB").hidden=r.length<=shown;$("moreB").textContent=`Mostra altri ${Math.min(24,r.length-shown)} immobili`;
   const active=st.c||st.com||st.tipo||st.min||st.max||st.cam||st.g||st.q;$("clear").hidden=!active;
+  const sv=active&&!SS.some(x=>sameCrit(x.crit,critNow()));$("sSave").hidden=$("fSave").hidden=!sv;
 }
-function renderFav(){
+function renderFav(){renderSaved();
   const r=D.filter(o=>favs.includes(o.ref));
   $("favGrid").innerHTML=r.length?r.map(card).join(""):`<div class="empty" style="grid-column:1/-1"><h3>Nessun preferito</h3><p style="margin-top:6px">Tocca il cuore su un immobile per salvarlo qui.</p><a class="btn y" style="margin-top:14px" href="#immobili">Sfoglia gli immobili</a></div>`;
   watch($("favGrid"));
@@ -936,7 +992,8 @@ function route(){
   if(h.startsWith("i-")){const o=D.find(x=>x.ref.replace(/[^A-Za-z0-9]/g,"-")===h.slice(2));show("immobili");if(o)openD(o.id,false);return}
   closeD();show(views.includes(h)?h:"immobili");
 }
-function show(v){views.forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tab").forEach(t=>t.dataset.v===v?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"));if(v==="preferiti")renderFav();if(v==="mappa")initMap();document.querySelector(".foot").hidden=v==="mappa";window.scrollTo(0,0)}
+function show(v){const go=()=>show0(v);if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&$("v-"+v).hidden&&document.visibilityState==="visible"){try{document.startViewTransition(go);return}catch(e){}}go()}
+function show0(v){views.forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tab").forEach(t=>t.dataset.v===v?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"));if(v==="preferiti")renderFav();if(v==="mappa")initMap();document.querySelector(".foot").hidden=v==="mappa";window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 
 /* services */
@@ -1134,6 +1191,7 @@ function applyLive(list,ev){
   const pos=new Map(ev.map((p,i)=>[p,i+1]));next.forEach(o=>{o.ev=pos.get(o.p)||0});
   D=next;fillSelects();renderEv();$("nImm").textContent=D.length;render();if(M)drawPins();
   if(/^#[ip]-/.test(location.hash)&&!$("sheet").open)route();
+  checkNew();if(location.hash==="#preferiti")renderSaved();
   $("syncNote").textContent=`Annunci aggiornati in tempo reale dal catalogo di immobiliaretimavo.com (${D.length} immobili).`;
 }
 async function liveDetail(o){
@@ -1149,6 +1207,58 @@ async function liveDetail(o){
 }
 
 
+
+/* ricerche salvate: avvisano quando arriva un immobile adatto (nell'app e, se attivi gli avvisi, anche a telefono chiuso) */
+let SS=[];try{SS=JSON.parse(localStorage.getItem("tmv-searches")||"[]")}catch(e){}
+const saveSS=()=>{try{localStorage.setItem("tmv-searches",JSON.stringify(SS))}catch(e){}pushSync()};
+const critNow=()=>{const c={o:st.o,c:st.c,com:st.com,tipo:st.tipo,min:st.min,max:st.max,cam:st.cam,g:st.g,q:st.q.trim()};Object.keys(c).forEach(k=>{if(!c[k])delete c[k]});return c};
+const sameCrit=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const critMatch=(c,o)=>(!c.o||o.opz===c.o)&&(!c.c||o.cat===c.c)&&(!c.com||o.com===c.com)&&(!c.tipo||o.tipo===c.tipo)&&(!c.min||(o.pv&&o.pv>=c.min))&&(!c.max||(o.pv&&o.pv<=c.max))&&(!c.cam||o.cam>=+c.cam)&&(!c.g||o.gia)&&(!c.q||c.q.toLowerCase().split(/\s+/).every(w=>o.hay.includes(w)));
+function critName(c){const p=[c.o==="A"?"Affitto":c.o==="V"?"Vendita":"Vendita e affitto"];if(c.c)p.push(lab.c[c.c]);if(c.tipo)p.push(c.tipo);if(c.com)p.push(c.com);
+  if(c.min||c.max)p.push(c.min&&c.max?`€ ${fmt(c.min)} – ${fmt(c.max)}`:c.min?`da € ${fmt(c.min)}`:`fino a € ${fmt(c.max)}`);if(c.cam)p.push(c.cam+"+ camere");if(c.g)p.push("con giardino");if(c.q)p.push(`"${c.q}"`);return p.join(" · ")}
+const ssNew=x=>D.filter(o=>critMatch(x.crit,o)&&!x.seen.includes(o.p));
+function saveSearch(){const c=critNow();if(SS.some(x=>sameCrit(x.crit,c))){toast("Ricerca già salvata");return}
+  SS.unshift({id:Date.now().toString(36),crit:c,name:critName(c),seen:D.filter(o=>critMatch(c,o)).map(o=>o.p),t:Date.now()});SS=SS.slice(0,20);saveSS();render();
+  toast(PUSH.on?"Ricerca salvata: ti avvisiamo dei nuovi immobili":"Ricerca salvata in Preferiti");if(!PUSH.on&&PUSH.ok())setTimeout(pushAsk,900)}
+$("sSave").onclick=$("fSave").onclick=()=>{fToggle(false);saveSearch()};
+function renderSaved(){
+  $("srch").hidden=!SS.length;$("hFav2").hidden=!SS.length;
+  $("sList").innerHTML=SS.map(x=>{const all=D.filter(o=>critMatch(x.crit,o)).length,n=ssNew(x).length;return `<div class="sitem"><b>${esc(x.name)}${n?`<span class="nw">${n} ${n===1?"nuovo":"nuovi"}</span>`:""}</b><span class="sm">${all===1?"1 immobile":all+" immobili"} oggi</span><div class="row"><button class="btn y" type="button" data-ss="${esc(x.id)}">Vedi</button><button class="btn g" type="button" data-ssdel="${esc(x.id)}" aria-label="Elimina ricerca ${esc(x.name)}">Elimina</button></div></div>`}).join("");
+  pushBox();
+}
+$("sList").onclick=e=>{const v=e.target.closest("[data-ss]"),d=e.target.closest("[data-ssdel]");
+  if(d){SS=SS.filter(x=>x.id!==d.dataset.ssdel);saveSS();renderSaved();render();return}
+  if(v){const x=SS.find(k=>k.id===v.dataset.ss);if(!x)return;const c=x.crit;
+    Object.assign(st,{o:c.o||"",c:c.c||"",com:c.com||"",tipo:c.tipo||"",min:c.min||"",max:c.max||"",cam:c.cam||"",g:!!c.g,q:c.q||""});
+    $("fCat").value=st.c;$("fCom").value=st.com;$("fTipo").value=st.tipo;$("fCam").value=st.cam;$("fGia").checked=st.g;$("fMin").value=fmt(st.min);$("fMax").value=fmt(st.max);$("q").value=st.q;
+    x.seen=D.filter(o=>critMatch(c,o)).map(o=>o.p);saveSS();location.hash="immobili";setO(st.o);setTimeout(()=>$("count").scrollIntoView({behavior:"smooth",block:"start"}),80)}};
+let newShown=false;
+function checkNew(){if(newShown||!SS.length)return;const n=new Set(SS.flatMap(x=>ssNew(x).map(o=>o.p))).size;if(!n)return;newShown=true;
+  const b=document.createElement("div");b.className="newbar";b.setAttribute("role","status");b.innerHTML=`<span>${n===1?"1 nuovo immobile":n+" nuovi immobili"} per le tue ricerche</span><a href="#preferiti">Vedi</a><button type="button" aria-label="Chiudi">✕</button>`;
+  document.body.appendChild(b);b.querySelector("a").onclick=()=>b.remove();b.querySelector("button").onclick=()=>b.remove();setTimeout(()=>b.remove(),12000);
+  if(location.hash==="#preferiti")renderSaved()}
+/* avvisi push */
+const PUSH={on:localStorage.getItem("tmv-push")==="1",
+  ok:()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window&&location.protocol==="https:",
+  ios:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!window.MSStream,
+  standalone:matchMedia("(display-mode: standalone)").matches||navigator.standalone===true};
+const b64=s=>{const p="=".repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+async function pushSub(){const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+  if(!sub){const {key}=await fetch("/push/key").then(r=>{if(!r.ok)throw 0;return r.json()});sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)})}return sub}
+async function pushSync(){if(!PUSH.on||!PUSH.ok())return;try{const sub=await pushSub();await fetch("/push/sub",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sub:sub.toJSON(),searches:SS.map(x=>({id:x.id,name:x.name,crit:x.crit})),lang:document.documentElement.lang||"it"})})}catch(e){}}
+async function pushOn(){
+  if(PUSH.ios&&!PUSH.standalone){toast("Su iPhone: aggiungi prima l'app alla schermata Home, poi attiva gli avvisi");installHelp&&installHelp(true);return}
+  if(!PUSH.ok()){toast("Questo browser non supporta gli avvisi");return}
+  const p=await Notification.requestPermission();if(p!=="granted"){toast("Avvisi non attivati: puoi abilitarli dalle impostazioni del browser");pushBox();return}
+  try{await pushSub();PUSH.on=true;localStorage.setItem("tmv-push","1");await pushSync();toast("Avvisi attivati ✓")}catch(e){toast("Non è stato possibile attivare gli avvisi, riprova")}pushBox()}
+async function pushOff(){PUSH.on=false;localStorage.removeItem("tmv-push");try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub){await fetch("/push/sub",{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({sub:sub.toJSON()})}).catch(()=>{});await sub.unsubscribe()}}catch(e){}toast("Avvisi disattivati");pushBox()}
+function pushBox(){const b=$("pushBox");if(!b)return;
+  if(PUSH.on)b.innerHTML=`<div class="pushbox"><div><b>🔔 Avvisi attivi su questo dispositivo</b>Ti mandiamo una notifica quando arriva un immobile adatto alle tue ricerche.</div><button class="btn g" type="button" id="pOff">Disattiva</button></div>`;
+  else b.innerHTML=`<div class="pushbox"><div><b>🔔 Ricevi un avviso sul telefono</b>${PUSH.ios&&!PUSH.standalone?"Su iPhone aggiungi prima l'app alla schermata Home.":"Una notifica quando arriva un immobile adatto, anche ad app chiusa."}</div><button class="btn" type="button" id="pOn">Attiva avvisi</button></div>`;
+  const on=$("pOn"),off=$("pOff");if(on)on.onclick=pushOn;if(off)off.onclick=pushOff}
+function pushAsk(){if(PUSH.on||sessionStorage.getItem("tmv-pa"))return;sessionStorage.setItem("tmv-pa","1");
+  const b=document.createElement("div");b.className="newbar";b.innerHTML=`<span>Vuoi un avviso quando arriva un immobile così?</span><a href="#" id="paY">Sì, avvisami</a><button type="button" aria-label="No grazie">✕</button>`;
+  document.body.appendChild(b);b.querySelector("#paY").onclick=e=>{e.preventDefault();b.remove();pushOn()};b.querySelector("button").onclick=()=>b.remove();setTimeout(()=>b.remove(),15000)}
 /* WhatsApp dell'agenzia: numero in formato internazionale senza + (es. 393331234567); vuoto = pulsante nascosto */
 const WA="";
 /* prenota una visita */
@@ -1233,6 +1343,25 @@ function nearMe(){
 }
 $("mDraw").onclick=e=>{e.stopPropagation();dzStart()};$("mNear").onclick=e=>{e.stopPropagation();nearMe()};
 if(window.L)["mDraw","mNear"].forEach(i=>L.DomEvent.disableClickPropagation($(i)));
+
+/* invito a installare l'app sulla schermata Home */
+let IP=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();IP=e;setTimeout(()=>installHelp(),20000)});
+addEventListener("appinstalled",()=>{document.querySelector(".inst")?.remove();try{localStorage.setItem("tmv-inst","done")}catch(e){}});
+function installHelp(force){
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(standalone||document.querySelector(".inst"))return;
+  const st0=localStorage.getItem("tmv-inst");if(!force&&(st0==="done"||(st0&&Date.now()-+st0<30*864e5)))return;
+  if(!force&&(window.TMVC&&!TMVC.set||document.querySelector("dialog[open]")))return void setTimeout(()=>installHelp(),15000);
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&/Safari/.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+  if(!IP&&!ios)return;
+  const b=document.createElement("div");b.className="inst";b.setAttribute("role","dialog");b.setAttribute("aria-label","Installa l'app");
+  b.innerHTML=`<img src="icons/icon-192.png" alt=""><div><b>Installa l'app Timavo</b><span>Si apre come un'app dalla schermata Home, più veloce e con gli avvisi.</span></div>${IP?'<button class="btn y" type="button" id="instGo">Installa</button>':'<span></span>'}<button class="ix" type="button" aria-label="Non ora">✕</button>
+   ${!IP&&ios?`<div class="ios"><span>1. Tocca <b>Condividi</b> <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg> nella barra di Safari</span><span>2. Scegli <b>Aggiungi alla schermata Home</b></span></div>`:""}`;
+  document.body.appendChild(b);
+  b.querySelector(".ix").onclick=()=>{b.remove();try{localStorage.setItem("tmv-inst",String(Date.now()))}catch(e){}};
+  const g=b.querySelector("#instGo");if(g)g.onclick=async()=>{b.remove();IP.prompt();const r=await IP.userChoice.catch(()=>({}));IP=null;try{localStorage.setItem("tmv-inst",r.outcome==="accepted"?"done":String(Date.now()))}catch(e){}};
+}
+setTimeout(()=>{if(/iPhone|iPad|iPod/.test(navigator.userAgent))installHelp()},25000);
 /* galleria a tutto schermo: scorri col dito, pizzica o tocca due volte per ingrandire */
 let LB=null,lbSrc=null;
 function lbBuild(){
