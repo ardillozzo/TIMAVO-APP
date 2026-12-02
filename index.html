@@ -100,7 +100,8 @@ main{padding:20px max(16px,env(safe-area-inset-right)) 110px 16px}
 .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
-.nof{height:100%;display:grid;place-items:center;color:var(--soft);font-weight:600}
+.nof{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--onY);font-weight:700;font-size:15px;background:repeating-linear-gradient(135deg,#fcc800 0 18px,#f5c000 18px 36px);text-align:center;padding:12px}
+.nof img{width:min(55%,180px);height:auto}
 .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:5px;pointer-events:none}
 .dots i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.55}
 .dots i.on{opacity:1;width:16px;border-radius:3px}
@@ -610,7 +611,7 @@ function watch(root){root.querySelectorAll("[data-l]:not([data-done])").forEach(
 function photos(o,cls){
   const U=(cls==="big"||!o.nf)&&o.urls&&o.urls.length?o.urls:null;
   if(U)return `<div class="strip ${cls||""}">${U.map((u,i)=>`<img src="${esc(u)}" loading="${i?"lazy":"eager"}" alt="${esc(o.tipo)} a ${esc(o.loc)}, foto ${i+1}" decoding="async">`).join("")}</div>`;
-  if(!o.nf)return `<div class="nof">Foto non disponibile</div>`;
+  if(!o.nf)return `<div class="nof"><img src="site/logo.svg" alt="" width="120" height="39"><span>Foto disponibili in agenzia</span></div>`;
   return `<div class="strip ${cls||""}" data-l="${esc(o.id)}">${o.fs.map((_,i)=>`<img data-k="${i}" alt="${esc(o.tipo)} a ${esc(o.loc)}, foto ${i+1}" decoding="async">`).join("")}</div>`;
 }
 function card(o){
@@ -944,7 +945,7 @@ async function liveSync(force){
 function applyLive(list,ev){
   const byP=new Map(D.map(o=>[o.p,o]));const next=[];let n=0;
   list.forEach((x,i)=>{const old=byP.get(x.p);
-    if(old){Object.assign(old,{price:x.price,title:x.title,opz:x.opz,cat:x.cat,ord:i});prep(old);next.push(old)}
+    if(old){Object.assign(old,{price:x.price,title:x.title,opz:x.opz,cat:x.cat,ord:i});if(!old.nf&&!(old.urls&&old.urls.length)&&x.cover)old.urls=[x.cover];prep(old);next.push(old)}
     else{const ll=zoneLL(x.loc);const o=prep({...x,id:"N"+i,ord:i,nuovo:true,fs:[],urls:x.cover?[x.cover]:[],nfoto:0,lat:ll?ll[0]:null,lon:ll?ll[1]:null,cl:"",ipe:""});next.push(o);n++}});
   const pos=new Map(ev.map((p,i)=>[p,i+1]));next.forEach(o=>{o.ev=pos.get(o.p)||0});
   D=next;fillSelects();renderEv();$("nImm").textContent=D.length;render();if(M)drawPins();
