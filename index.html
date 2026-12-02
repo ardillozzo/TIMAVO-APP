@@ -572,7 +572,7 @@ function prep(o){
   const n=+(o.price.replace(/[^\d]/g,""));o.pv=n>0?n:null;
   o.mq=parseInt(o.car?.Superficie)||0;o.cam=parseFloat((o.car?.Camere||"").replace(",","."))||0;o.bag=parseInt(o.car?.Bagni)||0;
   o.gia=o.car?.Giardino&&o.car.Giardino!=="-"&&o.car.Giardino!=="no"?o.car.Giardino.replace(" m2"," m²"):"";
-  o.nf=(o.fs||[]).length;o.far=!!o.lat&&(o.lat<44.2||o.lat>45.1||o.lon<10.0||o.lon>11.2);if(o.far){o.flat=o.lat;o.lat=null}o.hay=(o.ref+" "+o.loc+" "+o.title+" "+o.desc).toLowerCase();
+  o.nf=(o.fs||[]).length;o.far=!!o.lat&&(o.lat<44.2||o.lat>45.1||o.lon<10.0||o.lon>11.2);if(o.far&&!o.lat&&o.flat){o.lat=o.flat}o.hay=(o.ref+" "+o.loc+" "+o.title+" "+o.desc).toLowerCase();
   return o;
 }
 const priceHTML=o=>o.pv?`<div class="price">${esc(o.price)}${o.opz==="A"?' <small style="font:500 14px Instrument Sans;color:var(--soft)">/mese</small>':""}</div>`:`<div class="price inf">${esc(o.price||"Prezzo su richiesta")}</div>`;
@@ -772,20 +772,33 @@ function mFiltered(){return D.filter(o=>o.lat&&o.opz===ms.o&&(!ms.c||o.cat===ms.
 function initMap(){
   if(M){setTimeout(()=>M.invalidateSize(),50);return}
   if(!window.L){$("map").innerHTML='<p style="padding:20px">Mappa non disponibile.</p>';return}
-  M=L.map("map",{zoomControl:true,attributionControl:true,minZoom:8,maxZoom:17,zoomSnap:.5,preferCanvas:true}).setView(RE,12);
+  M=L.map("map",{zoomControl:true,attributionControl:true,minZoom:2,maxZoom:18,zoomSnap:.5,preferCanvas:true,worldCopyJump:true,maxBounds:[[-85,-400],[85,400]]}).setView(RE,12);
   M.zoomControl.setPosition("bottomright");
-  M.attributionControl.setPrefix("").addAttribution("© OpenStreetMap contributors · Confini © ISTAT / openpolis");
+  M.attributionControl.setPrefix("");
   M.createPane("labels").style.zIndex=450;M.getPane("labels").style.pointerEvents="none";
+  M.on("zoomend",()=>{drawPins();zoomLabels();styleRoads()});M.on("moveend",()=>{listInView();streetNames()});
+  drawPins();
+  /* real world map (OpenFreeMap vector tiles); if it cannot load, fall back to the map drawn from local data */
+  const dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
+  const gl=(()=>{try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){return false}})();
+  const css=document.createElement("link");css.rel="stylesheet";css.href="lib/maplibre-gl.css";document.head.appendChild(css);
+  const js=s=>new Promise((ok,ko)=>{const t=document.createElement("script");t.src=s;t.onload=ok;t.onerror=ko;document.head.appendChild(t)});
+  (gl?js("lib/maplibre-gl.js").then(()=>js("lib/leaflet-maplibre-gl.js")):Promise.reject())
+   .then(()=>{const style="https://tiles.openfreemap.org/styles/"+(dark?"dark":"positron");
+     return fetch(style).then(r=>{if(!r.ok)throw 0;return style}).catch(()=>"https://tiles.openfreemap.org/styles/positron")})
+   .then(style=>{L.maplibreGL({style,attribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Dati da <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(M);TILES=true;M.getContainer().style.background=dark?"#1c2531":"#f2f0eb"})
+   .catch(()=>drawLocal(dark));
+}
+let TILES=false;
+function drawLocal(dark){
+  M.attributionControl.addAttribution("© OpenStreetMap contributors · Confini © ISTAT / openpolis");
   fetch("geo.json").then(r=>r.json()).then(g=>{GEO=g;
-    const dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
     L.geoJSON(g,{style:f=>({color:dark?"#3b4a5c":"#c9c3d6",weight:1,dashArray:"4 3",fill:false}),interactive:false}).addTo(M);
     g.features.forEach(f=>{const n=f.properties.n;const cls=n==="Reggio nell'Emilia"?"zl city":["Albinea","Scandiano","Correggio","Quattro Castella","Cavriago","Rubiera","Novellara","Castelnovo ne' Monti","Modena","Sassuolo","Parma"].includes(n)?"zl big":"zl";
       L.marker(f.properties.c,{pane:"labels",interactive:false,icon:L.divIcon({className:"",html:`<div class="${cls}">${esc(n==="Reggio nell'Emilia"?"Reggio Emilia":n)}</div>`,iconSize:[0,0]})}).addTo(M).getElement()?.setAttribute("data-z",cls)});
     zoomLabels();
     loadRoads(dark);
   });
-  M.on("zoomend",()=>{drawPins();zoomLabels();styleRoads()});M.on("moveend",()=>{listInView();streetNames()});
-  drawPins();
 }
 /* streets, rivers and parks from OpenStreetMap, drawn on canvas */
 let RD=null,RL={},SN=[],snLayer=null;
@@ -855,7 +868,7 @@ function listInView(){
   if(!M)return;const b=M.getBounds();const r=mFiltered().filter(o=>b.contains([o.lat,o.lon]));
   r.sort((a,b)=>(a.pv??9e9)-(b.pv??9e9));
   renderList(r,r.length===1?"1 immobile nell'area":r.length+" immobili nell'area",ms.o==="V"?"In vendita, dal prezzo più basso.":"In affitto, dal canone più basso.");
-  const out=D.filter(o=>o.opz===ms.o&&o.far);
+  const out=TILES?[]:D.filter(o=>o.opz===ms.o&&o.far);
   $("mOut").innerHTML=out.length?[...new Set(out.map(o=>o.com))].map(c=>`<button data-far="${esc(c)}">${esc(c)} (${out.filter(o=>o.com===c).length})</button>`).join(""):"";
 }
 function showZone(arr,zn){arr=[...arr].sort((a,b)=>(a.pv??9e9)-(b.pv??9e9));renderList(arr,zn,arr.length+" immobili in questa zona")}
