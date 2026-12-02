@@ -301,6 +301,12 @@ select,option,optgroup{color-scheme:light dark;background-color:var(--card);colo
 .pin2:focus{border-color:var(--ink);outline:none}
 .mchip label{font-size:14px;margin-right:6px;white-space:nowrap}
 .mpin{min-height:34px;width:110px;padding:4px 8px;border-radius:8px;background:#fff;color:#1c1c1e;border-color:#d1d1d6}
+/* share panel */
+.shbox{position:absolute;left:50%;bottom:16px;translate:-50% 0;width:min(520px,calc(100% - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgb(0 0 0/.3);padding:16px;z-index:5;display:flex;flex-direction:column;gap:10px}
+.shbox[hidden]{display:none}
+.shurl{display:flex;gap:8px}
+.shurl input{flex:1;min-width:0;font:400 15px "Instrument Sans",sans-serif;min-height:46px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+dialog.sheet{position:fixed}
 /* featured */
 .evs{margin:4px 0 30px}
 .evh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}
@@ -656,7 +662,7 @@ function openD(id,push=true){
   const ufficio=o.com==="Albinea"?["Albinea","0522 1750089","+3905221750089","albinea@immobiliaretimavo.com"]:["Reggio Emilia","0522 306741","+390522306741","info@immobiliaretimavo.com"];
   const subj=`Informazioni rif. ${o.ref}`,body=`Vorrei ricevere maggiori informazioni riguardo a: ${o.title} a ${o.loc} a ${o.price} (rif. ${o.ref}).`;
   $("sIn").innerHTML=`<div class="gal">
-     <div class="sTop"><button id="sX" aria-label="Chiudi">✕</button><span class="r"><button class="fav" style="position:static;background:rgb(255 255 255/.92)" data-f="${esc(o.ref)}" aria-pressed="${favs.includes(o.ref)}" aria-label="Salva nei preferiti">${heart}</button><button id="sShare" aria-label="Copia link">⧉</button></span></div>
+     <div class="sTop"><button id="sX" aria-label="Chiudi">✕</button><span class="r"><button class="fav" style="position:static;background:rgb(255 255 255/.92)" data-f="${esc(o.ref)}" aria-pressed="${favs.includes(o.ref)}" aria-label="Salva nei preferiti">${heart}</button><button id="sShare" aria-label="Condividi immobile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></span></div>
      ${photos(o,"big")}${gn?`<span class="gcount" id="gc">1 / ${gn}</span>`:""}</div>
    ${gn>1?(GU?`<div class="thumbs">${GU.map((u,i)=>`<button data-t="${i}" aria-current="${i===0}" aria-label="Foto ${i+1}"><img src="${esc(u.replace(/\.jpg$/,"_tn.jpg"))}" loading="lazy" alt=""></button>`).join("")}</div>`:`<div class="thumbs" data-l="${esc(o.id)}">${o.fs.map((_,i)=>`<button data-t="${i}" aria-current="${i===0}" aria-label="Foto ${i+1}"><img data-k="${i}" alt=""></button>`).join("")}</div>`):""}
    <div class="sBody"><div>
@@ -668,7 +674,7 @@ function openD(id,push=true){
      <div class="box"><b>Ti interessa?</b><span class="src">Ufficio di ${ufficio[0]} · ${ufficio[1]}</span>
        <a class="btn y" href="tel:${ufficio[2]}">Chiama ${ufficio[1]}</a>
        <a class="btn g" href="mailto:${ufficio[3]}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Scrivi una email</a>
-       <button class="btn g" id="sAsk">Richiedi informazioni</button>${o.lat?'<button class="btn g" id="sMap">Vedi sulla mappa</button>':""}</div>
+       <button class="btn g" id="sAsk">Richiedi informazioni</button><button class="btn g" id="sShare2"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg> Condividi immobile</button>${o.lat?'<button class="btn g" id="sMap">Vedi sulla mappa</button>':""}</div>
      <div class="box"><span class="src">Scheda pubblicata su immobiliaretimavo.com</span><a class="btn g" href="${ORIG+esc(o.p)}" rel="noopener">Apri la scheda originale</a></div>
    </aside></div>`;
   const s=$("sIn").querySelector(".strip.big");
@@ -677,7 +683,7 @@ function openD(id,push=true){
   $("sIn").querySelectorAll("[data-l]").forEach(fill);
   $("sX").onclick=closeD;
   $("sIn").querySelector(".fav").onclick=e=>onGridClick({target:e.currentTarget,stopPropagation(){}});
-  $("sShare").onclick=e=>{navigator.clipboard?.writeText(ORIG+o.p).then(()=>e.target.textContent="✓",()=>{})};
+  $("sShare").onclick=$("sShare2").onclick=()=>shareListing(o);
   if($("sMap"))$("sMap").onclick=()=>{closeD();location.hash="mappa";setTimeout(()=>focusMap(o),350)};
   $("sAsk").onclick=()=>{closeD();location.hash="contatti";$("cMsg").value=body;$("cUff").value=ufficio[3];setTimeout(()=>$("cNome").focus(),300)};
   if(!$("sheet").open)$("sheet").showModal();$("sIn").scrollTop=0;
@@ -925,6 +931,7 @@ function applyLive(list,ev){
     else{const ll=zoneLL(x.loc);const o=prep({...x,id:"N"+i,ord:i,nuovo:true,fs:[],urls:x.cover?[x.cover]:[],nfoto:0,lat:ll?ll[0]:null,lon:ll?ll[1]:null,cl:"",ipe:""});next.push(o);n++}});
   const pos=new Map(ev.map((p,i)=>[p,i+1]));next.forEach(o=>{o.ev=pos.get(o.p)||0});
   D=next;fillSelects();renderEv();$("nImm").textContent=D.length;render();if(M)drawPins();
+  if(location.hash.startsWith("#i-")&&!$("sheet").open)route();
   $("syncNote").textContent=`Annunci aggiornati in tempo reale dal catalogo di immobiliaretimavo.com (${D.length} immobili).`;
 }
 async function liveDetail(o){
@@ -939,6 +946,24 @@ async function liveDetail(o){
   }catch(e){o.detailLoaded=true}
 }
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* share a listing: native share sheet on phones (WhatsApp, Messaggi, Mail...), otherwise a small panel with copy and quick links */
+const appLink=o=>location.origin+location.pathname.replace(/index\.html$/,"")+"#i-"+o.ref.replace(/[^A-Za-z0-9]/g,"-");
+function shareListing(o){
+  const url=appLink(o),title=`${o.tipo} ${o.opz==="A"?"in affitto":"in vendita"} · ${o.com}${o.zona?" "+o.zona:""}`,text=`${title} · ${o.pv?o.price:"Prezzo su richiesta"} · Rif. ${o.ref} – Immobiliare Timavo`;
+  if(navigator.share){navigator.share({title,text,url}).catch(()=>{});return}
+  shareBox(url,text);
+}
+function shareBox(url,text){
+  let b=$("shareBox");if(!b){b=document.createElement("div");b.id="shareBox";b.className="shbox";b.setAttribute("role","dialog");b.setAttribute("aria-label","Condividi immobile");$("sheet").appendChild(b)}
+  const enc=encodeURIComponent;
+  b.innerHTML=`<b>Condividi questo immobile</b><div class="shurl"><input readonly value="${esc(url)}" aria-label="Link dell'immobile"><button class="btn y" id="shCopy">Copia link</button></div>
+   <div class="acts"><a class="btn g" href="https://wa.me/?text=${enc(text+" "+url)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn g" href="mailto:?subject=${enc(text)}&body=${enc(text+"\n"+url)}">Email</a><a class="btn g" href="https://www.facebook.com/sharer/sharer.php?u=${enc(url)}" target="_blank" rel="noopener">Facebook</a><button class="btn g" id="shClose">Chiudi</button></div>`;
+  b.hidden=false;b.querySelector("input").select();
+  $("shCopy").onclick=e=>{const done=()=>e.target.textContent="Copiato ✓";(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(done,()=>{b.querySelector("input").select();document.execCommand&&document.execCommand("copy");done()})};
+  $("shClose").onclick=()=>b.hidden=true;
+}
+$("sheet").addEventListener("close",()=>{const b=$("shareBox");if(b)b.hidden=true});
 
 /* boot */
 $("grid").innerHTML=Array.from({length:6},()=>'<div class="sk"></div>').join("");
