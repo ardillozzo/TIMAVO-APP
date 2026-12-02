@@ -294,6 +294,13 @@ select,option,optgroup{color-scheme:light dark;background-color:var(--card);colo
 .sgall{display:block;width:100%;border:0;background:none;color:var(--ink);font-weight:700;padding:10px;border-radius:10px;cursor:pointer;text-align:center}
 .sgall:hover{background:var(--bg)}
 .sgnone{padding:12px;color:var(--soft);font-size:14px}
+/* price inputs */
+.prow{display:flex;align-items:center;gap:8px}
+.prow span{color:var(--soft)}
+.pin2{font:400 16px "Instrument Sans",sans-serif;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.pin2:focus{border-color:var(--ink);outline:none}
+.mchip label{font-size:14px;margin-right:6px;white-space:nowrap}
+.mpin{min-height:34px;width:110px;padding:4px 8px;border-radius:8px;background:#fff;color:#1c1c1e;border-color:#d1d1d6}
 /* featured */
 .evs{margin:4px 0 30px}
 .evh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}
@@ -389,7 +396,7 @@ select,option,optgroup{color-scheme:light dark;background-color:var(--card);colo
             <label class="f" for="fCat">Categoria<select id="fCat"><option value="">Tutte</option><option value="R">Residenziali</option><option value="P">Commerciali</option><option value="T">Terreni</option></select></label>
             <label class="f" for="fCom">Comune<select id="fCom"><option value="">Tutti i comuni</option></select></label>
             <label class="f" for="fTipo">Tipologia<select id="fTipo"><option value="">Ogni tipologia</option></select></label>
-            <label class="f" for="fMax">Prezzo massimo<select id="fMax"><option value="">Qualsiasi prezzo</option><option>150000</option><option>200000</option><option>250000</option><option>300000</option><option>400000</option><option>600000</option></select></label>
+            <div class="f"><span id="lPrz">Prezzo (€)</span><div class="prow" role="group" aria-labelledby="lPrz"><input id="fMin" class="pin2" inputmode="numeric" autocomplete="off" placeholder="da, es. 100.000" aria-label="Prezzo minimo"><span aria-hidden="true">–</span><input id="fMax" class="pin2" inputmode="numeric" autocomplete="off" placeholder="a, es. 300.000" aria-label="Prezzo massimo"></div></div>
             <label class="f" for="fCam">Camere<select id="fCam"><option value="">Qualsiasi</option><option value="1">1 o più</option><option value="2">2 o più</option><option value="3">3 o più</option><option value="4">4 o più</option></select></label>
             <label class="ck fg" for="fGia"><input id="fGia" type="checkbox"><span>Solo con giardino</span></label>
           </div>
@@ -412,7 +419,7 @@ select,option,optgroup{color-scheme:light dark;background-color:var(--card);colo
           <div class="mtop">
             <div class="mseg" role="group" aria-label="Contratto"><button data-mo="V" aria-pressed="true">In vendita</button><button data-mo="A" aria-pressed="false">In affitto</button></div>
             <span class="mchip"><label for="mCat" class="skip">Categoria</label><select id="mCat"><option value="">Tutte le categorie</option><option value="R">Residenziali</option><option value="P">Commerciali</option><option value="T">Terreni</option></select></span>
-            <span class="mchip"><label for="mMax" class="skip">Prezzo massimo</label><select id="mMax"><option value="">Qualsiasi prezzo</option><option value="150000">Fino a € 150.000</option><option value="250000">Fino a € 250.000</option><option value="400000">Fino a € 400.000</option></select></span>
+            <span class="mchip"><label for="mMax">Fino a €</label><input id="mMax" class="pin2 mpin" inputmode="numeric" autocomplete="off" placeholder="qualsiasi"></span>
           </div>
           <button class="locbtn" id="mHome" aria-label="Torna a Reggio Emilia"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z" fill="currentColor"/></svg></button>
         </div>
@@ -547,7 +554,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ORIG="https://www.immobiliaretimavo.com/";
 let D=[],shown=24;
-const st={o:"V",c:"",com:"",tipo:"",max:"",cam:"",g:false,q:"",ord:""};
+const st={o:"V",c:"",com:"",tipo:"",min:"",max:"",cam:"",g:false,q:"",ord:""};
+const num=v=>{const n=parseInt(String(v).replace(/[^\d]/g,""),10);return n>0?n:""};
+const fmt=n=>n?n.toLocaleString("it-IT"):"";
 let favs=[];try{favs=JSON.parse(localStorage.getItem("tmv-favs")||"[]")}catch(e){}
 const saveF=()=>{try{localStorage.setItem("tmv-favs",JSON.stringify(favs))}catch(e){}const n=$("favN");n.hidden=!favs.length;n.textContent=favs.length};
 
@@ -596,7 +605,7 @@ function card(o){
 }
 function filtered(){
   const q=st.q.trim().toLowerCase();
-  let r=D.filter(o=>(!st.o||o.opz===st.o)&&(!st.c||o.cat===st.c)&&(!st.com||o.com===st.com)&&(!st.tipo||o.tipo===st.tipo)&&(!st.max||(o.pv&&o.pv<=+st.max))&&(!st.cam||o.cam>=+st.cam)&&(!st.g||o.gia)&&(!q||q.split(/\s+/).every(w=>o.hay.includes(w))));
+  let r=D.filter(o=>(!st.o||o.opz===st.o)&&(!st.c||o.cat===st.c)&&(!st.com||o.com===st.com)&&(!st.tipo||o.tipo===st.tipo)&&(!st.min||(o.pv&&o.pv>=st.min))&&(!st.max||(o.pv&&o.pv<=st.max))&&(!st.cam||o.cam>=+st.cam)&&(!st.g||o.gia)&&(!q||q.split(/\s+/).every(w=>o.hay.includes(w))));
   if(!st.ord)r.sort((a,b)=>(a.ord??9e9)-(b.ord??9e9));
   if(st.ord==="pa")r.sort((a,b)=>(a.pv??9e9)-(b.pv??9e9));
   if(st.ord==="pd")r.sort((a,b)=>(b.pv??0)-(a.pv??0));
@@ -608,7 +617,7 @@ function render(){
   $("count").textContent=r.length===1?"1 immobile":r.length+" immobili";
   $("grid").innerHTML=r.length?r.slice(0,shown).map(card).join(""):`<div class="empty" style="grid-column:1/-1"><h3>Nessun immobile con questi filtri</h3><p style="margin-top:6px">Prova ad allargare la ricerca, oppure lasciaci la tua richiesta: ti avvisiamo noi.</p><div class="acts" style="justify-content:center;margin-top:14px"><button class="btn g" data-clear>Azzera filtri</button><a class="btn y" href="#contatti">Lascia una richiesta</a></div></div>`;
   watch($("grid"));fSummary();$("fGo").textContent=r.length?`Mostra ${r.length} immobili`:"Nessun risultato";$("moreB").hidden=r.length<=shown;$("moreB").textContent=`Mostra altri ${Math.min(24,r.length-shown)} immobili`;
-  const active=st.c||st.com||st.tipo||st.max||st.cam||st.g||st.q;$("clear").hidden=!active;
+  const active=st.c||st.com||st.tipo||st.min||st.max||st.cam||st.g||st.q;$("clear").hidden=!active;
 }
 function renderFav(){
   const r=D.filter(o=>favs.includes(o.ref));
@@ -622,8 +631,6 @@ function fillSelects(){
   $("comuni").innerHTML=coms.map(c=>`<option value="${esc(c)}">`).join("");
   const tip=[...new Set(D.map(o=>o.tipo))].sort((a,b)=>a.localeCompare(b,"it"));
   $("fTipo").innerHTML=`<option value="">Ogni tipologia</option>`+tip.map(t=>`<option>${esc(t)}</option>`).join("");
-  $("fMax").querySelectorAll("option[value]").forEach(()=>{});
-  [...$("fMax").options].forEach(op=>{if(op.value)op.textContent="Fino a € "+(+op.value).toLocaleString("it-IT")});
 }
 
 /* card interactions */
@@ -684,7 +691,12 @@ document.addEventListener("keydown",e=>{if(!$("sheet").open)return;const s=$("sI
 /* filters */
 function setO(v){st.o=v;document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===v));shown=24;render()}
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>setO(b.dataset.o));
-const FL={fCat:"c",fCom:"com",fTipo:"tipo",fMax:"max",fCam:"cam"};
+const FL={fCat:"c",fCom:"com",fTipo:"tipo",fCam:"cam"};
+let pT=null;
+[["fMin","min"],["fMax","max"]].forEach(([id,k])=>{const el=$(id);
+  el.addEventListener("input",()=>{clearTimeout(pT);pT=setTimeout(()=>{st[k]=num(el.value);shown=24;render()},250)});
+  el.addEventListener("blur",()=>{st[k]=num(el.value);el.value=fmt(st[k]);shown=24;render()});
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();el.blur();$("fGo").click()}})});
 function fToggle(o){const p=$("fPanel");p.hidden=o===undefined?!p.hidden:!o;$("fOpen").setAttribute("aria-expanded",!p.hidden)}
 $("fOpen").onclick=e=>{e.stopPropagation();fToggle()};
 document.addEventListener("click",e=>{if(!$("fPanel").hidden&&!e.target.closest(".fbar"))fToggle(false)});
@@ -694,9 +706,9 @@ $("fGia").onchange=e=>{st.g=e.target.checked;shown=24;render()};
 $("fGo").onclick=()=>{fToggle(false);$("count").scrollIntoView({behavior:"smooth",block:"start"})};
 $("fReset").onclick=()=>clearAll();
 const lab={c:{R:"Residenziali",P:"Commerciali",T:"Terreni"}};
-function fSummary(){const it=[];if(st.c)it.push(["fCat",lab.c[st.c]]);if(st.com)it.push(["fCom",st.com]);if(st.tipo)it.push(["fTipo",st.tipo]);if(st.max)it.push(["fMax","Fino a € "+(+st.max).toLocaleString("it-IT")]);if(st.cam)it.push(["fCam",st.cam+"+ camere"]);if(st.g)it.push(["fGia","Con giardino"]);
+function fSummary(){const it=[];if(st.c)it.push(["fCat",lab.c[st.c]]);if(st.com)it.push(["fCom",st.com]);if(st.tipo)it.push(["fTipo",st.tipo]);if(st.min||st.max)it.push(["fPrz",st.min&&st.max?`€ ${fmt(st.min)} – ${fmt(st.max)}`:st.min?`Da € ${fmt(st.min)}`:`Fino a € ${fmt(st.max)}`]);if(st.cam)it.push(["fCam",st.cam+"+ camere"]);if(st.g)it.push(["fGia","Con giardino"]);
   $("fN").hidden=!it.length;$("fN").textContent=it.length;$("fSum").innerHTML=it.map(([id,t])=>`<button data-rm="${id}" aria-label="Rimuovi filtro ${esc(t)}">${esc(t)} ✕</button>`).join("")}
-$("fSum").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;const id=b.dataset.rm;if(id==="fGia"){$("fGia").checked=false;st.g=false}else{$(id).value="";st[FL[id]]=""}shown=24;render()};
+$("fSum").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;const id=b.dataset.rm;if(id==="fGia"){$("fGia").checked=false;st.g=false}else if(id==="fPrz"){$("fMin").value=$("fMax").value="";st.min=st.max=""}else{$(id).value="";st[FL[id]]=""}shown=24;render()};
 $("ord").onchange=e=>{st.ord=e.target.value;shown=24;render()};
 /* search: suggestions open the listing directly */
 let sgList=[],sgIdx=-1;
@@ -719,7 +731,7 @@ document.addEventListener("click",e=>{if(!e.target.closest("#qf"))sgClose()});
 $("qf").onsubmit=e=>{e.preventDefault();const q=$("q").value.trim();if(!q){sgClose();return}const all=sgFind(q);
   if(all.length===1||(sgIdx>=0&&!$("sug").hidden&&sgList[sgIdx]&&(all.length<=6||sgList[sgIdx].ref.toLowerCase()===q.toLowerCase().replace(/^rif\.?\s*/,"")))){const o=all.length===1?all[0]:sgList[sgIdx];sgClose();$("q").blur();openD(o.id);return}
   sgShowAll()};
-function clearAll(){Object.assign(st,{c:"",com:"",tipo:"",max:"",cam:"",g:false,q:""});$("q").value="";Object.keys(FL).forEach(i=>$(i).value="");$("fGia").checked=false;shown=24;render()}
+function clearAll(){Object.assign(st,{c:"",com:"",tipo:"",min:"",max:"",cam:"",g:false,q:""});$("q").value="";Object.keys(FL).forEach(i=>$(i).value="");$("fMin").value=$("fMax").value="";$("fGia").checked=false;shown=24;render()}
 $("clear").onclick=clearAll;
 $("moreB").onclick=()=>{shown+=24;render()};
 
@@ -853,7 +865,7 @@ $("mList").addEventListener("click",e=>{const b=e.target.closest("[data-mid]");i
 $("mList").addEventListener("dblclick",e=>{const b=e.target.closest("[data-mid]");if(b)openD(b.dataset.mid)});
 $("mOut").addEventListener("click",e=>{const b=e.target.closest("[data-far]");if(!b)return;const arr=D.filter(o=>o.far&&o.com===b.dataset.far&&o.opz===ms.o);renderList(arr,b.dataset.far,"Fuori dalla mappa di Reggio Emilia")});
 document.querySelectorAll("[data-mo]").forEach(b=>b.onclick=()=>{ms.o=b.dataset.mo;document.querySelectorAll("[data-mo]").forEach(x=>x.setAttribute("aria-pressed",x===b));sel=null;drawPins()});
-$("mCat").onchange=e=>{ms.c=e.target.value;drawPins()};$("mMax").onchange=e=>{ms.max=e.target.value;drawPins()};
+$("mCat").onchange=e=>{ms.c=e.target.value;drawPins()};{let mT=null;const mm=$("mMax");mm.addEventListener("input",()=>{clearTimeout(mT);mT=setTimeout(()=>{ms.max=num(mm.value);drawPins()},300)});mm.addEventListener("blur",()=>{ms.max=num(mm.value);mm.value=fmt(ms.max)});mm.addEventListener("keydown",e=>{if(e.key==="Enter")mm.blur()})}
 $("mHome").onclick=()=>M&&M.flyTo(RE,11,{duration:.6});
 
 function renderEv(){
