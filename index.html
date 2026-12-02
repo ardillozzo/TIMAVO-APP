@@ -366,6 +366,15 @@ dialog.sheet{position:fixed}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}.ic{transition:none}}
 </style>
 <style id="x-css">
+/* lingua */
+.lng{position:relative}
+.lngb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid var(--onY);background:transparent;color:var(--onY);font-weight:800;cursor:pointer;font-size:14px}
+.lngb:hover{background:var(--onY);color:var(--y)}
+.lngm{position:absolute;right:0;top:52px;z-index:90;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 34px rgb(0 0 0/.25);padding:6px;display:flex;flex-direction:column;min-width:170px}
+.lngm[hidden]{display:none}
+.lngm button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px;font-weight:600;cursor:pointer;min-height:44px}
+.lngm button:hover{background:var(--bg)}.lngm button[aria-pressed=true]{background:var(--yt)}
+@media(max-width:860px){.lng{order:2;margin-left:auto}.lng~.upd{margin-left:6px}.lngb{padding:0 10px}}
 /* rifiniture: transizioni tra pagine, comparsa schede, caricamento foto */
 @media(prefers-reduced-motion:no-preference){
  ::view-transition-old(root){animation:vtOut .16s ease-in both}
@@ -415,7 +424,7 @@ dialog.sheet{position:fixed}
 .sitem .nw{display:inline-block;background:#d93b1e;color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .sitem .row{display:flex;gap:8px}
 .sitem .row .btn{min-height:40px;padding:0 14px;font-size:14.5px}
-.newbar{position:fixed;left:50%;translate:-50% 0;top:calc(80px + env(safe-area-inset-top));z-index:85;background:#17150f;color:#fff;border-radius:14px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgb(0 0 0/.3);font-weight:600;font-size:14.5px;max-width:calc(100vw - 24px);animation:up .35s}
+.newbar{width:max-content;position:fixed;left:50%;translate:-50% 0;top:calc(80px + env(safe-area-inset-top));z-index:85;background:#17150f;color:#fff;border-radius:14px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgb(0 0 0/.3);font-weight:600;font-size:14.5px;max-width:calc(100vw - 24px);animation:up .35s}
 .newbar a{background:#fcc800;color:#17150f;border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:700;white-space:nowrap}
 .newbar button{border:0;background:none;color:#fff;font-size:16px;cursor:pointer;width:32px;height:32px}
 
@@ -519,6 +528,7 @@ dialog.cpol::backdrop{background:rgb(15 14 12/.6)}
       <button class="qbtn" type="submit">Cerca</button>
       <div class="sug" id="sug" role="listbox" aria-label="Immobili trovati" hidden></div>
     </form>
+    <div class="lng" data-noi18n><button class="lngb" id="lngBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua / Language" title="Lingua / Language"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="lngNow">IT</span></button><div class="lngm" id="lngMenu" role="menu" hidden><button type="button" role="menuitemradio" data-lng="it" lang="it">🇮🇹 Italiano</button><button type="button" role="menuitemradio" data-lng="en" lang="en">🇬🇧 English</button><button type="button" role="menuitemradio" data-lng="de" lang="de">🇩🇪 Deutsch</button></div></div>
     <button class="upd" id="updBtn" type="button" aria-label="Aggiorna l'app e gli annunci" title="Aggiorna"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aggiorna</span></button>
     <div class="phones">
       <a class="pill" href="tel:+390522306741">Reggio E. 0522 306741</a>
@@ -1211,6 +1221,7 @@ async function liveDetail(o){
 
 /* ricerche salvate: avvisano quando arriva un immobile adatto (nell'app e, se attivi gli avvisi, anche a telefono chiuso) */
 let SS=[];try{SS=JSON.parse(localStorage.getItem("tmv-searches")||"[]")}catch(e){}
+document.addEventListener("tmv-lang",()=>pushSync());
 const saveSS=()=>{try{localStorage.setItem("tmv-searches",JSON.stringify(SS))}catch(e){}pushSync()};
 const critNow=()=>{const c={o:st.o,c:st.c,com:st.com,tipo:st.tipo,min:st.min,max:st.max,cam:st.cam,g:st.g,q:st.q.trim()};Object.keys(c).forEach(k=>{if(!c[k])delete c[k]});return c};
 const sameCrit=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -1443,6 +1454,7 @@ saveF();
 Promise.all([fetch("data.json").then(r=>r.json()),fetch("zone.json").then(r=>r.json()).catch(()=>({}))]).then(([j,z])=>{ZONE=z;D=j.map(prep);fillSelects();renderEv();$("nImm").textContent=D.length;render();route();liveSync()}).catch(()=>{$("grid").innerHTML='<div class="empty" style="grid-column:1/-1">Non è stato possibile caricare gli immobili. Riprova tra poco.</div>';route()});
 }
 </script>
+<script src="i18n.js"></script>
 <script>
 /* Badge "Powered by Netlify": se presente, alza il menu in basso sopra il badge */
 (function(){const R=document.documentElement;let ro;

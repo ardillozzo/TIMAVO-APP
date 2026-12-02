@@ -1,5 +1,5 @@
 /* Immobiliare Timavo: keeps the app shell on the phone so it opens fast; listings from /api always go to the network */
-const V = "timavo-v15";
+const V = "timavo-v16";
 const CORE = ["./", "index.html", "data.json", "zone.json", "geo.json", "roads.json", "lib/leaflet.js", "lib/leaflet.css",
   "site/logo.svg", "site/team.jpg", "manifest.webmanifest", "icons/icon-192.png",
   "fonts/archivo-latin-wdth-normal.woff2", "fonts/instrument-sans-latin-400-normal.woff2",
@@ -10,7 +10,7 @@ self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/")) return;
   // pages and listing data: always try the network first so a new version shows at once; the copy is only for offline use
-  if (e.request.mode === "navigate" || /\/(index\.html|data\.json|sw\.js)?$/.test(u.pathname)) {
+  if (e.request.mode === "navigate" || /\/(index\.html|data\.json|sw\.js|i18n\.js)?$/.test(u.pathname)) {
     e.respondWith(fetch(e.request).then(r => { if (r.ok) { const cp = r.clone(); caches.open(V).then(c => c.put(e.request, cp)); } return r; }).catch(() => caches.match(e.request)));
     return;
   }
