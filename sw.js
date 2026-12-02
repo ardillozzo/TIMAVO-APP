@@ -11,7 +11,7 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/")) return;
   // pages and listing data: always try the network first so a new version shows at once; the copy is only for offline use
   if (e.request.mode === "navigate" || /\/(index\.html|data\.json|sw\.js)?$/.test(u.pathname)) {
-    e.respondWith(fetch(e.request).then(r => { if (r.ok) caches.open(V).then(c => c.put(e.request, r.clone())); return r; }).catch(() => caches.match(e.request)));
+    e.respondWith(fetch(e.request).then(r => { if (r.ok) { const cp = r.clone(); caches.open(V).then(c => c.put(e.request, cp)); } return r; }).catch(() => caches.match(e.request)));
     return;
   }
   e.respondWith(caches.open(V).then(async c => {
