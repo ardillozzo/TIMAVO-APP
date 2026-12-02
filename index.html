@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-build="20261202141506">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -307,6 +307,19 @@ select,option,optgroup{color-scheme:light dark;background-color:var(--card);colo
 .shurl{display:flex;gap:8px}
 .shurl input{flex:1;min-width:0;font:400 15px "Instrument Sans",sans-serif;min-height:46px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 dialog.sheet{position:fixed}
+/* update button + banner */
+.upd{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid var(--onY);background:transparent;color:var(--onY);font-weight:700;cursor:pointer}
+.upd:hover{background:var(--onY);color:var(--y)}
+.upd.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.updbar{position:fixed;left:50%;translate:-50% 0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:center;gap:12px;background:#17150f;color:#fff;padding:10px 10px 10px 16px;border-radius:16px;box-shadow:0 10px 30px rgb(0 0 0/.3);max-width:calc(100% - 24px)}
+.updbar[hidden]{display:none}
+.updbar button{border:0;border-radius:10px;background:#fcc800;color:#17150f;font-weight:800;min-height:40px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:81;background:#17150f;color:#fff;padding:12px 16px;border-radius:14px;font-weight:600;box-shadow:0 10px 30px rgb(0 0 0/.3)}
+@media(min-width:861px){.updbar,.toast{bottom:24px}}
+@media(max-width:860px){.upd{order:2;margin-left:auto}.q{order:3}}
+@media(max-width:600px){.upd span{display:none}.upd{padding:0;width:44px;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.upd.spin svg{animation:none}}
 /* featured */
 .evs{margin:4px 0 30px}
 .evh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}
@@ -349,6 +362,7 @@ dialog.sheet{position:fixed}
       <button class="qbtn" type="submit">Cerca</button>
       <div class="sug" id="sug" role="listbox" aria-label="Immobili trovati" hidden></div>
     </form>
+    <button class="upd" id="updBtn" type="button" aria-label="Aggiorna l'app e gli annunci" title="Aggiorna"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aggiorna</span></button>
     <div class="phones">
       <a class="pill" href="tel:+390522306741">Reggio E. 0522 306741</a>
       <a class="pill" href="tel:+3905221750089">Albinea 0522 1750089</a>
@@ -948,7 +962,23 @@ async function liveDetail(o){
     if(cur===o&&$("sheet").open){const sc=$("sIn").scrollTop;openD(o.id,false);$("sIn").scrollTop=sc}
   }catch(e){o.detailLoaded=true}
 }
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* updates: button to refresh app + listings without closing it, and a banner when a new version is published */
+function toast(msg){const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+let SWR=null;
+async function checkUpdate(){try{if(SWR)await SWR.update()}catch(e){}
+  try{const r=await fetch("index.html?v="+Date.now(),{cache:"no-store"});const t=await r.text();const cur=document.documentElement.dataset.build;const nb=(t.match(/data-build="([^"]+)"/)||[])[1];return nb&&cur&&nb!==cur}catch(e){return false}}
+function showUpdBar(){let b=$("updBar");if(!b){b=document.createElement("div");b.id="updBar";b.className="updbar";b.setAttribute("role","status");b.innerHTML='<span>È disponibile una nuova versione dell\'app.</span><button type="button" id="updNow">Aggiorna ora</button>';document.body.appendChild(b);$("updNow").onclick=()=>hardReload()}b.hidden=false}
+function hardReload(){try{localStorage.removeItem("tmv-live")}catch(e){}const go=()=>location.reload();if(SWR&&SWR.waiting){SWR.waiting.postMessage("skip");setTimeout(go,300)}else go()}
+$("updBtn").onclick=async()=>{const b=$("updBtn");b.classList.add("spin");b.disabled=true;
+  const newer=await checkUpdate();
+  if(newer){hardReload();return}
+  try{localStorage.removeItem("tmv-live")}catch(e){}
+  await liveSync(true);b.classList.remove("spin");b.disabled=false;toast("App e annunci aggiornati")};
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").then(r=>{SWR=r}).catch(()=>{});
+  const poll=async()=>{if(document.visibilityState==="visible"&&await checkUpdate())showUpdBar()};
+  document.addEventListener("visibilitychange",poll);setInterval(poll,5*60e3);
+}
 
 /* share a listing: native share sheet on phones (WhatsApp, Messaggi, Mail...), otherwise a small panel with copy and quick links */
 const appLink=o=>location.origin+"/i/"+(o.p.split("/")[1]||"");
