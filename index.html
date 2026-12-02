@@ -569,6 +569,8 @@ const saveF=()=>{try{localStorage.setItem("tmv-favs",JSON.stringify(favs))}catch
 const ico={mq:'<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h5V4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',cam:'<svg viewBox="0 0 24 24"><path d="M3 18v-7h18v7M3 14h18M6 11V7h5v4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',bag:'<svg viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V5a2 2 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>',gi:'<svg viewBox="0 0 24 24"><path d="M12 20v-8M12 12c-4 0-6-3-6-7 4 0 6 3 6 7zm0 0c3 0 5-2 5-5-3 0-5 2-5 5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>'};
 const heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>';
 
+/* listings of partner agencies: reference = agency code + "/" + their number (e.g. 654/31350, 800/356/V) */
+function isExt(ref){const p=String(ref||"").trim().split("/");if(p.length<2)return false;if(p[0]==="654"||p.length>=3)return true;return /^\d{1,4}$/.test(p[0])&&/^\d{3,}$/.test(p[1])}
 function prep(o){
   const [com,zona]=o.loc.split(" - ").map(s=>s.trim());
   const tc=s=>s&&s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s'-])\p{L}/gu,m=>m.toUpperCase()):s;
@@ -578,7 +580,7 @@ function prep(o){
   const n=+(o.price.replace(/[^\d]/g,""));o.pv=n>0?n:null;
   o.mq=parseInt(o.car?.Superficie)||0;o.cam=parseFloat((o.car?.Camere||"").replace(",","."))||0;o.bag=parseInt(o.car?.Bagni)||0;
   o.gia=o.car?.Giardino&&o.car.Giardino!=="-"&&o.car.Giardino!=="no"?o.car.Giardino.replace(" m2"," m²"):"";
-  o.nf=(o.fs||[]).length;o.far=!!o.lat&&(o.lat<44.2||o.lat>45.1||o.lon<10.0||o.lon>11.2);if(o.far&&!o.lat&&o.flat){o.lat=o.flat}o.hay=(o.ref+" "+o.loc+" "+o.title+" "+o.desc).toLowerCase();
+  o.ext=isExt(o.ref);o.nf=(o.fs||[]).length;o.far=!!o.lat&&(o.lat<44.2||o.lat>45.1||o.lon<10.0||o.lon>11.2);if(o.far&&!o.lat&&o.flat){o.lat=o.flat}o.hay=(o.ref+" "+o.loc+" "+o.title+" "+o.desc).toLowerCase();
   return o;
 }
 const priceHTML=o=>o.pv?`<div class="price">${esc(o.price)}${o.opz==="A"?' <small style="font:500 14px Instrument Sans;color:var(--soft)">/mese</small>':""}</div>`:`<div class="price inf">${esc(o.price||"Prezzo su richiesta")}</div>`;
@@ -612,7 +614,7 @@ function card(o){
 function filtered(){
   const q=st.q.trim().toLowerCase();
   let r=D.filter(o=>(!st.o||o.opz===st.o)&&(!st.c||o.cat===st.c)&&(!st.com||o.com===st.com)&&(!st.tipo||o.tipo===st.tipo)&&(!st.min||(o.pv&&o.pv>=st.min))&&(!st.max||(o.pv&&o.pv<=st.max))&&(!st.cam||o.cam>=+st.cam)&&(!st.g||o.gia)&&(!q||q.split(/\s+/).every(w=>o.hay.includes(w))));
-  if(!st.ord)r.sort((a,b)=>(a.ord??9e9)-(b.ord??9e9));
+  if(!st.ord)r.sort((a,b)=>(a.ext-b.ext)||((a.ord??9e9)-(b.ord??9e9)));
   if(st.ord==="pa")r.sort((a,b)=>(a.pv??9e9)-(b.pv??9e9));
   if(st.ord==="pd")r.sort((a,b)=>(b.pv??0)-(a.pv??0));
   if(st.ord==="mq")r.sort((a,b)=>b.mq-a.mq);
@@ -890,7 +892,7 @@ $("mHome").onclick=()=>M&&M.flyTo(RE,11,{duration:.6});
 
 function renderEv(){
   const r=D.filter(o=>o.ev).sort((a,b)=>a.ev-b.ev);if(r.length){$("evs").hidden=false;$("evRow").innerHTML=r.map(card).join("");watch($("evRow"))}
-  const rc=D.filter(o=>o.ord!=null&&o.cat==="R").sort((a,b)=>(b.cat==="R")-(a.cat==="R")||a.ord-b.ord).slice(0,12);
+  const rc=D.filter(o=>o.ord!=null&&o.cat==="R").sort((a,b)=>(a.ext-b.ext)||a.ord-b.ord).slice(0,12);
   if(rc.length){$("recs").hidden=false;$("recRow").innerHTML=rc.map(card).join("");watch($("recRow"))}
 }
 ["evRow","recRow"].forEach(id=>{const row=$(id);row.addEventListener("click",onGridClick);
