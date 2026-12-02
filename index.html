@@ -365,6 +365,93 @@ dialog.sheet{position:fixed}
 @media(max-width:600px){.hhero{display:block;min-height:0}.hhero img{position:static;aspect-ratio:3/2;height:auto}.hhero .ov{background:#17150f}.hstats{flex-wrap:nowrap;width:100%}.hstats div{flex:1;min-width:0;padding:8px 10px}.hstats b{font-size:20px}.hbar>*{width:100%}.hbar .btn{flex:1}.hbar .btn.g{display:none}.hbar .seg{width:100%}.hbar .seg button{flex:1}.form{grid-template-columns:minmax(0,1fr)}.brand img{height:32px}.arr{display:none}.bar{padding-top:max(10px,env(safe-area-inset-top))}}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}.ic{transition:none}}
 </style>
+<style id="x-css">
+/* mappa: disegna zona, vicino a me */
+.mtools{display:flex;gap:8px}
+.mtool{gap:6px;font:600 14.5px -apple-system,"Instrument Sans",sans-serif;padding:0 12px}
+.mtool[aria-pressed=true]{background:#17150f;color:#fcc800}
+.drawov{position:absolute;inset:0;z-index:610;touch-action:none;cursor:crosshair}
+.drawhint{position:absolute;z-index:640;left:50%;top:70px;translate:-50% 0;background:#17150f;color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgb(0 0 0/.3);white-space:nowrap;pointer-events:none}
+.medot{width:18px;height:18px;border-radius:50%;background:#0a84ff;border:3px solid #fff;box-shadow:0 0 0 6px rgb(10 132 255/.25),0 1px 4px rgb(0 0 0/.3);transform:translate(-50%,-50%)}
+@media(max-width:480px){.mtool span{display:none}.mtool{width:42px;justify-content:center;padding:0}}
+
+/* prenota visita */
+dialog.vis{border:0;border-radius:22px;padding:0;width:min(560px,96vw);max-height:92dvh;background:var(--card);color:var(--ink)}
+dialog.vis::backdrop{background:rgb(15 14 12/.6);backdrop-filter:blur(3px)}
+.visIn{padding:20px;overflow:auto;max-height:92dvh;display:flex;flex-direction:column;gap:14px}
+.visIn h2{font-size:22px;padding-right:44px}
+.visIn .sub{color:var(--soft);font-size:14px;margin-top:-8px}
+.visX{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);cursor:pointer;font-size:16px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.days button,.slots button{flex:none;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;cursor:pointer;scroll-snap-align:start}
+.days button{width:64px;padding:8px 0;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.days small{font-size:12px;color:var(--soft);text-transform:capitalize}.days b{font:800 20px Archivo,sans-serif}
+.slots{display:flex;gap:8px;flex-wrap:wrap}.slots button{min-height:44px;padding:0 14px;font-weight:600}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:#17150f;border-color:#17150f;color:#fcc800}
+.days button[aria-pressed=true] small{color:#fcc800}
+.vlab{font-weight:700;font-size:14px;margin-bottom:-6px}
+/* calcolo mutuo */
+.mutuo{margin-top:22px;background:var(--bg);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mgrid label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:600;color:var(--soft)}
+.mgrid input,.mgrid select{font:600 16px "Instrument Sans",sans-serif;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+.mres{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;background:var(--card);border-radius:14px;padding:12px 14px}
+.mres b{font:800 30px Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em}
+.mres span{font-weight:600}
+.mres small{flex-basis:100%;color:var(--soft);font-size:13.5px}
+.mnote{font-size:12.5px;color:var(--soft)}
+.mwarn{font-size:13px;color:#9a5b00}
+.btn.wa{background:#25d366;border-color:#25d366;color:#08331a}
+
+/* galleria a tutto schermo */
+dialog.lb{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;background:#000;color:#fff;overflow:hidden}
+dialog.lb::backdrop{background:#000}
+.lbT{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lbT::-webkit-scrollbar{display:none}
+.lbS{flex:0 0 100%;height:100%;display:grid;place-items:center;scroll-snap-align:center;overflow:hidden;touch-action:pan-x;position:relative}
+.lbS img{max-width:100%;max-height:100%;width:auto;height:auto;user-select:none;-webkit-user-drag:none;transition:transform .18s ease-out;will-change:transform;cursor:zoom-in}
+.lbT.zoom{overflow:hidden}.lbT.zoom .lbS{touch-action:none}.lbT.zoom img{cursor:grab}.lbT.drag img{transition:none}
+.lbTop{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 12px 10px 16px;background:linear-gradient(rgb(0 0 0/.55),transparent);pointer-events:none}
+.lbTop>*{pointer-events:auto}
+#lbC{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+.lbTop button{width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.16);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(6px)}
+.lbA{position:absolute;z-index:3;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;border:0;background:rgb(255 255 255/.16);color:#fff;font-size:30px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
+.lbA.l{left:14px}.lbA.r{right:14px}
+.lbHint{position:absolute;z-index:3;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;font-size:13px;color:rgb(255 255 255/.75);background:rgb(0 0 0/.4);padding:6px 12px;border-radius:999px;pointer-events:none;transition:opacity .4s}
+@media(hover:none){.lbA{display:none}}
+.gal .strip.big img{cursor:zoom-in}
+.gfull{position:absolute;right:12px;bottom:12px;z-index:2;width:44px;height:44px;border-radius:12px;border:0;background:rgb(0 0 0/.55);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.gal .gcount{z-index:2}
+
+/* cookie banner + policy */
+.ckb{position:fixed;z-index:2000;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));margin:auto;max-width:560px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 60px rgb(0 0 0/.35);padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+.ckb[hidden]{display:none}
+.ckb h2{font-size:19px;padding-right:36px}
+.ckb p{font-size:14.5px;color:var(--soft);line-height:1.45}
+.ckb a{color:var(--ink);font-weight:600}
+.ckx{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);cursor:pointer;font-size:15px}
+.ckrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ckrow .btn{min-height:46px;padding:0 12px;width:100%}
+.ckmore{border:0;background:none;color:var(--ink);font-weight:600;text-decoration:underline;cursor:pointer;min-height:40px;align-self:center}
+.ckopt{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.ckopt[hidden]{display:none}
+.ckopt label{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.4;cursor:pointer}
+.ckopt label b{display:block;font-size:15px}
+.ckopt label span{color:var(--soft)}
+.ckopt input{width:22px;height:22px;accent-color:#17150f;flex:none;margin-top:2px}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+dialog.cpol{border:0;border-radius:20px;padding:0;width:min(680px,94vw);max-height:86dvh;background:var(--card);color:var(--ink)}
+dialog.cpol::backdrop{background:rgb(15 14 12/.6)}
+.cpolIn{padding:22px 22px 18px;overflow:auto;max-height:86dvh;display:flex;flex-direction:column;gap:12px;font-size:15px}
+.cpolIn h2{font-size:24px}.cpolIn h3{margin-top:6px}
+.cpolIn table{border-collapse:collapse;width:100%;font-size:13.5px}
+.cpolIn td,.cpolIn th{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.cpolIn th{background:var(--bg)}
+.foot .lnk{border:0;background:none;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+.mapnote{position:absolute;z-index:640;left:14px;bottom:24px;max-width:calc(100% - 90px);background:var(--card);color:var(--ink);border-radius:12px;box-shadow:0 2px 10px rgb(0 0 0/.18);padding:8px 10px;font-size:13px;display:flex;gap:8px;align-items:center}
+.mapnote button{border:0;background:#fcc800;color:#17150f;border-radius:9px;font-weight:700;min-height:34px;padding:0 10px;cursor:pointer;white-space:nowrap}
+@media(max-width:860px){.ckb{bottom:calc(80px + max(env(safe-area-inset-bottom),var(--nlb,0px)))}.mapnote{bottom:14px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -454,6 +541,7 @@ dialog.sheet{position:fixed}
           <div id="map" role="application" aria-label="Mappa interattiva degli immobili"></div>
           <div class="mtop">
             <button class="mchip mfbtn" id="mfBtn" type="button" aria-expanded="false" aria-controls="mfPanel"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span id="mfLbl">Filtri · In vendita</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button>
+            <div class="mtools"><button class="mchip mtool" id="mDraw" type="button" aria-pressed="false" title="Disegna una zona sulla mappa"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c2-6 4-9 7-9s3 4 6 4 3-5 3-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="20" r="1.8" fill="currentColor"/></svg><span id="mDrawL">Disegna zona</span></button><button class="mchip mtool" id="mNear" type="button" title="Immobili vicino a me"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></svg><span>Vicino a me</span></button></div>
             <div class="mfpanel" id="mfPanel" hidden>
               <div class="mfrow"><span class="mflab">Contratto</span><div class="mseg" role="group" aria-label="Contratto"><button data-mo="V" aria-pressed="true">In vendita</button><button data-mo="A" aria-pressed="false">In affitto</button></div></div>
               <div class="mfrow"><label class="mflab" for="mCat">Categoria</label><select id="mCat" class="mfin"><option value="">Tutte le categorie</option><option value="R">Residenziali</option><option value="P">Commerciali</option><option value="T">Terreni</option></select></div>
@@ -575,11 +663,12 @@ dialog.sheet{position:fixed}
         <button class="btn" type="submit" style="grid-column:1/-1">Invia</button>
         <div class="ok" id="cOk" hidden></div>
       </form>
-      <details class="priv" style="margin-top:20px"><summary>Informativa privacy</summary><p>Titolare del trattamento è Immobiliare Timavo S.r.l., Viale Timavo 3, 42121 Reggio Emilia (RE). I dati inviati tramite i moduli (nome, telefono, email, messaggio) sono usati solo per rispondere alla richiesta e conservati per il tempo necessario. Il sito è ospitato da Netlify Inc. e i moduli sono recapitati via email tramite il servizio FormSubmit: entrambi agiscono come fornitori tecnici. I preferiti restano salvati solo sul tuo dispositivo; il sito non usa cookie di profilazione. Puoi chiedere accesso, rettifica o cancellazione dei dati scrivendo a info@immobiliaretimavo.com.</p></details>
+      <details class="priv" style="margin-top:20px"><summary>Informativa privacy</summary><p>Titolare del trattamento è Immobiliare Timavo S.r.l., Viale Timavo 3, 42121 Reggio Emilia (RE). I dati inviati tramite i moduli (nome, telefono, email, messaggio) sono usati solo per rispondere alla richiesta e conservati per il tempo necessario. Il sito è ospitato da Netlify Inc. e i moduli sono recapitati via email tramite il servizio FormSubmit: entrambi agiscono come fornitori tecnici. I preferiti restano salvati solo sul tuo dispositivo; il sito non usa cookie di profilazione né statistiche. Dettagli nella <button type="button" class="lnk" data-cpol style="font-weight:600">cookie policy</button>. Puoi chiedere accesso, rettifica o cancellazione dei dati scrivendo a info@immobiliaretimavo.com.</p></details>
     </section>
 
     <footer class="foot">
       <span>© 2026 Immobiliare Timavo S.r.l. · Viale Timavo, 3 · 42121 Reggio Emilia (RE) · R.E.A. RE-308617 · P. IVA 02733150359 · Capitale sociale € 10.000,00</span>
+      <nav aria-label="Note legali"><button type="button" class="lnk" data-cpol>Cookie policy</button><button type="button" class="lnk" data-ckpref>Preferenze cookie</button></nav>
       <nav aria-label="Social"><a href="https://www.facebook.com/ImmobiliareTimavo" rel="noopener">Facebook</a><a href="https://www.instagram.com/immobiliaretimavoreggioemilia" rel="noopener">Instagram</a><a href="https://www.wikicasa.it/agenzia-immobiliare/agenzia-680290" rel="noopener">Wikicasa</a></nav>
     </footer>
   </main>
@@ -587,6 +676,64 @@ dialog.sheet{position:fixed}
 
 <dialog class="sheet" id="sheet" aria-label="Scheda immobile"><div class="sIn" id="sIn"></div></dialog>
 
+<script>
+/* consenso cookie (linee guida Garante privacy 10/06/2021): scelta libera, "Rifiuta" e "Accetta" con lo stesso peso, X = rifiuto, scelta ricordata 6 mesi */
+(function(){
+const KEY="tmv-consent",DAYS=180;let c=null;
+try{c=JSON.parse(localStorage.getItem(KEY)||"null");if(c&&Date.now()-c.t>DAYS*864e5)c=null}catch(e){}
+window.TMVC={ext:!!(c&&c.ext),set:!!c,on:[]};
+function save(ext){const was=TMVC.ext;TMVC.ext=ext;TMVC.set=true;try{localStorage.setItem(KEY,JSON.stringify({v:1,ext,t:Date.now()}))}catch(e){}hide();TMVC.on.forEach(f=>{try{f(ext,was)}catch(e){}});document.dispatchEvent(new CustomEvent("tmv-consent",{detail:{ext}}))}
+let box;
+function build(){
+ box=document.createElement("section");box.className="ckb";box.setAttribute("role","dialog");box.setAttribute("aria-modal","false");box.setAttribute("aria-labelledby","ckT");box.hidden=true;
+ box.innerHTML=`<button class="ckx" type="button" data-ckno aria-label="Chiudi e rifiuta">✕</button>
+ <h2 id="ckT">Rispettiamo la tua privacy</h2>
+ <p>Usiamo solo strumenti tecnici necessari al funzionamento dell'app (preferiti, ricerche salvate, lingua). Con il tuo consenso carichiamo anche la <b>mappa dettagliata</b> da un servizio esterno (OpenFreeMap), che riceve il tuo indirizzo IP. Nessun cookie di profilazione o pubblicità. <a href="#" data-cpol>Cookie policy</a></p>
+ <div class="ckopt" id="ckOpt" hidden>
+  <label><input type="checkbox" checked disabled><div><b>Necessari</b><span>Sempre attivi: memorizzano sul dispositivo preferiti, ricerche salvate, lingua e la tua scelta sui cookie.</span></div></label>
+  <label><input type="checkbox" id="ckExt"><div><b>Mappa e contenuti esterni</b><span>Mappa stradale dettagliata fornita da OpenFreeMap / OpenStreetMap. Se rifiuti, vedi comunque una mappa semplificata.</span></div></label>
+ </div>
+ <div class="ckrow"><button class="btn g" type="button" data-ckno>Rifiuta</button><button class="btn y" type="button" data-ckyes>Accetta</button></div>
+ <button class="ckmore" type="button" id="ckMore">Personalizza</button>`;
+ document.body.appendChild(box);
+ box.addEventListener("click",e=>{
+  if(e.target.closest("[data-ckno]")){save(false);return}
+  if(e.target.closest("[data-ckyes]")){const o=document.getElementById("ckOpt");save(o.hidden?true:document.getElementById("ckExt").checked);return}
+  if(e.target.closest("#ckMore")){const o=document.getElementById("ckOpt");o.hidden=!o.hidden;document.getElementById("ckExt").checked=TMVC.ext;const y=box.querySelector("[data-ckyes]");y.textContent=o.hidden?"Accetta":"Salva le scelte";e.target.textContent=o.hidden?"Personalizza":"Accetta tutto";if(o.hidden)save(true);return}
+ });
+}
+function show(){if(!box)build();const o=document.getElementById("ckOpt");o.hidden=true;box.querySelector("[data-ckyes]").textContent="Accetta";document.getElementById("ckMore").textContent="Personalizza";box.hidden=false;setTimeout(()=>box.querySelector("[data-ckyes]").focus({preventScroll:true}),50)}
+function hide(){if(box)box.hidden=true}
+TMVC.show=show;TMVC.save=save;
+function policy(){let d=document.getElementById("cpol");if(!d){d=document.createElement("dialog");d.id="cpol";d.className="cpol";d.setAttribute("aria-labelledby","cpT");
+ d.innerHTML=`<div class="cpolIn"><h2 id="cpT">Cookie policy</h2>
+ <p>Ultimo aggiornamento: dicembre 2026. Titolare: Immobiliare Timavo S.r.l., Viale Timavo 3, 42121 Reggio Emilia (RE), P. IVA 02733150359 – info@immobiliaretimavo.com.</p>
+ <h3>Cosa usiamo</h3>
+ <p>L'app non usa cookie di profilazione, pubblicitari o statistici. Usa la memoria locale del browser (localStorage) e la cache dell'app solo per funzioni tecniche richieste da te, per cui non serve il consenso.</p>
+ <table><tr><th>Nome</th><th>Tipo</th><th>Finalità</th><th>Durata</th></tr>
+ <tr><td>tmv-consent</td><td>Tecnico</td><td>Ricorda la tua scelta sui cookie</td><td>6 mesi</td></tr>
+ <tr><td>tmv-favs, tmv-searches</td><td>Tecnico</td><td>Preferiti e ricerche salvate</td><td>Finché non li cancelli</td></tr>
+ <tr><td>tmv-lang, tmv-theme</td><td>Tecnico</td><td>Lingua e aspetto scelti</td><td>Finché non li cancelli</td></tr>
+ <tr><td>tmv-live</td><td>Tecnico</td><td>Copia temporanea degli annunci per aprire l'app più velocemente</td><td>20 minuti</td></tr>
+ <tr><td>Cache dell'app (service worker)</td><td>Tecnico</td><td>Funzionamento offline e aggiornamenti</td><td>Fino al prossimo aggiornamento</td></tr></table>
+ <h3>Servizi di terze parti</h3>
+ <table><tr><th>Servizio</th><th>Quando</th><th>Dati</th></tr>
+ <tr><td>OpenFreeMap / OpenStreetMap (mappa dettagliata)</td><td>Solo con il tuo consenso</td><td>Indirizzo IP e area di mappa visualizzata</td></tr>
+ <tr><td>Netlify Inc. (hosting)</td><td>Sempre, per far funzionare il sito</td><td>Dati tecnici di navigazione (log)</td></tr>
+ <tr><td>FormSubmit (invio moduli)</td><td>Solo quando invii una richiesta</td><td>I dati che scrivi nel modulo</td></tr>
+ <tr><td>Notifiche push (Google, Apple, Mozilla)</td><td>Solo se attivi gli avvisi</td><td>Identificativo anonimo del dispositivo e i criteri della ricerca salvata</td></tr></table>
+ <h3>Le tue scelte</h3>
+ <p>Puoi cambiare idea in qualsiasi momento con "Preferenze cookie" in fondo alla pagina. Puoi anche cancellare i dati salvati dalle impostazioni del browser. Per esercitare i diritti previsti dal GDPR (artt. 15-22) scrivi a info@immobiliaretimavo.com; puoi proporre reclamo al Garante per la protezione dei dati personali.</p>
+ <div class="acts"><button class="btn y" type="button" data-ckpref>Preferenze cookie</button><button class="btn g" type="button" id="cpClose">Chiudi</button></div></div>`;
+ document.body.appendChild(d);d.querySelector("#cpClose").onclick=()=>d.close();d.addEventListener("click",e=>{if(e.target===d)d.close()})}
+ d.showModal()}
+document.addEventListener("click",e=>{
+ if(e.target.closest("[data-cpol]")){e.preventDefault();policy();return}
+ if(e.target.closest("[data-ckpref]")){e.preventDefault();const d=document.getElementById("cpol");if(d&&d.open)d.close();show()}
+});
+if(!TMVC.set){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show()}
+})();
+</script>
 <script src="lib/leaflet.js"></script>
 <script>
 {
@@ -699,16 +846,18 @@ function openD(id,push=true){
   const subj=`Informazioni rif. ${o.ref}`,body=`Vorrei ricevere maggiori informazioni riguardo a: ${o.title} a ${o.loc} a ${o.price} (rif. ${o.ref}).`;
   $("sIn").innerHTML=`<div class="gal">
      <div class="sTop"><button id="sX" aria-label="Chiudi">✕</button><span class="r"><button class="fav" style="position:static;background:rgb(255 255 255/.92)" data-f="${esc(o.ref)}" aria-pressed="${favs.includes(o.ref)}" aria-label="Salva nei preferiti">${heart}</button><button id="sShare" aria-label="Condividi immobile"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></span></div>
-     ${photos(o,"big")}${gn?`<span class="gcount" id="gc">1 / ${gn}</span>`:""}</div>
+     ${photos(o,"big")}${gn?`<span class="gcount" id="gc">1 / ${gn}</span><button class="gfull" id="gFull" type="button" aria-label="Foto a tutto schermo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`:""}</div>
    ${gn>1?(GU?`<div class="thumbs">${GU.map((u,i)=>`<button data-t="${i}" aria-current="${i===0}" aria-label="Foto ${i+1}"><img src="${esc(u.replace(/\.jpg$/,"_tn.jpg"))}" loading="lazy" alt=""></button>`).join("")}</div>`:`<div class="thumbs" data-l="${esc(o.id)}">${o.fs.map((_,i)=>`<button data-t="${i}" aria-current="${i===0}" aria-label="Foto ${i+1}"><img data-k="${i}" alt=""></button>`).join("")}</div>`):""}
    <div class="sBody"><div>
      ${priceHTML(o)}<h2 style="margin-top:6px">${esc(o.tipo)} ${o.opz==="A"?"in affitto":"in vendita"}</h2>
      <p class="where" style="margin-top:4px">${esc(o.com)}${o.zona?" · "+esc(o.zona):""} · Rif. ${esc(o.ref)}</p>
      <dl class="kv">${kv}</dl>
      <h3 style="margin-bottom:8px">Descrizione</h3><p class="desc">${esc(o.desc||"Descrizione disponibile in agenzia.")}</p>
+     ${o.opz==="V"&&o.pv?mutuoHTML(o):""}
    </div><aside class="side">
      <div class="box"><b>Ti interessa?</b><span class="src">Ufficio di ${ufficio[0]} · ${ufficio[1]}</span>
-       <a class="btn y" href="tel:${ufficio[2]}">Chiama ${ufficio[1]}</a>
+       <button class="btn y" id="sVisit" type="button">Prenota una visita</button>
+       <a class="btn g" href="tel:${ufficio[2]}">Chiama ${ufficio[1]}</a>${WA?`<a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(body+" "+appLink(o))}" target="_blank" rel="noopener">WhatsApp</a>`:""}
        <a class="btn g" href="mailto:${ufficio[3]}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Scrivi una email</a>
        <button class="btn g" id="sAsk">Richiedi informazioni</button><button class="btn g" id="sShare2"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg> Condividi immobile</button>${o.lat?'<button class="btn g" id="sMap">Vedi sulla mappa</button>':""}</div>
      <div class="box"><span class="src">Scheda pubblicata su immobiliaretimavo.com</span><a class="btn g" href="${ORIG+esc(o.p)}" rel="noopener">Apri la scheda originale</a></div>
@@ -716,8 +865,10 @@ function openD(id,push=true){
   const s=$("sIn").querySelector(".strip.big");
   if(s)s.addEventListener("scroll",()=>{const i=Math.round(s.scrollLeft/s.clientWidth);$("gc").textContent=`${i+1} / ${gn}`;$("sIn").querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-current",+b.dataset.t===i))},{passive:true});
   $("sIn").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>s.scrollTo({left:s.clientWidth*+b.dataset.t,behavior:"smooth"}));
+  const goFull=()=>{const i=s?Math.round(s.scrollLeft/s.clientWidth):0;(GU?Promise.resolve(GU):load(o)).then(us=>{if(us&&us.length)lbOpen(us,i,o.tipo+" a "+o.loc,s)})};
+  if(s)s.addEventListener("click",e=>{if(e.target.closest("img"))goFull()});if($("gFull"))$("gFull").onclick=goFull;
   $("sIn").querySelectorAll("[data-l]").forEach(fill);
-  $("sX").onclick=closeD;
+  $("sX").onclick=closeD;$("sVisit").onclick=()=>visitOpen(o,ufficio);if(o.opz==="V"&&o.pv)mutuoInit();
   $("sIn").querySelector(".fav").onclick=e=>onGridClick({target:e.currentTarget,stopPropagation(){}});
   $("sShare").onclick=$("sShare2").onclick=()=>shareListing(o);
   if($("sMap"))$("sMap").onclick=()=>{closeD();location.hash="mappa";setTimeout(()=>focusMap(o),350)};
@@ -811,7 +962,9 @@ $("cf").onsubmit=e=>{e.preventDefault();if(!need(["cNome","cTel","cPriv"],"cE"))
 let M=null,GEO=null,layer=null,sel=null;const ms={o:"V",c:"",max:""};
 const RE=[44.6983,10.6312];
 const shortP=o=>!o.pv?"Info":o.opz==="A"?"€ "+o.pv.toLocaleString("it-IT"):o.pv>=1e6?"€ "+(o.pv/1e6).toLocaleString("it-IT",{maximumFractionDigits:2})+" mln":"€ "+Math.round(o.pv/1000)+"k";
-function mFiltered(){return D.filter(o=>o.lat&&o.opz===ms.o&&(!ms.c||o.cat===ms.c)&&(!ms.max||(o.pv&&o.pv<=+ms.max)))}
+function mFiltered(){return D.filter(o=>o.lat&&o.opz===ms.o&&(!ms.c||o.cat===ms.c)&&(!ms.max||(o.pv&&o.pv<=+ms.max))&&(!DZ||inPoly(o.lat,o.lon,DZ)))}
+let DZ=null,dzLayer=null;
+function inPoly(y,x,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [yi,xi]=pts[i],[yj,xj]=pts[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function initMap(){
   if(M){setTimeout(()=>M.invalidateSize(),50);return}
   if(!window.L){$("map").innerHTML='<p style="padding:20px">Mappa non disponibile.</p>';return}
@@ -826,14 +979,17 @@ function initMap(){
   const gl=(()=>{try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){return false}})();
   const css=document.createElement("link");css.rel="stylesheet";css.href="lib/maplibre-gl.css";document.head.appendChild(css);
   const js=s=>new Promise((ok,ko)=>{const t=document.createElement("script");t.src=s;t.onload=ok;t.onerror=ko;document.head.appendChild(t)});
-  (gl?js("lib/maplibre-gl.js").then(()=>js("lib/leaflet-maplibre-gl.js")):Promise.reject())
+  window.TMVmapTiles=()=>{if(TILES)return;(gl?js("lib/maplibre-gl.js").then(()=>js("lib/leaflet-maplibre-gl.js")):Promise.reject())
    .then(()=>{const style="https://tiles.openfreemap.org/styles/"+(dark?"dark":"liberty");
      return fetch(style).then(r=>{if(!r.ok)throw 0;return style}).catch(()=>"https://tiles.openfreemap.org/styles/liberty")})
    .then(style=>{L.maplibreGL({style,attribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Dati da <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(M);TILES=true;M.getContainer().style.background=dark?"#1c2531":"#f2f0eb"})
-   .catch(()=>drawLocal(dark));
+   .then(()=>{const n=document.getElementById("mapNote");if(n)n.remove()}).catch(()=>{if(!LOCAL)drawLocal(dark)})};
+  if(window.TMVC&&TMVC.ext)TMVmapTiles();else{drawLocal(dark);const n=document.createElement("div");n.className="mapnote";n.id="mapNote";n.innerHTML='<span>Mappa semplificata. Per la mappa dettagliata serve il consenso.</span><button type="button" id="mapOk">Attiva</button>';M.getContainer().parentElement.appendChild(n);
+   n.querySelector("#mapOk").onclick=()=>TMVC.save(true)}
+  if(window.TMVC)TMVC.on.push((ext,was)=>{if(ext===was)return;if(ext&&M){if(LOCAL)location.reload();else TMVmapTiles()}else if(!ext&&TILES)location.reload()});
 }
-let TILES=false;
-function drawLocal(dark){
+let TILES=false,LOCAL=false;
+function drawLocal(dark){LOCAL=true;
   M.attributionControl.addAttribution("© OpenStreetMap contributors · Confini © ISTAT / openpolis");
   fetch("geo.json").then(r=>r.json()).then(g=>{GEO=g;
     L.geoJSON(g,{style:f=>({color:dark?"#3b4a5c":"#c9c3d6",weight:1,dashArray:"4 3",fill:false}),interactive:false}).addTo(M);
@@ -914,7 +1070,7 @@ function listInView(){
   const out=TILES?[]:D.filter(o=>o.opz===ms.o&&o.far);
   $("mOut").innerHTML=out.length?[...new Set(out.map(o=>o.com))].map(c=>`<button data-far="${esc(c)}">${esc(c)} (${out.filter(o=>o.com===c).length})</button>`).join(""):"";
 }
-function showZone(arr,zn){mfClose();arr=[...arr].sort((a,b)=>(a.pv??9e9)-(b.pv??9e9));renderList(arr,zn,arr.length===1?"1 immobile in questa zona":arr.length+" immobili in questa zona");$("mPanel").hidden=false;document.querySelector(".mwrap").classList.add("open");$("mList").scrollTo(0,0)}
+function showZone(arr,zn,sub){mfClose();if(!sub)arr=[...arr].sort((a,b)=>(a.pv??9e9)-(b.pv??9e9));renderList(arr,zn,sub||(arr.length===1?"1 immobile in questa zona":arr.length+" immobili in questa zona"));$("mPanel").hidden=false;document.querySelector(".mwrap").classList.add("open");$("mList").scrollTo(0,0)}
 function closeZone(){if($("mPanel").hidden)return;$("mPanel").hidden=true;document.querySelector(".mwrap").classList.remove("open");sel=null;document.querySelectorAll("#map .pin.on").forEach(e=>e.classList.remove("on"))}
 function mfCount(){const n=mFiltered().length;$("mfN").textContent="("+n+")";const k=(ms.c?1:0)+(ms.max?1:0);$("mfLbl").textContent="Filtri · "+(ms.o==="V"?"In vendita":"In affitto")+(k?" +"+k:"")}
 function mfClose(){$("mfPanel").hidden=true;$("mfBtn").setAttribute("aria-expanded","false")}
@@ -990,6 +1146,129 @@ async function liveDetail(o){
     o.detailLoaded=true;if(imgs.length)o.urls=imgs;const ds=g(/Descrizione\n([\s\S]*?)\n Classe energetica/);if(ds)o.desc=ds;if(Object.keys(car).length)o.car=car;o.cl=g(/Classe energetica: ([^\n]*)/)||o.cl;o.ipe=g(/I\.P\.E\.: ([^\n]*)/)||o.ipe;prep(o);
     if(cur===o&&$("sheet").open){const sc=$("sIn").scrollTop;openD(o.id,false);$("sIn").scrollTop=sc}
   }catch(e){o.detailLoaded=true}
+}
+
+
+/* WhatsApp dell'agenzia: numero in formato internazionale senza + (es. 393331234567); vuoto = pulsante nascosto */
+const WA="";
+/* prenota una visita */
+function visitOpen(o,uff){
+  let d=$("vis");if(!d){d=document.createElement("dialog");d.id="vis";d.className="vis";d.setAttribute("aria-labelledby","visT");document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}
+  const days=[];const t=new Date();t.setHours(12,0,0,0);for(let i=1;days.length<14;i++){const x=new Date(t.getTime()+i*864e5);if(x.getDay()!==0)days.push(x)}
+  const L=document.documentElement.lang||"it";
+  const wd=x=>x.toLocaleDateString(L,{weekday:"short"}).replace(".",""),mo=x=>x.toLocaleDateString(L,{month:"short"}).replace(".","");
+  const slotsFor=x=>x.getDay()===6?["9:30","10:30","11:30"]:["9:30","10:30","11:30","15:30","16:30","17:30","18:30"];
+  d.innerHTML=`<div class="visIn"><button class="visX" type="button" aria-label="Chiudi">✕</button>
+   <h2 id="visT">Prenota una visita</h2><p class="sub">${esc(o.tipo)} · ${esc(o.com)}${o.zona?" · "+esc(o.zona):""} · Rif. ${esc(o.ref)}</p>
+   <div class="vlab">Scegli il giorno</div><div class="days" role="group" aria-label="Giorno">${days.map((x,i)=>`<button type="button" data-day="${i}" aria-pressed="${i===0}"><small>${esc(wd(x))}</small><b>${x.getDate()}</b><small>${esc(mo(x))}</small></button>`).join("")}</div>
+   <div class="vlab">Orario preferito</div><div class="slots" role="group" aria-label="Orario" id="visSl"></div>
+   <form class="form" id="visF" novalidate>
+    <label class="f" for="vN">Nome e cognome *<input id="vN" autocomplete="name" required></label>
+    <label class="f" for="vT">Telefono *<input id="vT" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    <label class="f full" for="vE" style="grid-column:1/-1">Email<input id="vE" type="email" autocomplete="email"></label>
+    <label class="f" for="vM" style="grid-column:1/-1">Note<textarea id="vM" placeholder="Es. preferisco essere richiamato dopo le 18"></textarea></label>
+    <label class="ck" for="vP"><input id="vP" type="checkbox"><span>Autorizzo il trattamento dei miei dati personali per essere ricontattato. *</span></label>
+    <p class="err" id="vErr" hidden></p>
+    <button class="btn y" type="submit" style="grid-column:1/-1">Invia la richiesta di visita</button>
+    <p class="mnote" style="grid-column:1/-1">L'orario è una preferenza: ti chiamiamo noi per confermare l'appuntamento con l'ufficio di ${esc(uff[0])}.</p>
+    <div class="ok" id="vOk" hidden></div>
+   </form></div>`;
+  let di=0,sl="";
+  const drawSlots=()=>{const ss=slotsFor(days[di]);if(!ss.includes(sl))sl="";$("visSl").innerHTML=ss.map(h=>`<button type="button" data-sl="${h}" aria-pressed="${h===sl}">${h}</button>`).join("")+`<button type="button" data-sl="*" aria-pressed="${sl==="*"}">Qualsiasi orario</button>`};
+  drawSlots();
+  d.querySelector(".days").onclick=e=>{const b=e.target.closest("[data-day]");if(!b)return;di=+b.dataset.day;d.querySelectorAll("[data-day]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawSlots()};
+  $("visSl").onclick=e=>{const b=e.target.closest("[data-sl]");if(!b)return;sl=b.dataset.sl;$("visSl").querySelectorAll("[data-sl]").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+  d.querySelector(".visX").onclick=()=>d.close();
+  $("visF").onsubmit=e=>{e.preventDefault();const er=$("vErr");const n=$("vN").value.trim(),tl=$("vT").value.trim();
+    const miss=!n?"il nome":!/\d{6,}/.test(tl.replace(/\D/g,""))?"un telefono valido":!sl?"un orario":!$("vP").checked?"il consenso al trattamento dei dati":"";
+    if(miss){er.hidden=false;er.textContent="Manca "+miss+".";return}er.hidden=true;
+    const day=days[di].toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}),ora=sl==="*"?"qualsiasi orario":"ore "+sl;
+    const txt=`Richiesta di visita per ${o.title} a ${o.loc} (rif. ${o.ref}, ${o.price}) – ${day}, ${ora}.`;
+    done($("vOk"),uff[3],`Richiesta visita rif. ${o.ref} – ${day} ${ora}`,txt,{Nome:n,Telefono:tl,Email:$("vE").value.trim(),Immobile:`${o.title} – ${o.loc} – rif. ${o.ref}`,Giorno:day,Orario:ora,Note:$("vM").value.trim(),Link:appLink(o)},e.submitter||d.querySelector('[type=submit]'))};
+  d.showModal();
+}
+/* calcolo rata mutuo (piano alla francese) */
+function mutuoHTML(o){const a=Math.round(o.pv*.2/1000)*1000;return `<section class="mutuo" aria-labelledby="mtH"><h3 id="mtH">Calcola la rata del mutuo</h3>
+  <div class="mgrid"><label>Prezzo (€)<input id="mtP" inputmode="numeric" value="${fmt(o.pv)}"></label><label>Anticipo (€)<input id="mtA" inputmode="numeric" value="${fmt(a)}"></label>
+  <label>Durata<select id="mtY">${[10,15,20,25,30].map(y=>`<option value="${y}"${y===25?" selected":""}>${y} anni</option>`).join("")}</select></label><label>Tasso annuo (%)<input id="mtT" inputmode="decimal" value="3,0"></label></div>
+  <div class="mres" aria-live="polite"><span>Rata mensile stimata</span><b id="mtR">–</b><small id="mtS"></small></div><p class="mwarn" id="mtW" hidden></p>
+  <p class="mnote">Calcolo indicativo con tasso fisso, escluse spese, imposte e assicurazioni. Il tasso è modificabile. Per una proposta reale chiedi la nostra consulenza mutui.</p></section>`}
+function mutuoInit(){const g=id=>$(id);const calc=()=>{const P=num(g("mtP").value)||0,A=num(g("mtA").value)||0,Y=+g("mtY").value,T=parseFloat(String(g("mtT").value).replace(",","."))||0;
+  const Lm=Math.max(0,P-A),r=T/100/12,n=Y*12,rata=Lm?(r?Lm*r/(1-Math.pow(1+r,-n)):Lm/n):0;
+  g("mtR").textContent=rata?"€ "+Math.round(rata).toLocaleString("it-IT"):"–";
+  g("mtS").textContent=Lm?`Mutuo di € ${fmt(Lm)} per ${Y} anni · interessi totali circa € ${fmt(Math.round(rata*n-Lm))}`:"";
+  const ltv=P?Lm/P:0;g("mtW").hidden=ltv<=.8;g("mtW").textContent=`Stai finanziando il ${Math.round(ltv*100)}% del prezzo: oltre l'80% le banche chiedono di solito garanzie aggiuntive.`};
+  ["mtP","mtA","mtT"].forEach(id=>{g(id).addEventListener("input",calc);g(id).addEventListener("blur",()=>{if(id!=="mtT")g(id).value=fmt(num(g(id).value))})});g("mtY").onchange=calc;calc()}
+
+/* mappa: disegna la zona col dito, oppure immobili vicino a me */
+function dzClear(){DZ=null;if(dzLayer){dzLayer.remove();dzLayer=null}$("mDraw").setAttribute("aria-pressed","false");$("mDrawL").textContent="Disegna zona";$("mDraw").title="Disegna una zona sulla mappa";closeZone();drawPins()}
+function dzStart(){
+  if(!M)return;if(DZ){dzClear();return}
+  const box=M.getContainer().parentElement;if(box.querySelector(".drawov")){box.querySelector(".drawov").remove();box.querySelector(".drawhint")?.remove();$("mDraw").setAttribute("aria-pressed","false");return}
+  closeZone();mfClose();$("mDraw").setAttribute("aria-pressed","true");
+  const ov=document.createElement("div");ov.className="drawov";const hint=document.createElement("div");hint.className="drawhint";hint.textContent="Traccia col dito il contorno della zona";box.append(ov,hint);
+  let pts=[],line=null,id=null;
+  const ll=e=>{const r=M.getContainer().getBoundingClientRect();return M.containerPointToLatLng(L.point(e.clientX-r.left,e.clientY-r.top))};
+  ov.addEventListener("pointerdown",e=>{id=e.pointerId;ov.setPointerCapture(id);pts=[ll(e)];line=L.polyline(pts,{color:"#17150f",weight:3,dashArray:"6 6"}).addTo(M)});
+  ov.addEventListener("pointermove",e=>{if(e.pointerId!==id||!line)return;const p=ll(e),q=pts[pts.length-1];if(M.latLngToContainerPoint(p).distanceTo(M.latLngToContainerPoint(q))<6)return;pts.push(p);line.setLatLngs(pts)});
+  const end=e=>{if(e.pointerId!==id)return;id=null;ov.remove();hint.remove();if(line)line.remove();
+    if(pts.length<4){$("mDraw").setAttribute("aria-pressed","false");toast("Disegna un'area più grande");return}
+    DZ=pts.map(p=>[p.lat,p.lng]);dzLayer=L.polygon(pts,{color:"#17150f",weight:2.5,fillColor:"#fcc800",fillOpacity:.18,interactive:false}).addTo(M);
+    $("mDrawL").textContent="Cancella zona";$("mDraw").title="Cancella la zona disegnata";drawPins();
+    const r=mFiltered();M.fitBounds(dzLayer.getBounds().pad(.15),{maxZoom:16});setTimeout(()=>showZone(r,"Zona disegnata",r.length?(r.length===1?"1 immobile nella zona":r.length+" immobili nella zona"):"Nessun immobile in questa zona con i filtri scelti"),350)};
+  ov.addEventListener("pointerup",end);ov.addEventListener("pointercancel",end);
+}
+let meMk=null;
+function nearMe(){
+  if(!M)return;if(!navigator.geolocation){toast("Posizione non disponibile su questo dispositivo");return}
+  const b=$("mNear");b.disabled=true;
+  navigator.geolocation.getCurrentPosition(pos=>{b.disabled=false;const me=L.latLng(pos.coords.latitude,pos.coords.longitude);
+    if(meMk)meMk.remove();meMk=L.marker(me,{interactive:false,icon:L.divIcon({className:"",html:'<div class="medot"></div>',iconSize:[0,0]})}).addTo(M);
+    const all=mFiltered().map(o=>[o,me.distanceTo([o.lat,o.lon])]).sort((a,b)=>a[1]-b[1]);
+    let near=all.filter(x=>x[1]<=5000);const wide=!near.length;if(wide)near=all.slice(0,10);
+    const km=m=>m<1000?Math.round(m/50)*50+" m":(m/1000).toLocaleString("it-IT",{maximumFractionDigits:1})+" km";
+    if(near.length){M.fitBounds(L.latLngBounds([me,...near.slice(0,12).map(x=>[x[0].lat,x[0].lon])]).pad(.2),{maxZoom:15})}else M.setView(me,13);
+    setTimeout(()=>showZone(near.map(x=>x[0]),"Vicino a te",near.length?(wide?`Nessun immobile entro 5 km: i più vicini, il primo a ${km(near[0][1])}`:`${near.length} entro 5 km, dal più vicino`):"Nessun immobile con questi filtri"),400);
+  },err=>{b.disabled=false;toast(err.code===1?"Per vedere gli immobili vicini consenti l'accesso alla posizione":"Posizione non trovata, riprova")},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+$("mDraw").onclick=e=>{e.stopPropagation();dzStart()};$("mNear").onclick=e=>{e.stopPropagation();nearMe()};
+if(window.L)["mDraw","mNear"].forEach(i=>L.DomEvent.disableClickPropagation($(i)));
+/* galleria a tutto schermo: scorri col dito, pizzica o tocca due volte per ingrandire */
+let LB=null,lbSrc=null;
+function lbBuild(){
+  LB=document.createElement("dialog");LB.className="lb";LB.setAttribute("aria-label","Galleria foto");
+  LB.innerHTML='<div class="lbTop"><span id="lbC" aria-live="polite"></span><button id="lbX" type="button" aria-label="Chiudi galleria">✕</button></div><div class="lbT" id="lbT"></div><button class="lbA l" type="button" data-d="-1" aria-label="Foto precedente">‹</button><button class="lbA r" type="button" data-d="1" aria-label="Foto successiva">›</button><div class="lbHint" id="lbH">Pizzica o tocca due volte per ingrandire</div>';
+  document.body.appendChild(LB);
+  const T=LB.querySelector("#lbT");const P=new Map();let Z=null,tap=0,tapXY=null,moved=0;
+  const idx=()=>Math.round(T.scrollLeft/T.clientWidth);
+  const reset=()=>{if(Z){Z.s=1;Z.x=Z.y=0;apply()}};
+  function apply(){if(!Z)return;const im=Z.img,mx=im.clientWidth*(Z.s-1)/2,my=im.clientHeight*(Z.s-1)/2;Z.x=Math.max(-mx,Math.min(mx,Z.x));Z.y=Math.max(-my,Math.min(my,Z.y));im.style.transform=Z.s>1?`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`:"";T.classList.toggle("zoom",Z.s>1)}
+  function zoomAt(img,cx,cy){if(!Z||Z.img!==img){reset();Z={img,s:1,x:0,y:0}}if(Z.s>1){Z.s=1;Z.x=Z.y=0}else{const r=img.getBoundingClientRect();Z.s=2.5;Z.x=(r.left+r.width/2-cx)*1.5;Z.y=(r.top+r.height/2-cy)*1.5}apply()}
+  T.addEventListener("pointerdown",e=>{const img=e.target.closest(".lbS")?.querySelector("img");if(!img)return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;
+    if(!Z||Z.img!==img){reset();Z={img,s:1,x:0,y:0}}
+    if(P.size===2){const [a,b]=[...P.values()];Z.d0=Math.hypot(a.x-b.x,a.y-b.y);Z.s0=Z.s;T.classList.add("zoom","drag")}
+    else if(Z.s>1){T.classList.add("drag");try{T.setPointerCapture(e.pointerId)}catch(_){}}});
+  T.addEventListener("pointermove",e=>{if(!P.has(e.pointerId)||!Z)return;const pr=P.get(e.pointerId),cu={x:e.clientX,y:e.clientY};P.set(e.pointerId,cu);moved+=Math.abs(cu.x-pr.x)+Math.abs(cu.y-pr.y);
+    if(P.size===2&&Z.d0){const [a,b]=[...P.values()];Z.s=Math.min(5,Math.max(1,Z.s0*Math.hypot(a.x-b.x,a.y-b.y)/Z.d0));apply()}
+    else if(P.size===1&&Z.s>1){Z.x+=cu.x-pr.x;Z.y+=cu.y-pr.y;apply()}});
+  const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size<2&&Z)Z.d0=0;if(!P.size)T.classList.remove("drag");if(Z&&Z.s<1.05&&!P.size){Z.s=1;Z.x=Z.y=0;apply()}
+    if(e.type==="pointerup"&&e.pointerType!=="mouse"&&moved<12){const now=Date.now(),img=e.target.closest(".lbS")?.querySelector("img");if(img&&now-tap<320&&tapXY&&Math.hypot(e.clientX-tapXY[0],e.clientY-tapXY[1])<40){zoomAt(img,e.clientX,e.clientY);tap=0}else{tap=now;tapXY=[e.clientX,e.clientY]}}};
+  T.addEventListener("pointerup",up);T.addEventListener("pointercancel",up);
+  T.addEventListener("dblclick",e=>{const img=e.target.closest(".lbS img");if(img)zoomAt(img,e.clientX,e.clientY)});
+  T.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();const img=T.children[idx()]?.querySelector("img");if(!img)return;if(!Z||Z.img!==img){reset();Z={img,s:1,x:0,y:0}}Z.s=Math.min(5,Math.max(1,Z.s*(e.deltaY<0?1.1:.9)));apply()},{passive:false});
+  T.addEventListener("scroll",()=>{const i=idx();$("lbC").textContent=`${i+1} / ${T.children.length}`;if(Z&&Z.img!==T.children[i]?.querySelector("img"))reset()},{passive:true});
+  const go=d=>{reset();T.scrollBy({left:d*T.clientWidth,behavior:"smooth"})};
+  LB.querySelectorAll(".lbA").forEach(b=>b.onclick=()=>go(+b.dataset.d));
+  LB.querySelector("#lbX").onclick=()=>LB.close();
+  LB.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();e.stopPropagation();go(1)}if(e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();go(-1)}});
+  LB.addEventListener("close",()=>{const i=idx();reset();if(lbSrc)lbSrc.scrollTo({left:lbSrc.clientWidth*i})});
+}
+function lbOpen(urls,i,alt,src){
+  if(!LB)lbBuild();lbSrc=src||null;const T=$("lbT");
+  T.innerHTML=urls.map((u,k)=>`<div class="lbS"><img src="${esc(u)}" alt="${esc(alt)}, foto ${k+1}" draggable="false" decoding="async"${Math.abs(k-i)>1?' loading="lazy"':""}></div>`).join("");
+  LB.querySelectorAll(".lbA").forEach(b=>b.hidden=urls.length<2);
+  LB.showModal();requestAnimationFrame(()=>{T.scrollLeft=T.clientWidth*i;$("lbC").textContent=`${i+1} / ${urls.length}`});
+  const h=$("lbH");h.style.opacity=1;clearTimeout(h._t);h._t=setTimeout(()=>h.style.opacity=0,2500);
 }
 /* updates: button to refresh app + listings without closing it, and a banner when a new version is published */
 function toast(msg){const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
