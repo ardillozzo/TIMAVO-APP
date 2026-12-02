@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Immobiliare Timavo</title>
+<meta name="description" content="Immobili in vendita e in affitto a Reggio Emilia, Albinea e provincia. Valutazioni gratuite.">
+<meta name="theme-color" content="#fcc800">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Timavo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Immobiliare Timavo">
+<meta property="og:description" content="Immobili in vendita e in affitto a Reggio Emilia, Albinea e provincia.">
+<meta property="og:image" content="site/team.jpg">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/instrument-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:500;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:500;src:url(fonts/instrument-sans-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:600;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:600;src:url(fonts/instrument-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:700;src:url(fonts/instrument-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:700;src:url(fonts/instrument-sans-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
+<link rel="stylesheet" href="lib/leaflet.css">
+<style>
+/* VOICE  occasion turned product: the agency's catalogue as a phone-first app, calm and quick
+   IDEA   the yellow Timavo shop window: every listing is a photo card in the vitrine, you swipe through them like an app
+   PICTURE the real listing photos, large, swipeable on each card and full-bleed in the detail sheet
+   COLOUR brand yellow #fcc800 for the app bar and active states, charcoal ink, white cards; night is charcoal with the same yellow
+   TYPE   Archivo expanded for titles and prices + Instrument Sans for text
+   LAYOUT top app bar with search; filter chips; photo grid; detail as a full sheet; bottom tab bar on phones, side rail tabs on desktop */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#121110);--card:light-dark(#ffffff,#1c1b18);--ink:light-dark(#17150f,#f3f0e7);--soft:light-dark(#68624f,#aaa392);--line:light-dark(#e7e3d6,#2f2c26);--y:#fcc800;--onY:#17150f;--yt:light-dark(#fff3bf,#2b2512);--acc:light-dark(#b8461f,#ff8b5e);--sh:0 1px 2px rgb(0 0 0/.06),0 6px 20px rgb(0 0 0/.06)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:Archivo,"Arial Black",sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,44px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:18px;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;z-index:99;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px}
+/* app bar */
+.bar{position:sticky;top:0;z-index:30;background:var(--y);color:var(--onY);padding:10px max(16px,env(safe-area-inset-left)) 12px;box-shadow:0 1px 0 rgb(0 0 0/.12)}
+.barIn{max-width:1320px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:38px;width:auto}
+.q{flex:1 1 320px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--onY);border-radius:14px;padding:0 6px 0 12px;min-height:48px}
+.q svg{flex:none}
+.q input{flex:1;border:0;background:transparent;font:500 16px "Instrument Sans",sans-serif;color:#17150f;min-height:44px;outline:none}
+.q input::placeholder{color:#7c7563}
+.qbtn{border:0;background:#17150f;color:#fcc800;border-radius:10px;min-height:38px;padding:0 14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+.phones{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:2px solid var(--onY);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.pill:hover{background:var(--onY);color:var(--y)}
+/* shell */
+.shell{max-width:1320px;margin:auto;display:grid;grid-template-columns:88px minmax(0,1fr);gap:0}
+.rail{position:sticky;top:74px;align-self:start;display:flex;flex-direction:column;gap:6px;padding:18px 8px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:14px;text-decoration:none;font-size:12.5px;font-weight:600;color:var(--soft);min-height:56px;justify-content:center;position:relative}
+.tab svg{width:24px;height:24px}
+.tab[aria-current=page]{color:var(--ink)}
+.tab[aria-current=page] .ic{background:var(--y);color:var(--onY)}
+.ic{display:grid;place-items:center;width:52px;height:32px;border-radius:999px;transition:background .2s}
+.tab .n{position:absolute;top:2px;right:12px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:0 6px;line-height:18px}
+main{padding:20px max(16px,env(safe-area-inset-right)) 110px 16px}
+.view[hidden]{display:none}
+/* filters */
+.head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.head p{color:var(--soft);margin-top:6px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;min-height:40px;padding:0 16px;border-radius:10px;font-weight:700;cursor:pointer;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--yt);border-color:var(--ink)}
+.chip select{border:0;background:transparent;font:600 15px "Instrument Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:36px;max-width:190px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 14px;color:var(--soft);font-weight:500;flex-wrap:wrap}
+.meta select{font:600 15px "Instrument Sans",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-height:40px;padding:0 10px}
+.clear{border:0;background:none;text-decoration:underline;cursor:pointer;color:var(--ink);font-weight:600;min-height:40px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;position:relative}
+.ph{position:relative;aspect-ratio:4/3;background:var(--yt);overflow:hidden}
+.ph>.strip,.ph>.nof{position:absolute;inset:0}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.nof{height:100%;display:grid;place-items:center;color:var(--soft);font-weight:600}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.55}
+.dots i.on{opacity:1;width:16px;border-radius:3px}
+.arr{position:absolute;top:50%;translate:0 -50%;width:36px;height:36px;border-radius:50%;border:0;background:rgb(255 255 255/.9);color:#17150f;cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.card:hover .arr{opacity:1}
+.arr.l{left:8px}.arr.r{right:8px}
+.badge{position:absolute;left:10px;top:10px;background:var(--onY);color:#fff;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.badge.a{background:var(--y);color:var(--onY)}
+.ref{position:absolute;left:10px;bottom:10px;background:rgb(0 0 0/.55);color:#fff;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px}
+.fav{position:absolute;right:8px;top:6px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}
+.fav svg{width:28px;height:28px;filter:drop-shadow(0 1px 2px rgb(0 0 0/.4))}
+.fav path{fill:rgb(0 0 0/.25);stroke:#fff;stroke-width:2}
+.fav[aria-pressed=true] path{fill:var(--acc);stroke:#fff}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;cursor:pointer;flex:1}
+.price{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:22px;white-space:nowrap}
+.price.inf{font-size:17px;color:var(--soft)}
+.tt{font-weight:700;font-size:16px}
+.where{color:var(--soft);font-size:15px}
+.facts{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-top:auto;padding-top:10px}
+.facts span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.facts svg{width:16px;height:16px;opacity:.7}
+.more{display:flex;justify-content:center;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.g{background:transparent;color:var(--ink)}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--onY)}
+.empty{text-align:center;padding:50px 20px;background:var(--card);border-radius:20px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:16px}
+/* detail sheet */
+dialog.sheet{border:0;padding:0;margin:auto;width:min(1040px,100vw);max-width:100vw;max-height:100dvh;height:min(92dvh,900px);border-radius:24px;background:var(--card);color:var(--ink);overflow:hidden}
+dialog.sheet::backdrop{background:rgb(15 14 12/.6);backdrop-filter:blur(3px)}
+.sIn{height:100%;overflow-y:auto;overscroll-behavior:contain}
+.gal{position:relative;background:#111}
+.gal .strip{height:min(56dvh,520px)}
+.gal .strip img{object-fit:contain;background:#111}
+.gcount{position:absolute;right:12px;bottom:12px;background:rgb(0 0 0/.6);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto;background:#111}
+.thumbs button{flex:none;width:76px;height:56px;border:2px solid transparent;border-radius:8px;overflow:hidden;padding:0;cursor:pointer;opacity:.65}
+.thumbs button[aria-current=true]{border-color:var(--y);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.sTop{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;z-index:3;pointer-events:none}
+.sTop button,.sTop a{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.92);color:#17150f;display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.sTop .r{display:flex;gap:8px}
+.sBody{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding:22px clamp(16px,3vw,30px) 30px}
+.sBody .price{font-size:30px}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:18px 0}
+.kv div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.kv dt{font-size:13px;color:var(--soft)}
+.kv dd{margin:0;font-weight:700}
+.desc{white-space:pre-line;color:var(--ink)}
+.side{display:flex;flex-direction:column;gap:12px;align-self:start;position:sticky;top:12px}
+.box{background:var(--bg);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.box .btn{width:100%}
+.src{font-size:14px;color:var(--soft)}
+/* forms */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.panel{background:var(--card);border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:var(--sh)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:15px}
+.f.full{grid-column:1/-1}
+.f input,.f select,.f textarea{font:400 16px "Instrument Sans",sans-serif;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ink);outline:none}
+.ck{grid-column:1/-1;display:flex;gap:10px;font-size:14px;color:var(--soft);align-items:flex-start}
+.ck input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin-top:1px}
+.err{grid-column:1/-1;color:var(--acc);font-size:14px}
+.ok{grid-column:1/-1;background:var(--yt);border-radius:12px;padding:14px;font-size:15px}
+.ok[hidden],.err[hidden]{display:none}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--y)}
+.hero{border-radius:24px;overflow:hidden;position:relative;min-height:220px;background:var(--onY)}
+.hero img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.85}
+.hero div{position:relative;padding:24px;color:#fff;display:flex;flex-direction:column;justify-content:end;min-height:220px;background:linear-gradient(transparent 30%,rgb(0 0 0/.65))}
+.hero p{color:#eee;margin-top:6px;max-width:34em}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:16px}
+.svc div{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--sh);display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.svc b{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:var(--y);color:var(--onY)}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.pics img{aspect-ratio:4/3;object-fit:cover;border-radius:14px;width:100%}
+.offices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.off{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
+.off img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.off .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
+.off table{border-collapse:collapse;font-size:15px}
+.off td{padding:1px 14px 1px 0;white-space:nowrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.acts .btn{min-height:44px;padding:0 16px}
+.foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+details.priv summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details.priv p{color:var(--soft);font-size:15px}
+/* map */
+#v-mappa{margin:-20px -16px -110px;}
+.mwrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 360px;height:calc(100dvh - 72px);min-height:480px}
+#map{height:100%;background:#e9eef3;font:13px -apple-system,BlinkMacSystemFont,"SF Pro Text","Instrument Sans",system-ui,sans-serif}
+:root[data-theme=dark] #map{background:#1b2633}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #map{background:#1b2633}}
+.leaflet-container a{color:inherit}
+.mtop{position:absolute;z-index:500;top:14px;left:14px;right:374px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.mtop>*{pointer-events:auto}
+.mseg{display:inline-flex;background:rgb(255 255 255/.92);backdrop-filter:blur(10px);border-radius:12px;padding:3px;box-shadow:0 2px 10px rgb(0 0 0/.15)}
+.mseg button{border:0;background:transparent;min-height:36px;padding:0 14px;border-radius:9px;font-weight:600;color:#3a3a3c;cursor:pointer}
+.mseg button[aria-pressed=true]{background:#fff;color:#000;box-shadow:0 1px 3px rgb(0 0 0/.18)}
+.mchip{background:rgb(255 255 255/.92);backdrop-filter:blur(10px);border-radius:12px;box-shadow:0 2px 10px rgb(0 0 0/.15);min-height:42px;display:flex;align-items:center;padding:0 12px;font-weight:600;color:#1c1c1e;border:0;cursor:pointer}
+.mchip select{border:0;background:transparent;font:600 15px -apple-system,"Instrument Sans",sans-serif;color:#1c1c1e;min-height:36px}
+.mpanel{background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.mph{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.mph h2{font-size:20px}
+.mph p{color:var(--soft);font-size:14px;margin-top:2px}
+.mlist{overflow-y:auto;flex:1;padding:8px}
+.mi{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px;border-radius:14px;cursor:pointer;border:2px solid transparent;background:none;width:100%;text-align:left}
+.mi:hover,.mi.on{background:var(--bg)}
+.mi.on{border-color:var(--y)}
+.mi .tn{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--yt)}
+.mi .tn img{width:100%;height:100%;object-fit:cover}
+.mi b{font-family:Archivo,sans-serif;font-stretch:112%;font-size:16px;display:block}
+.mi span{font-size:13.5px;color:var(--soft);display:block;line-height:1.35}
+.pin{background:#fff;color:#1c1c1e;border-radius:999px;padding:4px 9px;font:700 12.5px -apple-system,"Instrument Sans",sans-serif;box-shadow:0 1px 4px rgb(0 0 0/.3);white-space:nowrap;transform:translate(-50%,-50%);display:inline-block;border:1.5px solid #fff;transition:transform .15s}
+.pin.on,.pin:hover{background:#17150f;color:#fcc800;border-color:#17150f;transform:translate(-50%,-50%) scale(1.12);z-index:9}
+.pin.a{border-color:#fcc800}
+.clu{width:46px;height:46px;border-radius:50%;background:#fcc800;color:#17150f;display:grid;place-items:center;font:800 15px -apple-system,"Instrument Sans",sans-serif;box-shadow:0 0 0 5px rgb(252 200 0/.35),0 2px 8px rgb(0 0 0/.3);transform:translate(-50%,-50%);cursor:pointer}
+.clu small{display:block;font-size:10px;font-weight:600;margin-top:-4px}
+.zl{font:600 11.5px -apple-system,"Instrument Sans",sans-serif;color:#6b7280;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.zl.big{font-size:14px;color:#1c1c1e;font-weight:700}
+.sn{font:500 11px -apple-system,"Instrument Sans",sans-serif;color:#5c5f66;white-space:nowrap;transform:translate(-50%,-50%);text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;pointer-events:none}
+:root[data-theme=dark] .sn{color:#aab4c2;text-shadow:0 0 2px #1c2531,0 0 3px #1c2531}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sn{color:#aab4c2;text-shadow:0 0 2px #1c2531,0 0 3px #1c2531}:root:not([data-theme=light]) .zl{color:#a5b0bf;text-shadow:0 0 3px #1c2531,0 0 3px #1c2531}:root:not([data-theme=light]) .zl.big,:root:not([data-theme=light]) .zl.city{color:#fff}}
+.zl.city{font-size:17px;color:#000;font-weight:800}
+:root[data-theme=dark] .zl{color:#a5b0bf;text-shadow:0 0 3px #1b2633,0 0 3px #1b2633}
+:root[data-theme=dark] .zl.big,:root[data-theme=dark] .zl.city{color:#fff}
+.mout{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mout button{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:32px;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer}
+.leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important;border-radius:10px!important;font-size:20px!important}
+.leaflet-control-zoom{border:0!important;box-shadow:0 2px 10px rgb(0 0 0/.18)!important;border-radius:10px!important;overflow:hidden}
+.locbtn{position:absolute;z-index:500;right:374px;bottom:24px;margin-right:12px;width:44px;height:44px;border-radius:12px;border:0;background:#fff;box-shadow:0 2px 10px rgb(0 0 0/.18);cursor:pointer;display:grid;place-items:center;color:#0a84ff}
+@media(max-width:860px){
+ #v-mappa{margin:-20px -16px 0}
+ .mwrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 36%;height:calc(100dvh - 190px)}
+ .mout{display:none}
+ .mpanel{border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;margin-top:-14px;z-index:600;position:relative}
+ .mtop{right:14px}
+ .locbtn{right:14px;bottom:calc(38% + 24px);margin:0}
+ .mlist{display:flex;overflow-x:auto;overflow-y:hidden;gap:8px;scroll-snap-type:x mandatory}
+ .mi{flex:0 0 82%;scroll-snap-align:start;grid-template-columns:110px minmax(0,1fr)}
+}
+/* home hero */
+.hhero{position:relative;border-radius:24px;overflow:hidden;background:#17150f;margin-bottom:18px;min-height:clamp(300px,42vw,460px);display:grid}
+.hhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hhero .ov{position:relative;align-self:end;padding:clamp(18px,3vw,32px);background:linear-gradient(180deg,transparent,rgb(0 0 0/.72) 45%);color:#fff;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.hhero h1{color:#fff;max-width:16em}
+.hhero p{color:#eee;margin-top:8px;max-width:36em;font-size:17px}
+.hstats{display:flex;gap:10px;flex-wrap:wrap}
+.hstats div{background:rgb(255 255 255/.14);backdrop-filter:blur(8px);border:1px solid rgb(255 255 255/.25);border-radius:14px;padding:8px 14px;min-width:96px}
+.hstats b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-size:24px;color:#fcc800;line-height:1.1}
+.hstats span{font-size:13px;color:#eee}
+.hbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:22px}
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:34px}
+.story img{width:100%;border-radius:20px;aspect-ratio:3/2;object-fit:cover}
+.tl{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding-bottom:16px;position:relative}
+.tl li::before{content:"";position:absolute;left:13px;top:22px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl i{width:28px;height:28px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--onY);font-size:13px}
+.tl b{display:block}
+.tl span{color:var(--soft);font-size:15px}
+@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}}
+/* filters dropdown */
+select,option,optgroup{color-scheme:light dark;background-color:var(--card);color:var(--ink)}
+.fbar{position:relative;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.fbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:14px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;cursor:pointer}
+.fbtn[aria-expanded=true] .car{transform:rotate(180deg)}
+.fn{background:var(--y);color:var(--onY);border-radius:999px;font-size:12px;padding:0 7px;line-height:20px}
+.fsum{display:flex;gap:6px;flex-wrap:wrap}
+.fsum button{border:1px solid var(--line);background:var(--yt);border-radius:999px;min-height:34px;padding:0 10px;font-size:14px;font-weight:600;cursor:pointer}
+.fpanel{position:absolute;z-index:25;top:54px;left:0;width:min(640px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgb(0 0 0/.18);padding:18px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fg{grid-column:1/-1;color:var(--ink);font-weight:600;font-size:15px}
+.facts2{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+@media(max-width:600px){.fpanel{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;border-radius:20px 20px 0 0;z-index:60;padding:18px 16px calc(84px + env(safe-area-inset-bottom));max-height:85dvh;overflow:auto}.fgrid{grid-template-columns:minmax(0,1fr)}.facts2 .btn{flex:1}}
+/* search suggestions */
+.q{position:relative}
+.sug{position:absolute;left:-2px;right:-2px;top:calc(100% + 6px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgb(0 0 0/.22);padding:6px;z-index:40;max-height:min(70dvh,520px);overflow:auto}
+.sgi{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:6px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer;color:inherit}
+.sgi:hover,.sgi[aria-selected=true]{background:var(--yt)}
+.sgi .tn{width:64px;height:48px;border-radius:8px;overflow:hidden;background:var(--yt)}
+.sgi .tn img{width:100%;height:100%;object-fit:cover}
+.sgi b{display:block;font-size:15px}
+.sgi span{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgi em{font-style:normal;font-weight:800;font-family:Archivo,sans-serif;font-stretch:112%;white-space:nowrap}
+.sgall{display:block;width:100%;border:0;background:none;color:var(--ink);font-weight:700;padding:10px;border-radius:10px;cursor:pointer;text-align:center}
+.sgall:hover{background:var(--bg)}
+.sgnone{padding:12px;color:var(--soft);font-size:14px}
+/* featured */
+.evs{margin:4px 0 30px}
+.evh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}
+.evh h2{font-size:clamp(22px,2.6vw,28px)}
+.evh p{color:var(--soft);font-size:15px;margin-top:4px}
+.evnav{display:flex;gap:8px}
+.evnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;font-weight:700}
+.evrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+.evrow::-webkit-scrollbar{display:none}
+.evrow .card{flex:0 0 min(340px,82%);scroll-snap-align:start}
+.evtag{position:absolute;right:56px;top:12px;background:var(--y);color:var(--onY);font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px}
+.allh{font-size:clamp(22px,2.6vw,28px);margin:0 0 12px}
+/* skeleton */
+.sk{background:linear-gradient(90deg,var(--line),var(--card),var(--line));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:20px;aspect-ratio:4/4.4}
+@keyframes sk{to{background-position:-200% 0}}
+@media(max-width:860px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .rail{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:40;flex-direction:row;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .tab{flex:1;min-height:56px}
+ .phones{display:none}
+ .sBody,.two{grid-template-columns:minmax(0,1fr)}
+ .side{position:static}
+ dialog.sheet{height:100dvh;border-radius:0;width:100vw}
+ .pics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main{padding-left:16px}
+}
+@media(max-width:600px){.hhero{display:block;min-height:0}.hhero img{position:static;aspect-ratio:3/2;height:auto}.hhero .ov{background:#17150f}.hstats{flex-wrap:nowrap;width:100%}.hstats div{flex:1;min-width:0;padding:8px 10px}.hstats b{font-size:20px}.hbar>*{width:100%}.hbar .btn{flex:1}.hbar .btn.g{display:none}.hbar .seg{width:100%}.hbar .seg button{flex:1}.form{grid-template-columns:minmax(0,1fr)}.brand img{height:32px}.arr{display:none}.bar{padding-top:max(10px,env(safe-area-inset-top))}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}.ic{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="bar">
+  <div class="barIn">
+    <a class="brand" href="#immobili" aria-label="Immobiliare Timavo, home"><img src="site/logo.svg" alt="Immobiliare Timavo" width="118" height="38"></a>
+    <form class="q" id="qf" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#17150f" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="#17150f" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <label for="q" class="skip">Cerca</label>
+      <input id="q" type="search" placeholder="Cerca per zona, comune o riferimento" autocomplete="off" role="combobox" aria-controls="sug" aria-expanded="false" aria-autocomplete="list">
+      <button class="qbtn" type="submit">Cerca</button>
+      <div class="sug" id="sug" role="listbox" aria-label="Immobili trovati" hidden></div>
+    </form>
+    <div class="phones">
+      <a class="pill" href="tel:+390522306741">Reggio E. 0522 306741</a>
+      <a class="pill" href="tel:+3905221750089">Albinea 0522 1750089</a>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Sezioni">
+    <a class="tab" href="#immobili" data-v="immobili"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="currentColor"/></svg></span>Immobili</a>
+    <a class="tab" href="#mappa" data-v="mappa"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2.1"/></svg></span>Mappa</a>
+    <a class="tab" href="#preferiti" data-v="preferiti"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>Preferiti<span class="n" id="favN" hidden></span></a>
+    <a class="tab" href="#valuta" data-v="valuta"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V9l7-5 7 5v11z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 14h6M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>Valuta</a>
+    <a class="tab" href="#agenzia" data-v="agenzia"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.6" fill="currentColor" opacity=".6"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z" fill="currentColor"/></svg></span>Agenzia</a>
+    <a class="tab" href="#contatti" data-v="contatti"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h3.5l1.8 4.5-2.4 1.6a11 11 0 0 0 5.9 5.9l1.6-2.4 4.6 1.8v3.6a2 2 0 0 1-2 2A17.5 17.5 0 0 1 3.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg></span>Contatti</a>
+  </nav>
+
+  <main id="main">
+    <!-- IMMOBILI -->
+    <section class="view" id="v-immobili" aria-labelledby="hI">
+      <section class="hhero" aria-labelledby="hI">
+        <img src="site/team.jpg" alt="Lo staff di Immobiliare Timavo davanti alla sede di Viale Timavo 3 a Reggio Emilia" fetchpriority="high">
+        <div class="ov">
+          <div><h1 id="hI">Da oltre 40 anni la casa giusta a Reggio Emilia</h1>
+          <p id="sub">Compravendite, affitti e valutazioni a Reggio Emilia, Albinea e provincia, con le persone che conoscono il territorio.</p></div>
+          <div class="hstats"><div><b>40+</b><span>anni di attività</span></div><div><b id="nImm">300+</b><span>immobili</span></div><div><b>3</b><span>sedi</span></div></div>
+        </div>
+      </section>
+      <div class="hbar">
+        <a class="btn y" href="#mappa" style="min-height:48px">Vedi sulla mappa</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn g" href="#agenzia" style="min-height:48px">La nostra storia</a><div class="seg" role="group" aria-label="Contratto">
+          <button data-o="V" aria-pressed="true">Vendita</button><button data-o="A" aria-pressed="false">Affitto</button><button data-o="" aria-pressed="false">Tutti</button>
+        </div></div>
+      </div>
+      <section class="evs" id="recs" aria-labelledby="hRec" hidden>
+        <div class="evh"><div><h2 id="hRec">Ultimi arrivi</h2><p>Gli immobili inseriti più di recente, prima le case.</p></div>
+          <div class="evnav"><button id="recP" aria-label="Precedenti">‹</button><button id="recN" aria-label="Successivi">›</button></div></div>
+        <div class="evrow" id="recRow"></div>
+      </section>
+      <section class="evs" id="evs" aria-labelledby="hEv" hidden>
+        <div class="evh"><div><h2 id="hEv">In evidenza</h2><p>Gli immobili che l'agenzia mette in primo piano.</p></div>
+          <div class="evnav"><button id="evP" aria-label="Precedenti">‹</button><button id="evN" aria-label="Successivi">›</button></div></div>
+        <div class="evrow" id="evRow"></div>
+      </section>
+      <h2 class="allh" id="allH">Tutti gli immobili</h2>
+      <div class="fbar">
+        <button class="fbtn" id="fOpen" aria-expanded="false" aria-controls="fPanel"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Filtri<span class="fn" id="fN" hidden></span><svg class="car" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        <div class="fsum" id="fSum"></div>
+        <div class="fpanel" id="fPanel" hidden>
+          <div class="fgrid">
+            <label class="f" for="fCat">Categoria<select id="fCat"><option value="">Tutte</option><option value="R">Residenziali</option><option value="P">Commerciali</option><option value="T">Terreni</option></select></label>
+            <label class="f" for="fCom">Comune<select id="fCom"><option value="">Tutti i comuni</option></select></label>
+            <label class="f" for="fTipo">Tipologia<select id="fTipo"><option value="">Ogni tipologia</option></select></label>
+            <label class="f" for="fMax">Prezzo massimo<select id="fMax"><option value="">Qualsiasi prezzo</option><option>150000</option><option>200000</option><option>250000</option><option>300000</option><option>400000</option><option>600000</option></select></label>
+            <label class="f" for="fCam">Camere<select id="fCam"><option value="">Qualsiasi</option><option value="1">1 o più</option><option value="2">2 o più</option><option value="3">3 o più</option><option value="4">4 o più</option></select></label>
+            <label class="ck fg" for="fGia"><input id="fGia" type="checkbox"><span>Solo con giardino</span></label>
+          </div>
+          <div class="facts2"><button class="btn g" id="fReset" type="button">Azzera</button><button class="btn y" id="fGo" type="button">Mostra immobili</button></div>
+        </div>
+      </div>
+      <div class="meta"><span id="count" aria-live="polite">Caricamento…</span>
+        <span><button class="clear" id="clear" hidden>Azzera filtri</button>
+        <label for="ord" class="skip">Ordina</label><select id="ord"><option value="">Più recenti</option><option value="pa">Prezzo crescente</option><option value="pd">Prezzo decrescente</option><option value="mq">Superficie maggiore</option></select></span></div>
+      <div class="grid" id="grid"></div>
+      <div class="more"><button class="btn g" id="moreB" hidden>Mostra altri immobili</button></div>
+      <p class="note" id="syncNote">Annunci aggiornati dal catalogo di immobiliaretimavo.com.</p>
+    </section>
+
+    <!-- MAPPA -->
+    <section class="view" id="v-mappa" aria-label="Mappa degli immobili" hidden>
+      <div class="mwrap">
+        <div style="position:relative;min-height:0">
+          <div id="map" role="application" aria-label="Mappa interattiva degli immobili"></div>
+          <div class="mtop">
+            <div class="mseg" role="group" aria-label="Contratto"><button data-mo="V" aria-pressed="true">In vendita</button><button data-mo="A" aria-pressed="false">In affitto</button></div>
+            <span class="mchip"><label for="mCat" class="skip">Categoria</label><select id="mCat"><option value="">Tutte le categorie</option><option value="R">Residenziali</option><option value="P">Commerciali</option><option value="T">Terreni</option></select></span>
+            <span class="mchip"><label for="mMax" class="skip">Prezzo massimo</label><select id="mMax"><option value="">Qualsiasi prezzo</option><option value="150000">Fino a € 150.000</option><option value="250000">Fino a € 250.000</option><option value="400000">Fino a € 400.000</option></select></span>
+          </div>
+          <button class="locbtn" id="mHome" aria-label="Torna a Reggio Emilia"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z" fill="currentColor"/></svg></button>
+        </div>
+        <aside class="mpanel">
+          <div class="mph"><h2 id="mTitle">Immobili nell'area</h2><p id="mSub">Muovi la mappa o tocca una zona.</p><div class="mout" id="mOut"></div></div>
+          <div class="mlist" id="mList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PREFERITI -->
+    <section class="view" id="v-preferiti" aria-labelledby="hP" hidden>
+      <div class="head"><div><h1 id="hP">I tuoi preferiti</h1><p>Gli immobili salvati restano su questo dispositivo.</p></div></div>
+      <div class="grid" id="favGrid"></div>
+    </section>
+
+    <!-- VALUTA -->
+    <section class="view" id="v-valuta" aria-labelledby="hV" hidden>
+      <div class="two">
+        <div>
+          <div class="hero"><img src="site/casetta.jpg" alt=""><div><h1 id="hV" style="color:#fff">Quanto vale la tua casa?</h1><p>Valutazione gratuita: un professionista di Immobiliare Timavo prende in carico la richiesta e in breve tempo ricevi la stima del tuo immobile.</p></div></div>
+          <h2 style="margin-top:26px;font-size:24px">Devi vendere o affittare?</h2>
+          <p style="margin-top:8px;color:var(--soft)">Affidati a noi: mettiamo a disposizione energie e competenze per proporre il tuo immobile sul mercato nel modo più efficace.</p>
+        </div>
+        <form class="panel" id="vf" novalidate><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <div class="steps" aria-hidden="true"><i class="on" id="st1"></i><i id="st2"></i></div>
+          <div class="form" id="vs1">
+            <label class="f full" for="vTipo">Tipologia immobile *<select id="vTipo"><optgroup label="Residenziale"><option>Appartamento</option><option>Casa singola</option><option>Rustico</option><option>Villetta a schiera/abbinata</option><option>Villa</option><option>Altro residenziale</option></optgroup><optgroup label="Commerciale"><option>Ufficio</option><option>Negozio</option><option>Laboratorio</option><option>Capannone</option><option>Altro commerciale</option></optgroup><optgroup label="Terreni"><option>Terreno</option></optgroup></select></label>
+            <label class="f" for="vCom">Comune *<input id="vCom" list="comuni" autocomplete="address-level2"></label>
+            <label class="f" for="vInd">Indirizzo o zona<input id="vInd" autocomplete="street-address"></label>
+            <label class="f" for="vMq">Superficie (m²) *<input id="vMq" type="number" inputmode="numeric" min="5"></label>
+            <label class="f" for="vCam">Numero di camere<input id="vCam" type="number" inputmode="numeric" min="0"></label>
+            <label class="f full" for="vCmp">Composizione immobile *<textarea id="vCmp" placeholder="Es. soggiorno, cucina abitabile, 2 camere, bagno, balcone, garage"></textarea></label>
+            <p class="err" id="vE1" hidden></p>
+            <button class="btn y" type="button" id="vNext" style="grid-column:1/-1">Avanti</button>
+          </div>
+          <div class="form" id="vs2" hidden>
+            <label class="f" for="vNome">Nome *<input id="vNome" autocomplete="given-name"></label>
+            <label class="f" for="vCog">Cognome *<input id="vCog" autocomplete="family-name"></label>
+            <label class="f" for="vMail">Email *<input id="vMail" type="email" autocomplete="email"></label>
+            <label class="f" for="vTel">Telefono *<input id="vTel" type="tel" autocomplete="tel"></label>
+            <label class="ck" for="vPriv"><input id="vPriv" type="checkbox"><span>Autorizzo il trattamento dei miei dati personali (<a href="#contatti">informativa privacy</a>). *</span></label>
+            <p class="err" id="vE2" hidden></p>
+            <button class="btn g" type="button" id="vBack">Indietro</button>
+            <button class="btn y" type="submit">Invia richiesta</button>
+            <div class="ok" id="vOk" hidden></div>
+          </div>
+        </form>
+      </div>
+      <datalist id="comuni"></datalist>
+    </section>
+
+    <!-- AGENZIA -->
+    <section class="view" id="v-agenzia" aria-labelledby="hA" hidden>
+      <div class="story">
+        <div>
+          <h1 id="hA">La nostra storia</h1>
+          <p style="margin-top:12px;font-size:17px">Immobiliare Timavo lavora sul mercato immobiliare da oltre quarant'anni: prima a Reggio Emilia, dalla sede di Viale Timavo, poi anche con gli uffici di Albinea e di Forte dei Marmi. Ci occupiamo di compravendite, locazioni e assistenza tecnica.</p>
+          <ol class="tl">
+            <li><i>1</i><div><b>Le radici a Reggio Emilia</b><span>La sede storica in Viale Timavo 3, a due passi dal centro, da cui l'agenzia prende il nome.</span></div></li>
+            <li><i>2</i><div><b>Albinea e le colline</b><span>L'ufficio di Via Crocioni segue ville, case indipendenti e nuove costruzioni sulle prime colline.</span></div></li>
+            <li><i>3</i><div><b>Forte dei Marmi</b><span>Con Immobiliare Timavo Forte dei Marmi, in Via Torino, il gruppo arriva in Versilia.</span></div></li>
+            <li><i>4</i><div><b>Oggi</b><span>Un gruppo di agenzie tra Emilia-Romagna e Toscana, associato FIAIP, che segue anche nuove costruzioni e progetti di ristrutturazione.</span></div></li>
+          </ol>
+        </div>
+        <img src="site/team.jpg" alt="Lo staff di Immobiliare Timavo davanti alla sede di Reggio Emilia" loading="lazy">
+      </div>
+      <div class="two">
+        <div>
+          <h2>Chi siamo</h2>
+          <p style="margin-top:12px;font-size:17px">Immobiliare Timavo fa parte di un gruppo di agenzie immobiliari presenti in Emilia Romagna e Toscana, che da sempre offrono un servizio che unisce una perfetta conoscenza del mercato immobiliare e un'elevata professionalità.</p>
+          <p style="margin-top:10px;color:var(--soft)">A Reggio Emilia proponiamo immobili importanti: appartamenti, ville prestigiose, bifamiliari o case singole, sia in vendita che in affitto. Seguiamo i clienti con una consulenza completa, anche tecnica, finanziaria e notarile, fino alla firma del contratto.</p>
+          <a class="btn g" style="margin-top:18px" href="https://www.wikicasa.it/agenzia-immobiliare/agenzia-680290" rel="noopener">Top Agency su Wikicasa</a>
+        </div>
+        <div>
+          <h2 style="font-size:24px">Servizi</h2>
+          <div class="svc" id="svc"></div>
+        </div>
+      </div>
+      <div class="pics">
+        <img src="site/ufficio_1.jpg" alt="Ufficio di Immobiliare Timavo" loading="lazy">
+        <img src="site/ufficio_2.jpg" alt="Ufficio di Immobiliare Timavo" loading="lazy">
+        <img src="site/ufficio_5.jpg" alt="Ufficio di Immobiliare Timavo" loading="lazy">
+        <img src="site/ufficio_6.jpg" alt="Ufficio di Immobiliare Timavo" loading="lazy">
+      </div>
+    </section>
+
+    <!-- CONTATTI -->
+    <section class="view" id="v-contatti" aria-labelledby="hC" hidden>
+      <div class="head"><div><h1 id="hC">Le nostre sedi</h1><p>Da lunedì a venerdì 9:30–12:30 e 15:30–19:30, sabato 9:30–12:30.</p></div></div>
+      <div class="offices">
+        <article class="off"><img src="site/vetrina_reggioemilia.jpg" alt="Vetrina dell'ufficio di Reggio Emilia" loading="lazy"><div class="b"><h3>Reggio Emilia</h3><p>Viale Timavo, 3 · 42121 Reggio Emilia (RE)</p>
+          <table><tr><td>Lun–ven</td><td>9:30–12:30 · 15:30–19:30</td></tr><tr><td>Sabato</td><td>9:30–12:30</td></tr></table>
+          <p>0522 306741 · info@immobiliaretimavo.com</p>
+          <div class="acts"><a class="btn y" href="tel:+390522306741">Chiama</a><a class="btn g" href="mailto:info@immobiliaretimavo.com">Email</a><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=Viale+Timavo+3+Reggio+Emilia" rel="noopener">Mappa</a></div></div></article>
+        <article class="off"><img src="site/vetrina_albinea.jpg" alt="Vetrina dell'ufficio di Albinea" loading="lazy"><div class="b"><h3>Albinea</h3><p>Via Crocioni, 1/E · 42020 Albinea (RE)</p>
+          <table><tr><td>Lun–ven</td><td>9:30–12:30 · 15:30–19:30</td></tr><tr><td>Sabato</td><td>9:30–12:30</td></tr></table>
+          <p>0522 1750089 · albinea@immobiliaretimavo.com</p>
+          <div class="acts"><a class="btn y" href="tel:+3905221750089">Chiama</a><a class="btn g" href="mailto:albinea@immobiliaretimavo.com">Email</a><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=Via+Crocioni+1E+Albinea" rel="noopener">Mappa</a></div></div></article>
+        <article class="off"><div class="b"><h3>Forte dei Marmi</h3><p>Via Torino, 1 e Via G. Mazzini, 25</p><p>0584 784521 · info@timavoforte.it</p>
+          <div class="acts"><a class="btn y" href="tel:+390584784521">Chiama</a><a class="btn g" href="mailto:info@timavoforte.it">Email</a></div></div></article>
+      </div>
+      <h2 style="margin:34px 0 14px;font-size:24px">Scrivici</h2>
+      <form class="panel form" id="cf" novalidate>
+        <label class="f" for="cNome">Nome *<input id="cNome" autocomplete="name"></label>
+        <label class="f" for="cTel">Telefono *<input id="cTel" type="tel" autocomplete="tel"></label>
+        <label class="f" for="cMail">Email<input id="cMail" type="email" autocomplete="email"></label>
+        <label class="f" for="cUff">Ufficio<select id="cUff"><option value="info@immobiliaretimavo.com">Reggio Emilia</option><option value="albinea@immobiliaretimavo.com">Albinea</option></select></label>
+        <label class="f full" for="cMsg">Messaggio<textarea id="cMsg"></textarea></label>
+        <label class="ck" for="cVend"><input id="cVend" type="checkbox"><span>Ho un immobile da vendere o permutare</span></label>
+        <label class="ck" for="cPriv"><input id="cPriv" type="checkbox"><span>Autorizzo il trattamento dei miei dati personali. *</span></label>
+        <p class="err" id="cE" hidden></p>
+        <button class="btn" type="submit" style="grid-column:1/-1">Invia</button>
+        <div class="ok" id="cOk" hidden></div>
+      </form>
+      <details class="priv" style="margin-top:20px"><summary>Informativa privacy</summary><p>Titolare del trattamento è Immobiliare Timavo S.r.l., Viale Timavo 3, 42121 Reggio Emilia (RE). I dati inviati tramite i moduli (nome, telefono, email, messaggio) sono usati solo per rispondere alla richiesta e conservati per il tempo necessario. Il sito è ospitato da Netlify Inc. e i moduli sono recapitati via email tramite il servizio FormSubmit: entrambi agiscono come fornitori tecnici. I preferiti restano salvati solo sul tuo dispositivo; il sito non usa cookie di profilazione. Puoi chiedere accesso, rettifica o cancellazione dei dati scrivendo a info@immobiliaretimavo.com.</p></details>
+    </section>
+
+    <footer class="foot">
+      <span>© 2026 Immobiliare Timavo S.r.l. · Viale Timavo, 3 · 42121 Reggio Emilia (RE) · R.E.A. RE-308617 · P. IVA 02733150359 · Capitale sociale € 10.000,00</span>
+      <nav aria-label="Social"><a href="https://www.facebook.com/ImmobiliareTimavo" rel="noopener">Facebook</a><a href="https://www.instagram.com/immobiliaretimavoreggioemilia" rel="noopener">Instagram</a><a href="https://www.wikicasa.it/agenzia-immobiliare/agenzia-680290" rel="noopener">Wikicasa</a></nav>
+    </footer>
+  </main>
+</div>
+
+<dialog class="sheet" id="sheet" aria-label="Scheda immobile"><div class="sIn" id="sIn"></div></dialog>
+
+<script src="lib/leaflet.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ORIG="https://www.immobiliaretimavo.com/";
+let D=[],shown=24;
+const st={o:"V",c:"",com:"",tipo:"",max:"",cam:"",g:false,q:"",ord:""};
+let favs=[];try{favs=JSON.parse(localStorage.getItem("tmv-favs")||"[]")}catch(e){}
+const saveF=()=>{try{localStorage.setItem("tmv-favs",JSON.stringify(favs))}catch(e){}const n=$("favN");n.hidden=!favs.length;n.textContent=favs.length};
+
+const ico={mq:'<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h5V4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',cam:'<svg viewBox="0 0 24 24"><path d="M3 18v-7h18v7M3 14h18M6 11V7h5v4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',bag:'<svg viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V5a2 2 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>',gi:'<svg viewBox="0 0 24 24"><path d="M12 20v-8M12 12c-4 0-6-3-6-7 4 0 6 3 6 7zm0 0c3 0 5-2 5-5-3 0-5 2-5 5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>'};
+const heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>';
+
+function prep(o){
+  const [com,zona]=o.loc.split(" - ").map(s=>s.trim());
+  const tc=s=>s&&s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s'-])\p{L}/gu,m=>m.toUpperCase()):s;
+  o.com=tc(com||o.loc);o.zona=zona&&zona.toLowerCase()!==(com||"").toLowerCase()?tc(zona):"";
+  o.tipo=o.title.replace(/ in (vendita|affitto)$/i,"").trim();
+  o.tipo=o.tipo.charAt(0).toUpperCase()+o.tipo.slice(1).toLowerCase();
+  const n=+(o.price.replace(/[^\d]/g,""));o.pv=n>0?n:null;
+  o.mq=parseInt(o.car?.Superficie)||0;o.cam=parseFloat((o.car?.Camere||"").replace(",","."))||0;o.bag=parseInt(o.car?.Bagni)||0;
+  o.gia=o.car?.Giardino&&o.car.Giardino!=="-"&&o.car.Giardino!=="no"?o.car.Giardino.replace(" m2"," m²"):"";
+  o.nf=(o.fs||[]).length;o.far=!!o.lat&&(o.lat<44.2||o.lat>45.1||o.lon<10.0||o.lon>11.2);if(o.far){o.flat=o.lat;o.lat=null}o.hay=(o.ref+" "+o.loc+" "+o.title+" "+o.desc).toLowerCase();
+  return o;
+}
+const priceHTML=o=>o.pv?`<div class="price">${esc(o.price)}${o.opz==="A"?' <small style="font:500 14px Instrument Sans;color:var(--soft)">/mese</small>':""}</div>`:`<div class="price inf">${esc(o.price||"Prezzo su richiesta")}</div>`;
+/* each listing's photos travel as one bundle file; slice it into images when the card comes near the screen */
+const cache=new Map();
+function load(o){
+  if(!cache.has(o.id))cache.set(o.id,fetch("p/"+o.id+".jpg").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(buf=>{let off=0;return o.fs.map(n=>{const u=URL.createObjectURL(new Blob([buf.slice(off,off+n)],{type:"image/jpeg"}));off+=n;return u})}).catch(()=>[]));
+  return cache.get(o.id);
+}
+function fill(el){const o=D.find(x=>x.id===el.dataset.l);if(!o||el.dataset.done)return;el.dataset.done=1;load(o).then(us=>el.querySelectorAll("img[data-k]").forEach(im=>{const u=us[+im.dataset.k];if(u)im.src=u}))}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}}),{rootMargin:"600px 0px"});
+function watch(root){root.querySelectorAll("[data-l]:not([data-done])").forEach(el=>io.observe(el))}
+function photos(o,cls){
+  const U=(cls==="big"||!o.nf)&&o.urls&&o.urls.length?o.urls:null;
+  if(U)return `<div class="strip ${cls||""}">${U.map((u,i)=>`<img src="${esc(u)}" loading="${i?"lazy":"eager"}" alt="${esc(o.tipo)} a ${esc(o.loc)}, foto ${i+1}" decoding="async">`).join("")}</div>`;
+  if(!o.nf)return `<div class="nof">Foto non disponibile</div>`;
+  return `<div class="strip ${cls||""}" data-l="${esc(o.id)}">${o.fs.map((_,i)=>`<img data-k="${i}" alt="${esc(o.tipo)} a ${esc(o.loc)}, foto ${i+1}" decoding="async">`).join("")}</div>`;
+}
+function card(o){
+  const f=favs.includes(o.ref);
+  return `<article class="card" data-id="${esc(o.id)}">
+   <div class="ph">${photos(o)}
+     ${o.nf>1?`<div class="dots">${o.fs.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div><button class="arr l" data-s="-1" aria-label="Foto precedente">‹</button><button class="arr r" data-s="1" aria-label="Foto successiva">›</button>`:""}
+     <span class="badge ${o.opz==="A"?"a":""}">${o.opz==="A"?"Affitto":"Vendita"}</span><span class="ref">Rif. ${esc(o.ref)}</span>${o.nuovo?'<span class="evtag">Nuovo</span>':o.ev?'<span class="evtag">In evidenza</span>':""}
+     <button class="fav" data-f="${esc(o.ref)}" aria-pressed="${f}" aria-label="Salva nei preferiti">${heart}</button></div>
+   <div class="cb" data-open="${esc(o.id)}" role="button" tabindex="0" aria-label="Apri ${esc(o.tipo)} a ${esc(o.loc)}">
+     ${priceHTML(o)}<div class="tt">${esc(o.tipo)}</div><div class="where">${esc(o.com)}${o.zona?" · "+esc(o.zona):""}</div>
+     <div class="facts">${o.mq?`<span>${ico.mq}${o.mq} m²</span>`:""}${o.cam?`<span>${ico.cam}${esc(o.car.Camere)} ${o.cam===1?"camera":"camere"}</span>`:""}${o.bag?`<span>${ico.bag}${o.bag} ${o.bag===1?"bagno":"bagni"}</span>`:""}${o.gia?`<span>${ico.gi}${esc(o.gia)}</span>`:""}</div>
+   </div></article>`;
+}
+function filtered(){
+  const q=st.q.trim().toLowerCase();
+  let r=D.filter(o=>(!st.o||o.opz===st.o)&&(!st.c||o.cat===st.c)&&(!st.com||o.com===st.com)&&(!st.tipo||o.tipo===st.tipo)&&(!st.max||(o.pv&&o.pv<=+st.max))&&(!st.cam||o.cam>=+st.cam)&&(!st.g||o.gia)&&(!q||q.split(/\s+/).every(w=>o.hay.includes(w))));
+  if(!st.ord)r.sort((a,b)=>(a.ord??9e9)-(b.ord??9e9));
+  if(st.ord==="pa")r.sort((a,b)=>(a.pv??9e9)-(b.pv??9e9));
+  if(st.ord==="pd")r.sort((a,b)=>(b.pv??0)-(a.pv??0));
+  if(st.ord==="mq")r.sort((a,b)=>b.mq-a.mq);
+  return r;
+}
+function render(){
+  const r=filtered();
+  $("count").textContent=r.length===1?"1 immobile":r.length+" immobili";
+  $("grid").innerHTML=r.length?r.slice(0,shown).map(card).join(""):`<div class="empty" style="grid-column:1/-1"><h3>Nessun immobile con questi filtri</h3><p style="margin-top:6px">Prova ad allargare la ricerca, oppure lasciaci la tua richiesta: ti avvisiamo noi.</p><div class="acts" style="justify-content:center;margin-top:14px"><button class="btn g" data-clear>Azzera filtri</button><a class="btn y" href="#contatti">Lascia una richiesta</a></div></div>`;
+  watch($("grid"));fSummary();$("fGo").textContent=r.length?`Mostra ${r.length} immobili`:"Nessun risultato";$("moreB").hidden=r.length<=shown;$("moreB").textContent=`Mostra altri ${Math.min(24,r.length-shown)} immobili`;
+  const active=st.c||st.com||st.tipo||st.max||st.cam||st.g||st.q;$("clear").hidden=!active;
+}
+function renderFav(){
+  const r=D.filter(o=>favs.includes(o.ref));
+  $("favGrid").innerHTML=r.length?r.map(card).join(""):`<div class="empty" style="grid-column:1/-1"><h3>Nessun preferito</h3><p style="margin-top:6px">Tocca il cuore su un immobile per salvarlo qui.</p><a class="btn y" style="margin-top:14px" href="#immobili">Sfoglia gli immobili</a></div>`;
+  watch($("favGrid"));
+}
+function fillSelects(){
+  const coms=[...new Set(D.map(o=>o.com))].sort((a,b)=>a.localeCompare(b,"it"));
+  const cnt=k=>D.filter(o=>o.com===k).length;
+  $("fCom").innerHTML=`<option value="">Tutti i comuni</option>`+coms.map(c=>`<option value="${esc(c)}">${esc(c)} (${cnt(c)})</option>`).join("");
+  $("comuni").innerHTML=coms.map(c=>`<option value="${esc(c)}">`).join("");
+  const tip=[...new Set(D.map(o=>o.tipo))].sort((a,b)=>a.localeCompare(b,"it"));
+  $("fTipo").innerHTML=`<option value="">Ogni tipologia</option>`+tip.map(t=>`<option>${esc(t)}</option>`).join("");
+  $("fMax").querySelectorAll("option[value]").forEach(()=>{});
+  [...$("fMax").options].forEach(op=>{if(op.value)op.textContent="Fino a € "+(+op.value).toLocaleString("it-IT")});
+}
+
+/* card interactions */
+function onGridClick(e){
+  const f=e.target.closest("[data-f]");
+  if(f){e.stopPropagation();const r=f.dataset.f;favs=favs.includes(r)?favs.filter(x=>x!==r):[...favs,r];saveF();document.querySelectorAll(`[data-f="${CSS.escape(r)}"]`).forEach(b=>b.setAttribute("aria-pressed",favs.includes(r)));if(location.hash==="#preferiti")renderFav();return}
+  const a=e.target.closest(".arr");
+  if(a){const s=a.parentElement.querySelector(".strip");s.scrollBy({left:s.clientWidth*+a.dataset.s,behavior:"smooth"});return}
+  if(e.target.closest("[data-clear]")){clearAll();return}
+  const o=e.target.closest("[data-open]")||(e.target.closest(".strip")&&e.target.closest(".card"));
+  if(o)openD(o.dataset.open||o.dataset.id);
+}
+["grid","favGrid"].forEach(id=>{$(id).addEventListener("click",onGridClick);$(id).addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.open)openD(e.target.dataset.open)});
+  $(id).addEventListener("scroll",e=>{const s=e.target;if(!s.classList?.contains("strip"))return;const i=Math.round(s.scrollLeft/s.clientWidth);s.parentElement.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===i))},true)});
+
+/* detail sheet */
+let cur=null;
+function openD(id,push=true){
+  const o=D.find(x=>x.id===id);if(!o)return;cur=o;
+  const GU=o.urls&&o.urls.length?o.urls:null,gn=GU?GU.length:o.nf;
+  if(!o.detailLoaded)liveDetail(o);
+  const kv=Object.entries(o.car||{}).filter(([k,v])=>v&&v!=="-").map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v.replace(" m2"," m²"))}</dd></div>`).join("")+(o.cl&&o.cl!=="-"?`<div><dt>Classe energetica</dt><dd>${esc(o.cl)}</dd></div>`:"")+(o.ipe&&o.ipe!=="-"?`<div><dt>I.P.E.</dt><dd>${esc(o.ipe)}</dd></div>`:"");
+  const ufficio=o.com==="Albinea"?["Albinea","0522 1750089","+3905221750089","albinea@immobiliaretimavo.com"]:["Reggio Emilia","0522 306741","+390522306741","info@immobiliaretimavo.com"];
+  const subj=`Informazioni rif. ${o.ref}`,body=`Vorrei ricevere maggiori informazioni riguardo a: ${o.title} a ${o.loc} a ${o.price} (rif. ${o.ref}).`;
+  $("sIn").innerHTML=`<div class="gal">
+     <div class="sTop"><button id="sX" aria-label="Chiudi">✕</button><span class="r"><button class="fav" style="position:static;background:rgb(255 255 255/.92)" data-f="${esc(o.ref)}" aria-pressed="${favs.includes(o.ref)}" aria-label="Salva nei preferiti">${heart}</button><button id="sShare" aria-label="Copia link">⧉</button></span></div>
+     ${photos(o,"big")}${gn?`<span class="gcount" id="gc">1 / ${gn}</span>`:""}</div>
+   ${gn>1?(GU?`<div class="thumbs">${GU.map((u,i)=>`<button data-t="${i}" aria-current="${i===0}" aria-label="Foto ${i+1}"><img src="${esc(u.replace(/\.jpg$/,"_tn.jpg"))}" loading="lazy" alt=""></button>`).join("")}</div>`:`<div class="thumbs" data-l="${esc(o.id)}">${o.fs.map((_,i)=>`<button data-t="${i}" aria-current="${i===0}" aria-label="Foto ${i+1}"><img data-k="${i}" alt=""></button>`).join("")}</div>`):""}
+   <div class="sBody"><div>
+     ${priceHTML(o)}<h2 style="margin-top:6px">${esc(o.tipo)} ${o.opz==="A"?"in affitto":"in vendita"}</h2>
+     <p class="where" style="margin-top:4px">${esc(o.com)}${o.zona?" · "+esc(o.zona):""} · Rif. ${esc(o.ref)}</p>
+     <dl class="kv">${kv}</dl>
+     <h3 style="margin-bottom:8px">Descrizione</h3><p class="desc">${esc(o.desc||"Descrizione disponibile in agenzia.")}</p>
+   </div><aside class="side">
+     <div class="box"><b>Ti interessa?</b><span class="src">Ufficio di ${ufficio[0]} · ${ufficio[1]}</span>
+       <a class="btn y" href="tel:${ufficio[2]}">Chiama ${ufficio[1]}</a>
+       <a class="btn g" href="mailto:${ufficio[3]}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Scrivi una email</a>
+       <button class="btn g" id="sAsk">Richiedi informazioni</button>${o.lat?'<button class="btn g" id="sMap">Vedi sulla mappa</button>':""}</div>
+     <div class="box"><span class="src">Scheda pubblicata su immobiliaretimavo.com</span><a class="btn g" href="${ORIG+esc(o.p)}" rel="noopener">Apri la scheda originale</a></div>
+   </aside></div>`;
+  const s=$("sIn").querySelector(".strip.big");
+  if(s)s.addEventListener("scroll",()=>{const i=Math.round(s.scrollLeft/s.clientWidth);$("gc").textContent=`${i+1} / ${gn}`;$("sIn").querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-current",+b.dataset.t===i))},{passive:true});
+  $("sIn").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>s.scrollTo({left:s.clientWidth*+b.dataset.t,behavior:"smooth"}));
+  $("sIn").querySelectorAll("[data-l]").forEach(fill);
+  $("sX").onclick=closeD;
+  $("sIn").querySelector(".fav").onclick=e=>onGridClick({target:e.currentTarget,stopPropagation(){}});
+  $("sShare").onclick=e=>{navigator.clipboard?.writeText(ORIG+o.p).then(()=>e.target.textContent="✓",()=>{})};
+  if($("sMap"))$("sMap").onclick=()=>{closeD();location.hash="mappa";setTimeout(()=>focusMap(o),350)};
+  $("sAsk").onclick=()=>{closeD();location.hash="contatti";$("cMsg").value=body;$("cUff").value=ufficio[3];setTimeout(()=>$("cNome").focus(),300)};
+  if(!$("sheet").open)$("sheet").showModal();$("sIn").scrollTop=0;
+  if(push)history.replaceState(null,"","#i-"+o.ref.replace(/[^A-Za-z0-9]/g,"-"));
+}
+function closeD(){if($("sheet").open)$("sheet").close()}
+$("sheet").addEventListener("close",()=>{if(location.hash.startsWith("#i-"))history.replaceState(null,"","#immobili")});
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeD()});
+document.addEventListener("keydown",e=>{if(!$("sheet").open)return;const s=$("sIn").querySelector(".strip.big");if(!s)return;if(e.key==="ArrowRight")s.scrollBy({left:s.clientWidth,behavior:"smooth"});if(e.key==="ArrowLeft")s.scrollBy({left:-s.clientWidth,behavior:"smooth"})});
+
+/* filters */
+function setO(v){st.o=v;document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===v));shown=24;render()}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>setO(b.dataset.o));
+const FL={fCat:"c",fCom:"com",fTipo:"tipo",fMax:"max",fCam:"cam"};
+function fToggle(o){const p=$("fPanel");p.hidden=o===undefined?!p.hidden:!o;$("fOpen").setAttribute("aria-expanded",!p.hidden)}
+$("fOpen").onclick=e=>{e.stopPropagation();fToggle()};
+document.addEventListener("click",e=>{if(!$("fPanel").hidden&&!e.target.closest(".fbar"))fToggle(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("fPanel").hidden){fToggle(false);$("fOpen").focus()}});
+Object.entries(FL).forEach(([id,k])=>$(id).onchange=e=>{st[k]=e.target.value;shown=24;render()});
+$("fGia").onchange=e=>{st.g=e.target.checked;shown=24;render()};
+$("fGo").onclick=()=>{fToggle(false);$("count").scrollIntoView({behavior:"smooth",block:"start"})};
+$("fReset").onclick=()=>clearAll();
+const lab={c:{R:"Residenziali",P:"Commerciali",T:"Terreni"}};
+function fSummary(){const it=[];if(st.c)it.push(["fCat",lab.c[st.c]]);if(st.com)it.push(["fCom",st.com]);if(st.tipo)it.push(["fTipo",st.tipo]);if(st.max)it.push(["fMax","Fino a € "+(+st.max).toLocaleString("it-IT")]);if(st.cam)it.push(["fCam",st.cam+"+ camere"]);if(st.g)it.push(["fGia","Con giardino"]);
+  $("fN").hidden=!it.length;$("fN").textContent=it.length;$("fSum").innerHTML=it.map(([id,t])=>`<button data-rm="${id}" aria-label="Rimuovi filtro ${esc(t)}">${esc(t)} ✕</button>`).join("")}
+$("fSum").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;const id=b.dataset.rm;if(id==="fGia"){$("fGia").checked=false;st.g=false}else{$(id).value="";st[FL[id]]=""}shown=24;render()};
+$("ord").onchange=e=>{st.ord=e.target.value;shown=24;render()};
+/* search: suggestions open the listing directly */
+let sgList=[],sgIdx=-1;
+function sgFind(q){q=q.trim().toLowerCase().replace(/^rif\.?\s*/,"");if(!q)return[];const ws=q.split(/\s+/);
+  return D.map(o=>{const r=o.ref.toLowerCase();let s=-1;if(r===q)s=100;else if(r.startsWith(q))s=80;else if(ws.every(w=>o.hay.includes(w)))s=(o.com.toLowerCase().startsWith(ws[0])?40:0)+((o.zona||"").toLowerCase().startsWith(ws[0])?30:0)+(o.ev?5:0);return [s,o]}).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+function sgRender(){const q=$("q").value.trim();const box=$("sug");if(!q){box.hidden=true;$("q").setAttribute("aria-expanded","false");return}
+  const all=sgFind(q);sgList=all.slice(0,6);sgIdx=sgList.length?0:-1;
+  box.innerHTML=sgList.length?sgList.map((o,i)=>`<button type="button" class="sgi" role="option" id="sg${i}" aria-selected="${i===sgIdx}" data-sg="${esc(o.id)}"><div class="tn" ${o.nf?`data-l="${esc(o.id)}"`:""}>${o.nf?'<img data-k="0" alt="">':o.urls&&o.urls[0]?`<img src="${esc(o.urls[0])}" alt="">`:""}</div><div><b>${esc(o.tipo)} · Rif. ${esc(o.ref)}</b><span>${esc(o.com)}${o.zona?" · "+esc(o.zona):""}${o.mq?" · "+o.mq+" m²":""}</span></div><em>${esc(o.pv?shortP(o):"Info")}</em></button>`).join("")+(all.length>sgList.length?`<button type="button" class="sgall" data-sgall>Vedi tutti i ${all.length} risultati</button>`:""):`<div class="sgnone">Nessun immobile trovato per "${esc(q)}".</div>`;
+  box.querySelectorAll("[data-l]").forEach(fill);box.hidden=false;$("q").setAttribute("aria-expanded","true");$("q").setAttribute("aria-activedescendant",sgIdx>=0?"sg"+sgIdx:"")}
+function sgClose(){$("sug").hidden=true;$("q").setAttribute("aria-expanded","false")}
+function sgShowAll(){sgClose();st.q=$("q").value;if(location.hash!=="#immobili")location.hash="immobili";setO("");setTimeout(()=>$("count").scrollIntoView({behavior:"smooth",block:"start"}),60)}
+$("q").addEventListener("input",()=>{sgRender();if(!$("q").value.trim()&&st.q){st.q="";shown=24;render()}});
+$("q").addEventListener("focus",()=>{if($("q").value.trim())sgRender()});
+$("q").addEventListener("keydown",e=>{const box=$("sug");if(box.hidden)return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!sgList.length)return;sgIdx=(sgIdx+(e.key==="ArrowDown"?1:-1)+sgList.length)%sgList.length;box.querySelectorAll(".sgi").forEach((b,i)=>b.setAttribute("aria-selected",i===sgIdx));$("q").setAttribute("aria-activedescendant","sg"+sgIdx);box.querySelector("#sg"+sgIdx)?.scrollIntoView({block:"nearest"})}
+  else if(e.key==="Escape"){sgClose()}});
+$("sug").addEventListener("mousedown",e=>e.preventDefault());
+$("sug").addEventListener("click",e=>{const b=e.target.closest("[data-sg]");if(b){sgClose();$("q").blur();openD(b.dataset.sg);return}if(e.target.closest("[data-sgall]"))sgShowAll()});
+document.addEventListener("click",e=>{if(!e.target.closest("#qf"))sgClose()});
+$("qf").onsubmit=e=>{e.preventDefault();const q=$("q").value.trim();if(!q){sgClose();return}const all=sgFind(q);
+  if(all.length===1||(sgIdx>=0&&!$("sug").hidden&&sgList[sgIdx]&&(all.length<=6||sgList[sgIdx].ref.toLowerCase()===q.toLowerCase().replace(/^rif\.?\s*/,"")))){const o=all.length===1?all[0]:sgList[sgIdx];sgClose();$("q").blur();openD(o.id);return}
+  sgShowAll()};
+function clearAll(){Object.assign(st,{c:"",com:"",tipo:"",max:"",cam:"",g:false,q:""});$("q").value="";Object.keys(FL).forEach(i=>$(i).value="");$("fGia").checked=false;shown=24;render()}
+$("clear").onclick=clearAll;
+$("moreB").onclick=()=>{shown+=24;render()};
+
+/* router */
+const views=["immobili","mappa","preferiti","valuta","agenzia","contatti"];
+function route(){
+  const h=location.hash.slice(1);
+  if(h.startsWith("i-")){const o=D.find(x=>x.ref.replace(/[^A-Za-z0-9]/g,"-")===h.slice(2));show("immobili");if(o)openD(o.id,false);return}
+  closeD();show(views.includes(h)?h:"immobili");
+}
+function show(v){views.forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tab").forEach(t=>t.dataset.v===v?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"));if(v==="preferiti")renderFav();if(v==="mappa")initMap();document.querySelector(".foot").hidden=v==="mappa";window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+
+/* services */
+$("svc").innerHTML=["Compravendita residenziali e commerciali","Compravendita di terreni","Affitti residenziali e commerciali","Valutazione immobili","Consulenza tecnica per ristrutturazioni e nuovi progetti","Gestione permute","Assistenza legale e fiscale","Consulenza mutui bancari"].map((s,i)=>`<div><b>${i+1}</b>${esc(s)}</div>`).join("");
+
+/* forms: no server on this page, so the request is prepared as an email, never reported as sent */
+function done(box,to,subj,txt,fields,btn){
+  const tel=to.startsWith("albinea")?["0522 1750089","+3905221750089"]:["0522 306741","+390522306741"];
+  box.hidden=false;box.innerHTML="Invio in corso…";if(btn)btn.disabled=true;
+  fetch("https://formsubmit.co/ajax/"+to,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subj,_template:"table",_captcha:"false",...fields,Riepilogo:txt})})
+   .then(r=>r.json()).then(j=>{if(String(j.success)!=="true")throw 0;box.innerHTML=`<b>Richiesta inviata.</b> Ti ricontattiamo al più presto. Per urgenze chiama il <b>${tel[0]}</b>.`})
+   .catch(()=>{box.innerHTML=`<b>Invio non riuscito.</b> Riprova tra poco oppure chiamaci al <b>${tel[0]}</b>.<div class="acts"><a class="btn" href="tel:${tel[1]}">Chiama ${tel[0]}</a></div>`;if(btn)btn.disabled=false});
+}
+const need=(ids,errEl)=>{const m=ids.find(i=>$(i).type==="checkbox"?!$(i).checked:!$(i).value.trim());const er=$(errEl);if(m){er.hidden=false;er.textContent="Compila i campi obbligatori (*).";$(m).focus();return false}er.hidden=true;return true};
+$("vNext").onclick=()=>{if(!need(["vCom","vMq","vCmp"],"vE1"))return;$("vs1").hidden=true;$("vs2").hidden=false;$("st2").classList.add("on");$("vNome").focus()};
+$("vBack").onclick=()=>{$("vs2").hidden=true;$("vs1").hidden=false;$("st2").classList.remove("on")};
+$("vf").onsubmit=e=>{e.preventDefault();if(!need(["vNome","vCog","vMail","vTel","vPriv"],"vE2"))return;
+  done($("vOk"),"info@immobiliaretimavo.com","Richiesta valutazione gratuita dal sito",`Tipologia: ${$("vTipo").value}\nComune: ${$("vCom").value}\nIndirizzo/zona: ${$("vInd").value||"-"}\nSuperficie: ${$("vMq").value} m²\nCamere: ${$("vCam").value||"-"}\nComposizione: ${$("vCmp").value}\n\n${$("vNome").value} ${$("vCog").value}\n${$("vMail").value} · ${$("vTel").value}`,{Nome:$("vNome").value+" "+$("vCog").value,Email:$("vMail").value,Telefono:$("vTel").value,Tipologia:$("vTipo").value,Comune:$("vCom").value,Zona:$("vInd").value,Superficie:$("vMq").value,Camere:$("vCam").value,Composizione:$("vCmp").value,_replyto:$("vMail").value},e.submitter)};
+$("cf").onsubmit=e=>{e.preventDefault();if(!need(["cNome","cTel","cPriv"],"cE"))return;
+  done($("cOk"),$("cUff").value,"Richiesta dal sito",`${$("cMsg").value}\n${$("cVend").checked?"\nHo un immobile da vendere o permutare.\n":""}\n${$("cNome").value}\nTel. ${$("cTel").value}\n${$("cMail").value}`,{Nome:$("cNome").value,Telefono:$("cTel").value,Email:$("cMail").value||"-",Messaggio:$("cMsg").value,"Ha un immobile da vendere":$("cVend").checked?"Sì":"No",...($("cMail").value?{_replyto:$("cMail").value}:{})},e.submitter)};
+
+/* map: drawn from municipal boundaries, no external tiles; each listing sits in its own zone */
+let M=null,GEO=null,layer=null,sel=null;const ms={o:"V",c:"",max:""};
+const RE=[44.6983,10.6312];
+const shortP=o=>!o.pv?"Info":o.opz==="A"?"€ "+o.pv.toLocaleString("it-IT"):o.pv>=1e6?"€ "+(o.pv/1e6).toLocaleString("it-IT",{maximumFractionDigits:2})+" mln":"€ "+Math.round(o.pv/1000)+"k";
+function mFiltered(){return D.filter(o=>o.lat&&o.opz===ms.o&&(!ms.c||o.cat===ms.c)&&(!ms.max||(o.pv&&o.pv<=+ms.max)))}
+function initMap(){
+  if(M){setTimeout(()=>M.invalidateSize(),50);return}
+  if(!window.L){$("map").innerHTML='<p style="padding:20px">Mappa non disponibile.</p>';return}
+  M=L.map("map",{zoomControl:true,attributionControl:true,minZoom:8,maxZoom:17,zoomSnap:.5,preferCanvas:true}).setView(RE,12);
+  M.zoomControl.setPosition("bottomright");
+  M.attributionControl.setPrefix("").addAttribution("© OpenStreetMap contributors · Confini © ISTAT / openpolis");
+  M.createPane("labels").style.zIndex=450;M.getPane("labels").style.pointerEvents="none";
+  fetch("geo.json").then(r=>r.json()).then(g=>{GEO=g;
+    const dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
+    L.geoJSON(g,{style:f=>({color:dark?"#3b4a5c":"#c9c3d6",weight:1,dashArray:"4 3",fill:false}),interactive:false}).addTo(M);
+    g.features.forEach(f=>{const n=f.properties.n;const cls=n==="Reggio nell'Emilia"?"zl city":["Albinea","Scandiano","Correggio","Quattro Castella","Cavriago","Rubiera","Novellara","Castelnovo ne' Monti","Modena","Sassuolo","Parma"].includes(n)?"zl big":"zl";
+      L.marker(f.properties.c,{pane:"labels",interactive:false,icon:L.divIcon({className:"",html:`<div class="${cls}">${esc(n==="Reggio nell'Emilia"?"Reggio Emilia":n)}</div>`,iconSize:[0,0]})}).addTo(M).getElement()?.setAttribute("data-z",cls)});
+    zoomLabels();
+    loadRoads(dark);
+  });
+  M.on("zoomend",()=>{drawPins();zoomLabels();styleRoads()});M.on("moveend",()=>{listInView();streetNames()});
+  drawPins();
+}
+/* streets, rivers and parks from OpenStreetMap, drawn on canvas */
+let RD=null,RL={},SN=[],snLayer=null;
+const dec=s=>{let x=0,y=0;return s.split(";").map(p=>{const [a,b]=p.split(",");x+=+a;y+=+b;return [x/1e5,y/1e5]})};
+function loadRoads(dark){
+  fetch("roads.json").then(r=>r.json()).then(R=>{RD=R;
+    const C=dark?{bg:"#1c2531",pk:"#21402c",wa:"#1e4f78",rl:"#56606e",mi:"#3a4657",mic:"#2a3442",ma:"#4b5869",mac:"#2f3a49",pr:"#7a6a3a",prc:"#5a4c25",hw:"#9a6f2a",hwc:"#6e4d17"}
+                :{bg:"#f2f0eb",pk:"#cfe8c0",wa:"#8fcbf2",rl:"#b4b4b4",mi:"#ffffff",mic:"#ddd8cc",ma:"#ffffff",mac:"#cfc8b8",pr:"#fde7a6",prc:"#e3c16a",hw:"#f6c35b",hwc:"#d4962a"};
+    M.getContainer().style.background=C.bg;
+    const cv=L.canvas({padding:.3});
+    const lines=k=>(R[k]||[]).map(v=>dec(Array.isArray(v)?v[1]:v));
+    const add=(k,opt,pane)=>{const ll=lines(k);if(!ll.length)return null;return L.polyline(ll,{renderer:cv,interactive:false,lineCap:"round",lineJoin:"round",...opt}).addTo(M)};
+    ["pk","gr"].forEach(k=>{const ll=lines(k);if(ll.length)RL[k]=L.polygon(ll,{renderer:cv,interactive:false,stroke:false,fillColor:C.pk,fillOpacity:1}).addTo(M)});
+    RL.cn=add("cn",{color:C.wa,weight:1.5});RL.rv=add("rv",{color:C.wa,weight:4});
+    RL.rl=add("rl",{color:C.rl,weight:1.4,dashArray:"6 4"});
+    const pairs=[["sv",C.mi,C.mic],["pe",C.mi,C.mic],["re",C.mi,C.mic],["te",C.ma,C.mac],["se",C.ma,C.mac],["pr",C.pr,C.prc],["tr",C.hw,C.hwc],["mw",C.hw,C.hwc]];
+    pairs.forEach(([k,f,c])=>{RL[k+"_c"]=add(k,{color:c,weight:2})});
+    pairs.forEach(([k,f])=>{RL[k]=add(k,{color:f,weight:1})});
+    ["re","pe","te","se","pr","tr"].forEach(k=>(R[k]||[]).forEach(v=>{if(!Array.isArray(v))return;const pts=dec(v[1]);if(pts.length<2)return;const m=pts[Math.floor(pts.length/2)];SN.push({n:v[0],ll:L.latLng(m[0],m[1]),k})}));
+    const seen=new Set();SN=SN.filter(s=>{const key=s.n+"|"+(s.ll.lat*200|0)+"|"+(s.ll.lng*200|0);if(seen.has(key))return false;seen.add(key);return true});
+    snLayer=L.layerGroup().addTo(M);
+    styleRoads();streetNames();
+  }).catch(()=>{});
+}
+function styleRoads(){
+  if(!RD)return;const z=M.getZoom();
+  const w={mw:[z<10?1.5:z<13?3:5,2],tr:[z<10?1.2:z<13?2.5:4.5,2],pr:[z<10?.8:z<13?2:4,1.5],se:[z<10?0:z<12?1.2:z<14?2.8:z<16?5.5:9,1.6],te:[z<11?0:z<13?1:z<15?2.6:z<16?5:8,1.4],re:[z<13?0:z<14?1:z<15?2:z<16?4:7,1.2],pe:[z<14?0:z<16?2:5,1],sv:[z<15?0:z<16?1:2,.8]};
+  Object.entries(w).forEach(([k,[fw,cw]])=>{const f=RL[k],c=RL[k+"_c"];if(f)f.setStyle({weight:fw,opacity:fw?1:0});if(c)c.setStyle({weight:fw?fw+cw:0,opacity:fw?1:0})});
+  if(RL.rv)RL.rv.setStyle({weight:z<11?2:z<14?4:7});if(RL.cn)RL.cn.setStyle({weight:z<12?0:z<15?1.4:2.5,opacity:z<12?0:1});
+  if(RL.rl)RL.rl.setStyle({opacity:z<10?0:1});
+}
+function streetNames(){
+  if(!snLayer)return;snLayer.clearLayers();const z=M.getZoom();if(z<15)return;
+  const b=M.getBounds().pad(.1);let n=0;const minor=z<16;
+  const used=new Set(),pts=[];
+  for(const s of SN){if(n>80)break;if(minor&&s.k==="pe")continue;if(used.has(s.n)||!b.contains(s.ll))continue;
+    const px=M.latLngToContainerPoint(s.ll);if(pts.some(p=>Math.abs(p.x-px.x)<130&&Math.abs(p.y-px.y)<22))continue;pts.push(px);used.add(s.n);
+    L.marker(s.ll,{pane:"labels",interactive:false,icon:L.divIcon({className:"",html:`<div class="sn">${esc(s.n)}</div>`,iconSize:[0,0]})}).addTo(snLayer);n++}
+}
+function zoomLabels(){const z=M.getZoom();document.querySelectorAll('#map [data-z]').forEach(e=>{const c=e.dataset.z;e.style.display=c==="zl city"||c==="zl big"&&z>=9.5||z>=10.5?"":"none"})}
+function drawPins(){
+  if(!M)return;if(layer)layer.remove();layer=L.layerGroup().addTo(M);
+  const r=mFiltered(),z=M.getZoom();
+  /* spread listings of the same zone around its centre, then group whatever overlaps on screen */
+  const seen=new Map();
+  const pts=r.map(o=>{const k=o.lat+","+o.lon;const i=seen.get(k)||0;seen.set(k,i+1);const a=i*2.4,rad=i?0.0012*Math.sqrt(i):0;return {o,ll:L.latLng(o.lat+rad*Math.sin(a),o.lon+rad*1.4*Math.cos(a))}});
+  const cl=[];
+  pts.forEach(p=>{p.px=M.latLngToLayerPoint(p.ll);const c=cl.find(c=>c.px.distanceTo(p.px)<(z>=15?34:54));if(c){c.m.push(p);c.px=c.px.multiplyBy(c.m.length-1).add(p.px).divideBy(c.m.length)}else cl.push({px:p.px,m:[p]})});
+  cl.forEach(c=>{
+    if(c.m.length===1){const {o,ll}=c.m[0];
+      L.marker(ll,{icon:L.divIcon({className:"",html:`<div class="pin${o===sel?" on":""}" data-pid="${esc(o.id)}">${esc(shortP(o))}</div>`,iconSize:[0,0]}),title:o.tipo+", "+o.loc,keyboard:true,riseOnHover:true})
+       .on("click",()=>{selectPin(o);showZone([o],o.zona||o.com);selectPin(o)}).addTo(layer);return}
+    const ll=M.layerPointToLatLng(c.px),os=c.m.map(p=>p.o);
+    const zones=[...new Set(os.map(o=>o.zona||o.com))];const nm=zones.length===1?zones[0]:zones.length+" zone";
+    L.marker(ll,{icon:L.divIcon({className:"",html:`<div class="clu" title="${esc(nm)}">${os.length}</div>`,iconSize:[0,0]}),keyboard:true,title:nm+": "+os.length+" immobili"})
+     .on("click",()=>{const b=L.latLngBounds(c.m.map(p=>p.ll));if(M.getZoom()>=16||b.getNorthEast().equals(b.getSouthWest()))showZone(os,nm);else{M.flyToBounds(b.pad(.4),{maxZoom:16,duration:.6});setTimeout(()=>showZone(os,nm),700)}}).addTo(layer);
+  });
+  listInView();
+}
+function miHTML(o){return `<button class="mi${o===sel?" on":""}" data-mid="${esc(o.id)}"><div class="tn" ${o.nf?`data-l="${esc(o.id)}"`:""}>${o.nf?'<img data-k="0" alt="">':""}</div><div><b>${esc(o.pv?o.price:(o.price||"Prezzo su richiesta"))}</b><span>${esc(o.tipo)}</span><span>${esc(o.com)}${o.zona?" · "+esc(o.zona):""}</span><span>${o.mq?o.mq+" m²":""}${o.cam?" · "+esc(o.car.Camere)+" cam.":""}</span></div></button>`}
+function renderList(arr,title,sub){
+  $("mTitle").textContent=title;$("mSub").textContent=sub;
+  $("mList").innerHTML=arr.length?arr.slice(0,80).map(miHTML).join(""):'<p style="padding:16px;color:var(--soft)">Nessun immobile in quest\'area. Allarga la mappa o cambia i filtri.</p>';
+  $("mList").querySelectorAll("[data-l]").forEach(fill);
+}
+function listInView(){
+  if(!M)return;const b=M.getBounds();const r=mFiltered().filter(o=>b.contains([o.lat,o.lon]));
+  r.sort((a,b)=>(a.pv??9e9)-(b.pv??9e9));
+  renderList(r,r.length===1?"1 immobile nell'area":r.length+" immobili nell'area",ms.o==="V"?"In vendita, dal prezzo più basso.":"In affitto, dal canone più basso.");
+  const out=D.filter(o=>o.opz===ms.o&&o.far);
+  $("mOut").innerHTML=out.length?[...new Set(out.map(o=>o.com))].map(c=>`<button data-far="${esc(c)}">${esc(c)} (${out.filter(o=>o.com===c).length})</button>`).join(""):"";
+}
+function showZone(arr,zn){arr=[...arr].sort((a,b)=>(a.pv??9e9)-(b.pv??9e9));renderList(arr,zn,arr.length+" immobili in questa zona")}
+function selectPin(o){sel=o;document.querySelectorAll("#map .pin.on").forEach(e=>e.classList.remove("on"));document.querySelector(`#map [data-pid="${CSS.escape(o.id)}"]`)?.classList.add("on");document.querySelectorAll(".mi.on").forEach(e=>e.classList.remove("on"));document.querySelector(`.mi[data-mid="${CSS.escape(o.id)}"]`)?.classList.add("on")}
+function focusMap(o){initMap();if(!M||!o.lat)return;sel=o;if(o.opz!==ms.o){ms.o=o.opz;document.querySelectorAll("[data-mo]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mo===ms.o))}M.setView([o.lat,o.lon],15);drawPins();selectPin(o)}
+$("mList").addEventListener("click",e=>{const b=e.target.closest("[data-mid]");if(!b)return;const o=D.find(x=>x.id===b.dataset.mid);if(sel===o){openD(o.id);return}if(M.getZoom()<14)M.setView([o.lat,o.lon],14.5);selectPin(o);setTimeout(()=>selectPin(o),60)});
+$("mList").addEventListener("dblclick",e=>{const b=e.target.closest("[data-mid]");if(b)openD(b.dataset.mid)});
+$("mOut").addEventListener("click",e=>{const b=e.target.closest("[data-far]");if(!b)return;const arr=D.filter(o=>o.far&&o.com===b.dataset.far&&o.opz===ms.o);renderList(arr,b.dataset.far,"Fuori dalla mappa di Reggio Emilia")});
+document.querySelectorAll("[data-mo]").forEach(b=>b.onclick=()=>{ms.o=b.dataset.mo;document.querySelectorAll("[data-mo]").forEach(x=>x.setAttribute("aria-pressed",x===b));sel=null;drawPins()});
+$("mCat").onchange=e=>{ms.c=e.target.value;drawPins()};$("mMax").onchange=e=>{ms.max=e.target.value;drawPins()};
+$("mHome").onclick=()=>M&&M.flyTo(RE,11,{duration:.6});
+
+function renderEv(){
+  const r=D.filter(o=>o.ev).sort((a,b)=>a.ev-b.ev);if(r.length){$("evs").hidden=false;$("evRow").innerHTML=r.map(card).join("");watch($("evRow"))}
+  const rc=D.filter(o=>o.ord!=null&&o.cat==="R").sort((a,b)=>(b.cat==="R")-(a.cat==="R")||a.ord-b.ord).slice(0,12);
+  if(rc.length){$("recs").hidden=false;$("recRow").innerHTML=rc.map(card).join("");watch($("recRow"))}
+}
+["evRow","recRow"].forEach(id=>{const row=$(id);row.addEventListener("click",onGridClick);
+  row.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.open)openD(e.target.dataset.open)});
+  row.addEventListener("scroll",e=>{const s=e.target;if(!s.classList?.contains("strip"))return;const i=Math.round(s.scrollLeft/s.clientWidth);s.parentElement.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===i))},true)});
+[["evP","evRow",-1],["evN","evRow",1],["recP","recRow",-1],["recN","recRow",1]].forEach(([b,r,d])=>$(b).onclick=()=>$(r).scrollBy({left:d*$(r).clientWidth*.9,behavior:"smooth"}));
+
+/* live: when hosted next to the /api proxy, read the agency's catalogue directly and keep this copy current */
+const API="api/";let ZONE={};
+const post=(cat,opz,pag)=>fetch(API+"ricerca/immobili",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded","X-Requested-With":"XMLHttpRequest"},body:new URLSearchParams({pag:String(pag),ord:"data",cat,opz,rif:""})}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const abs=u=>ORIG+String(u).replace(/^https?:\/\/[^/]+\//,"").replace(/^\//,"");
+function parseOffer(html,cat,opz){
+  const d=new DOMParser().parseFromString(html,"text/html");const a=d.querySelector('a[href*="immobile/"]');if(!a)return null;
+  const t=s=>(d.querySelector(s)?.textContent||"").replace(/\s+/g," ").trim();
+  const img=d.querySelector("img.z-image")?.getAttribute("src")||"";
+  return {p:a.getAttribute("href").replace(/^https?:\/\/[^/]+\//,"").replace(/^\//,""),cat,opz,ref:t(".z-ref"),title:t(".z-type"),loc:t(".z-place"),price:t(".z-price"),desc:t(".z-abstract"),
+    car:{Superficie:t(".z-mq span"),Camere:t(".z-bedrooms span"),Bagni:t(".z-bathrooms span"),Garage:t(".z-garage span"),Giardino:t(".z-mq-giardino span")},cover:img?abs(img.replace(/_tb\.jpg$/,".jpg")):""};
+}
+function zoneLL(loc){const L=loc.toLowerCase(),ks=Object.keys(ZONE);let k=ks.find(k=>k.toLowerCase()===L);if(k)return ZONE[k];const c=L.split(" - ")[0];k=ks.find(k=>k.toLowerCase()===c||k.toLowerCase().startsWith(c+" - "));return k?ZONE[k]:null}
+async function liveSync(force){
+  let cached=null;try{cached=JSON.parse(localStorage.getItem("tmv-live")||"null")}catch(e){}
+  if(cached&&!force&&Date.now()-cached.t<20*60e3){applyLive(cached.list,cached.ev);return}
+  try{
+    const combos=[["R","V"],["R","A"],["P","V"],["P","A"],["T","V"],["T","A"]];const list=new Map();
+    const per=await Promise.all(combos.map(async([c,o])=>{const f=await post(c,o,0);const tot=f.totPagine||0;const pages=[f];
+      for(let i=1;i<=tot;i+=4){const ps=await Promise.all([i,i+1,i+2,i+3].filter(p=>p<=tot).map(p=>post(c,o,p).catch(()=>({}))));pages.push(...ps)}
+      const arr=[];pages.forEach(pg=>(pg.offerte||[]).forEach(h=>{const x=parseOffer(h,c,o);if(x)arr.push(x)}));return arr}));
+    per.flat().forEach(x=>{if(!list.has(x.p))list.set(x.p,x)});
+    if(list.size<5)return;
+    let ev=[];try{const hh=await fetch(API+"home").then(r=>r.text());ev=[...new Set([...hh.matchAll(/href="(?:https?:\/\/[^/]+\/)?\/?(immobile\/[^"]+)"/g)].map(m=>m[1]))]}catch(e){}
+    const arr=[...list.values()];try{localStorage.setItem("tmv-live",JSON.stringify({t:Date.now(),list:arr,ev}))}catch(e){}
+    applyLive(arr,ev);
+  }catch(e){}
+}
+function applyLive(list,ev){
+  const byP=new Map(D.map(o=>[o.p,o]));const next=[];let n=0;
+  list.forEach((x,i)=>{const old=byP.get(x.p);
+    if(old){Object.assign(old,{price:x.price,title:x.title,opz:x.opz,cat:x.cat,ord:i});prep(old);next.push(old)}
+    else{const ll=zoneLL(x.loc);const o=prep({...x,id:"N"+i,ord:i,nuovo:true,fs:[],urls:x.cover?[x.cover]:[],nfoto:0,lat:ll?ll[0]:null,lon:ll?ll[1]:null,cl:"",ipe:""});next.push(o);n++}});
+  const pos=new Map(ev.map((p,i)=>[p,i+1]));next.forEach(o=>{o.ev=pos.get(o.p)||0});
+  D=next;fillSelects();renderEv();$("nImm").textContent=D.length;render();if(M)drawPins();
+  $("syncNote").textContent=`Annunci aggiornati in tempo reale dal catalogo di immobiliaretimavo.com (${D.length} immobili).`;
+}
+async function liveDetail(o){
+  try{const h=await fetch(API+o.p).then(r=>{if(!r.ok)throw 0;return r.text()});const d=new DOMParser().parseFromString(h,"text/html");
+    const imgs=[...new Set([...d.querySelectorAll("img,a")].map(e=>e.getAttribute("src")||e.getAttribute("href")||"").filter(s=>/cache\/[A-Z0-9]+\.jpg$/.test(s)))].map(abs);
+    d.querySelectorAll("script,style").forEach(e=>e.remove());const t=d.body.innerText.replace(/[\t ]+/g," ").replace(/\n\s*\n+/g,"\n");
+    const g=re=>{const m=t.match(re);return m?m[1].trim():""};
+    const car={};const a=t.indexOf("Caratteristiche\n");const cs=t.slice(a,a+500);
+    ["Superficie","Piano","Ascensore","Camere","Bagni","Garage","Cantina","Riscaldamento","Giardino","Spese cond."].forEach(k=>{const m=cs.match(new RegExp("\\n\\s*"+k.replace(".","\\.")+" ([^\\n]*)"));if(m)car[k]=m[1].trim()});
+    o.detailLoaded=true;if(imgs.length)o.urls=imgs;const ds=g(/Descrizione\n([\s\S]*?)\n Classe energetica/);if(ds)o.desc=ds;if(Object.keys(car).length)o.car=car;o.cl=g(/Classe energetica: ([^\n]*)/)||o.cl;o.ipe=g(/I\.P\.E\.: ([^\n]*)/)||o.ipe;prep(o);
+    if(cur===o&&$("sheet").open){const sc=$("sIn").scrollTop;openD(o.id,false);$("sIn").scrollTop=sc}
+  }catch(e){o.detailLoaded=true}
+}
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* boot */
+$("grid").innerHTML=Array.from({length:6},()=>'<div class="sk"></div>').join("");
+saveF();
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("zone.json").then(r=>r.json()).catch(()=>({}))]).then(([j,z])=>{ZONE=z;D=j.map(prep);fillSelects();renderEv();$("nImm").textContent=D.length;render();route();liveSync()}).catch(()=>{$("grid").innerHTML='<div class="empty" style="grid-column:1/-1">Non è stato possibile caricare gli immobili. Riprova tra poco.</div>';route()});
+}
+</script>
+</body>
+</html>

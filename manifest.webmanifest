@@ -1,0 +1,16 @@
+{
+  "name": "Immobiliare Timavo",
+  "short_name": "Timavo",
+  "description": "Immobili in vendita e in affitto a Reggio Emilia, Albinea e provincia.",
+  "lang": "it",
+  "start_url": "./#immobili",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcc800",
+  "theme_color": "#fcc800",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

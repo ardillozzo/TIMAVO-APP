@@ -1,0 +1,2 @@
+# Legge in tempo reale il catalogo del sito dell'agenzia (stesso indirizzo, nessun problema di sicurezza del browser)
+/api/*  https://www.immobiliaretimavo.com/:splat  200
