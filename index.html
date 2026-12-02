@@ -784,9 +784,9 @@ function initMap(){
   const css=document.createElement("link");css.rel="stylesheet";css.href="lib/maplibre-gl.css";document.head.appendChild(css);
   const js=s=>new Promise((ok,ko)=>{const t=document.createElement("script");t.src=s;t.onload=ok;t.onerror=ko;document.head.appendChild(t)});
   (gl?js("lib/maplibre-gl.js").then(()=>js("lib/leaflet-maplibre-gl.js")):Promise.reject())
-   .then(()=>{const style="https://tiles.openfreemap.org/styles/"+(dark?"dark":"positron");
-     return fetch(style).then(r=>{if(!r.ok)throw 0;return style}).catch(()=>"https://tiles.openfreemap.org/styles/positron")})
-   .then(style=>{L.maplibreGL({style,attribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Dati da <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(M);TILES=true;M.getContainer().style.background=dark?"#1c2531":"#f2f0eb"})
+   .then(()=>{const style="https://tiles.openfreemap.org/styles/"+(dark?"dark":"liberty");
+     return fetch(style).then(r=>{if(!r.ok)throw 0;return style}).catch(()=>"https://tiles.openfreemap.org/styles/liberty")})
+   .then(style=>{L.maplibreGL({style,attribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Dati da <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(M);TILES=true;M.getContainer().style.background=dark?"#1c2531":"#f2f0eb";listInView()})
    .catch(()=>drawLocal(dark));
 }
 let TILES=false;
