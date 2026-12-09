@@ -972,7 +972,7 @@ function onGridClick(e){
   if(o)openD(o.dataset.open||o.dataset.id);
 }
 ["grid","favGrid"].forEach(id=>{$(id).addEventListener("click",onGridClick);$(id).addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.open)openD(e.target.dataset.open)});
-  $(id).addEventListener("scroll",e=>{const s=e.target;if(!s.classList?.contains("strip"))return;const i=Math.round(s.scrollLeft/s.clientWidth);s.parentElement.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===i))},true)});
+  $(id).addEventListener("scroll",e=>{const s=e.target;if(!s.classList?.contains("strip"))return;const i=Math.round(s.scrollLeft/s.clientWidth),ds=s.parentElement.querySelectorAll(".dots i"),n=s.children.length,j=ds.length<n?Math.round(i*(ds.length-1)/Math.max(1,n-1)):i;ds.forEach((d,k)=>d.classList.toggle("on",k===j))},true)});
 
 /* detail sheet */
 let cur=null;
@@ -1237,7 +1237,7 @@ function renderEv(){
 }
 ["evRow","recRow"].forEach(id=>{const row=$(id);row.addEventListener("click",onGridClick);
   row.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.open)openD(e.target.dataset.open)});
-  row.addEventListener("scroll",e=>{const s=e.target;if(!s.classList?.contains("strip"))return;const i=Math.round(s.scrollLeft/s.clientWidth);s.parentElement.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===i))},true)});
+  row.addEventListener("scroll",e=>{const s=e.target;if(!s.classList?.contains("strip"))return;const i=Math.round(s.scrollLeft/s.clientWidth),ds=s.parentElement.querySelectorAll(".dots i"),n=s.children.length,j=ds.length<n?Math.round(i*(ds.length-1)/Math.max(1,n-1)):i;ds.forEach((d,k)=>d.classList.toggle("on",k===j))},true)});
 [["evP","evRow",-1],["evN","evRow",1],["recP","recRow",-1],["recN","recRow",1]].forEach(([b,r,d])=>$(b).onclick=()=>$(r).scrollBy({left:d*$(r).clientWidth*.9,behavior:"smooth"}));
 
 /* live: when hosted next to the /api proxy, read the agency's catalogue directly and keep this copy current */
