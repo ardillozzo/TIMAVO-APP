@@ -1027,7 +1027,7 @@ $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeD()});
 document.addEventListener("keydown",e=>{if(!$("sheet").open)return;const s=$("sIn").querySelector(".strip.big");if(!s)return;if(e.key==="ArrowRight")s.scrollBy({left:s.clientWidth,behavior:"smooth"});if(e.key==="ArrowLeft")s.scrollBy({left:-s.clientWidth,behavior:"smooth"})});
 
 /* filters */
-function setO(v){st.o=v;document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===v));shown=24;render()}
+function setO(v){st.o=v;document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===v));shown=24;render();if(D.length)homeRows()}
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>setO(b.dataset.o));
 const FL={fCat:"c",fCom:"com",fTipo:"tipo",fCam:"cam"};
 let pT=null;
@@ -1236,10 +1236,14 @@ $("mCat").onchange=e=>{ms.c=e.target.value;closeZone();drawPins()};{let mT=null;
 $("mHome").onclick=()=>M&&M.flyTo(RE,11,{duration:.6});
 
 function renderEv(){
-  const r=D.filter(o=>o.ev).sort((a,b)=>a.ev-b.ev);if(r.length){$("evs").hidden=false;$("evRow").innerHTML=r.map(card).join("");watch($("evRow"))}
-  const rc=D.filter(o=>o.ord!=null&&o.cat==="R").sort((a,b)=>(a.ext-b.ext)||a.ord-b.ord).slice(0,12);
-  if(rc.length){$("recs").hidden=false;$("recRow").innerHTML=rc.map(card).join("");watch($("recRow"))}
+  homeRows();
 }
+/* righe della home: seguono Vendita / Affitto / Tutti */
+function homeRows(){const ok=o=>!st.o||o.opz===st.o;
+  const r=D.filter(o=>o.ev&&ok(o)).sort((a,b)=>a.ev-b.ev);$("evs").hidden=!r.length;$("evRow").innerHTML=r.map(card).join("");$("evRow").scrollLeft=0;watch($("evRow"));
+  let rc=D.filter(o=>o.ord!=null&&ok(o)).sort((a,b)=>(a.cat!=="R")-(b.cat!=="R")||(a.ext-b.ext)||a.ord-b.ord).slice(0,12);
+  if(!rc.length)rc=D.filter(ok).sort((a,b)=>(a.cat!=="R")-(b.cat!=="R")||(a.ext-b.ext)).slice(0,12);
+  $("recs").hidden=!rc.length;$("recRow").innerHTML=rc.map(card).join("");$("recRow").scrollLeft=0;watch($("recRow"))}
 ["evRow","recRow"].forEach(id=>{const row=$(id);row.addEventListener("click",onGridClick);
   row.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.open)openD(e.target.dataset.open)});
   row.addEventListener("scroll",e=>{const s=e.target;if(!s.classList?.contains("strip"))return;const i=Math.round(s.scrollLeft/s.clientWidth),ds=s.parentElement.querySelectorAll(".dots i"),n=s.children.length,j=ds.length<n?Math.round(i*(ds.length-1)/Math.max(1,n-1)):i;ds.forEach((d,k)=>d.classList.toggle("on",k===j))},true)});
