@@ -906,7 +906,12 @@ function load(o){
 }
 function fill(el){const o=D.find(x=>x.id===el.dataset.l);if(!o||el.dataset.done)return;el.dataset.done=1;load(o).then(us=>el.querySelectorAll("img[data-k]").forEach(im=>{const u=us[+im.dataset.k];if(u)im.src=u}))}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}}),{rootMargin:"600px 0px"});
-function watch(root){root.querySelectorAll("[data-l]:not([data-done])").forEach(el=>io.observe(el))}
+const pn=o=>o.nf||(o.urls?o.urls.length:0);
+/* annunci nuovi (senza foto già pronte): carica tutta la galleria quando la scheda arriva sullo schermo, così si possono sfogliare le foto */
+const gio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;gio.unobserve(e.target);const o=D.find(x=>x.id===e.target.dataset.id);
+  if(!o||o.nf||o.detailLoaded||(o.urls&&o.urls.length>1))return;
+  liveDetail(o).then(()=>{if(!o.urls||o.urls.length<2)return;document.querySelectorAll(`.card[data-id="${CSS.escape(o.id)}"]`).forEach(c=>{const t=document.createElement("div");t.innerHTML=card(o);const ph=t.querySelector(".ph"),old=c.querySelector(".ph");if(ph&&old)old.replaceWith(ph)})})}),{rootMargin:"300px 300px"});
+function watch(root){root.querySelectorAll("[data-l]:not([data-done])").forEach(el=>io.observe(el));root.querySelectorAll(".card[data-id]").forEach(c=>{const o=D.find(x=>x.id===c.dataset.id);if(o&&!o.nf&&!o.detailLoaded&&!(o.urls&&o.urls.length>1))gio.observe(c)})}
 function photos(o,cls){
   const U=(cls==="big"||!o.nf)&&o.urls&&o.urls.length?o.urls:null;
   if(U)return `<div class="strip ${cls||""}">${U.map((u,i)=>`<img src="${esc(u)}" loading="${i?"lazy":"eager"}" alt="${esc(o.tipo)} a ${esc(o.loc)}, foto ${i+1}" decoding="async">`).join("")}</div>`;
@@ -917,7 +922,7 @@ function card(o){
   const f=favs.includes(o.ref);
   return `<article class="card" data-id="${esc(o.id)}">
    <div class="ph">${photos(o)}
-     ${o.nf>1?`<div class="dots">${o.fs.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div><button class="arr l" data-s="-1" aria-label="Foto precedente">‹</button><button class="arr r" data-s="1" aria-label="Foto successiva">›</button>`:""}
+     ${pn(o)>1?`<div class="dots">${Array.from({length:Math.min(pn(o),12)},(_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div><button class="arr l" data-s="-1" aria-label="Foto precedente">‹</button><button class="arr r" data-s="1" aria-label="Foto successiva">›</button>`:""}
      <span class="badge ${o.opz==="A"?"a":""}">${o.opz==="A"?"Affitto":"Vendita"}</span><span class="ref">Rif. ${esc(o.ref)}</span>${o.nuovo?'<span class="evtag">Nuovo</span>':o.ev?'<span class="evtag">In evidenza</span>':""}
      <button class="fav" data-f="${esc(o.ref)}" aria-pressed="${f}" aria-label="Salva nei preferiti">${heart}</button></div>
    <div class="cb" data-open="${esc(o.id)}" role="button" tabindex="0" aria-label="Apri ${esc(o.tipo)} a ${esc(o.loc)}">
