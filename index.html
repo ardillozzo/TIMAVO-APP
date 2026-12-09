@@ -1081,7 +1081,7 @@ function route(){
   if(h.startsWith("i-")){const o=D.find(x=>x.ref.replace(/[^A-Za-z0-9]/g,"-")===h.slice(2));show("immobili");if(o)openD(o.id,false);return}
   closeD();show(views.includes(h)?h:"immobili");
 }
-function show(v){const go=()=>show0(v);if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&$("v-"+v).hidden&&document.visibilityState==="visible"){try{document.startViewTransition(go);return}catch(e){}}go()}
+function show(v){const go=()=>show0(v);if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&$("v-"+v).hidden&&document.visibilityState==="visible"){try{document.startViewTransition(go);setTimeout(()=>{if($("v-"+v).hidden)go()},400);return}catch(e){}}go()}
 function show0(v){views.forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tab").forEach(t=>t.dataset.v===v?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"));if(v==="preferiti")renderFav();if(v==="mappa")initMap();document.querySelector(".foot").hidden=v==="mappa";window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 
