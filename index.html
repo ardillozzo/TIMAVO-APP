@@ -366,6 +366,11 @@ dialog.sheet{position:fixed}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}.ic{transition:none}}
 </style>
 <style id="x-css">
+/* scorrimento foto fluido, una alla volta, anche dentro i caroselli della home */
+.strip{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scroll-behavior:smooth}
+.strip img{scroll-snap-stop:always}
+.evrow{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+@media(hover:hover){.card{transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}}
 /* ===== interazioni in stile Apple ===== */
 body{font-family:-apple-system,BlinkMacSystemFont,"Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 /* barre "vetro smerigliato" */
@@ -378,9 +383,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Instrument Sans",system-ui,sa
 .bar.compact{box-shadow:0 .5px 0 rgb(0 0 0/.18),0 8px 24px rgb(0 0 0/.08)}
 @media(min-width:861px){.bar.compact{padding-top:6px;padding-bottom:6px}.bar.compact .brand img{transform:scale(.86)}}
 /* tocco: leggera pressione come su iPhone */
-.btn,.tab,.card,.chip,.seg button,.mseg button,.mchip,.upd,.lngb,.evnav button,.refbig,.days button,.slots button,.ssave,.sitem .btn{transition:transform .25s cubic-bezier(.16,1,.3,1),background-color .2s,color .2s,box-shadow .25s}
+.btn,.tab,.chip,.seg button,.mseg button,.mchip,.upd,.lngb,.evnav button,.refbig,.days button,.slots button,.ssave,.sitem .btn{transition:transform .25s cubic-bezier(.16,1,.3,1),background-color .2s,color .2s,box-shadow .25s}
 .btn:active,.chip:active,.seg button:active,.mseg button:active,.mchip:active,.upd:active,.lngb:active,.evnav button:active,.days button:active,.slots button:active,.ssave:active{transform:scale(.95)}
-.card:active{transform:scale(.98)}
 .tab:active .ic{transform:scale(.9)}
 .tab[aria-current=page] .ic{animation:tabPop .45s cubic-bezier(.34,1.56,.64,1)}
 @keyframes tabPop{0%{transform:scale(.8)}100%{transform:scale(1)}}
@@ -457,7 +461,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 @keyframes shIn{from{opacity:0;transform:translateY(28px) scale(.985)}}
 @keyframes fade{from{opacity:0}}
 @keyframes cardIn{from{opacity:0;transform:translateY(12px)}}
-.strip:not(.big),.thumbs button,.mi .tn,.sgi .tn{background:linear-gradient(90deg,var(--yt),var(--card),var(--yt));background-size:200% 100%;animation:sk 1.4s infinite}
+.strip:not(.big):not(:has(img[src])),.thumbs button:not(:has(img[src])),.mi .tn:not(:has(img[src])),.sgi .tn:not(:has(img[src])){background:linear-gradient(90deg,var(--yt),var(--card),var(--yt));background-size:200% 100%;animation:sk 1.4s infinite}
 .strip img{opacity:0;transition:opacity .35s}.strip img[src]{opacity:1}
 .gal .strip.big{background:#1a1916}
 @media(prefers-reduced-motion:reduce){.strip:not(.big),.thumbs button,.mi .tn,.sgi .tn{animation:none}}
@@ -1523,7 +1527,6 @@ Promise.all([fetch("data.json").then(r=>r.json()),fetch("zone.json").then(r=>r.j
 /* blocca lo zoom della pagina con due dita (Safari ignora user-scalable=no); restano lo zoom della mappa e delle foto a tutto schermo */
 (function(){const ok=t=>t&&t.closest&&t.closest("#map,.lbT,.leaflet-container");
 ["gesturestart","gesturechange","gestureend"].forEach(ev=>document.addEventListener(ev,e=>{if(!ok(e.target))e.preventDefault()},{passive:false}));
-document.addEventListener("touchmove",e=>{if(e.touches.length>1&&!ok(e.target))e.preventDefault()},{passive:false});
 })();
 </script>
 <script>
