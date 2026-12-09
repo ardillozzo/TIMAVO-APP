@@ -400,9 +400,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Instrument Sans",system-ui,sa
 .evnav button{background:color-mix(in srgb,var(--ink) 8%,transparent);border:0;color:var(--ink);font-size:22px}
 .evnav button:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .evnav button:disabled{opacity:.35;cursor:default}
-.dots{display:flex;justify-content:center;gap:8px;margin:2px 0 6px;min-height:8px}
-.dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:color-mix(in srgb,var(--ink) 25%,transparent);cursor:pointer;transition:width .4s cubic-bezier(.16,1,.3,1),background-color .3s}
-.dots button[aria-current=true]{width:26px;background:var(--ink)}
+.cdots{display:flex;justify-content:center;gap:8px;margin:2px 0 6px;min-height:8px}
+.cdots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:color-mix(in srgb,var(--ink) 25%,transparent);cursor:pointer;transition:width .4s cubic-bezier(.16,1,.3,1),background-color .3s}
+.cdots button[aria-current=true]{width:26px;background:var(--ink)}
 /* scheda immobile come i fogli di iOS */
 .grab{display:none}
 @media(max-width:860px){
@@ -1565,7 +1565,7 @@ if(io){tag(document);mo.observe(document.querySelector(".shell")||document.body,
  const sIn=$("sIn");if(sIn){new MutationObserver(()=>requestAnimationFrame(()=>sheetTag())).observe(sIn,{childList:true})}}
 function sheetTag(){if(!io)return;const box=$("sIn");box.querySelectorAll(".kv>div,.mutuo,.side>*").forEach((el,i)=>{if(el.dataset.rv)return;el.dataset.rv=1;const r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.style.setProperty("--d",(i%2*.06)+"s");el.classList.add("rv");io.observe(el)})}
 /* caroselli con puntini, come su apple.com */
-function dots(rowId,prev,next){const row=$(rowId);if(!row)return;const d=document.createElement("div");d.className="dots";d.setAttribute("role","tablist");row.after(d);
+function dots(rowId,prev,next){const row=$(rowId);if(!row)return;const d=document.createElement("div");d.className="cdots";d.setAttribute("role","tablist");row.after(d);
  const pages=()=>Math.min(8,Math.max(1,Math.round(row.scrollWidth/row.clientWidth)));
  function draw(){const n=pages(),cur=Math.min(n-1,Math.round(row.scrollLeft/(row.scrollWidth-row.clientWidth||1)*(n-1)));if(d.children.length!==n)d.innerHTML=n>1?Array.from({length:n},(_,i)=>`<button type="button" aria-label="${i+1} / ${n}" data-pg="${i}"></button>`).join(""):"";
   [...d.children].forEach((b,i)=>b.setAttribute("aria-current",i===cur));const p=$(prev),x=$(next);if(p)p.disabled=row.scrollLeft<8;if(x)x.disabled=row.scrollLeft>row.scrollWidth-row.clientWidth-8}
