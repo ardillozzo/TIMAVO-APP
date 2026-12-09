@@ -366,6 +366,11 @@ dialog.sheet{position:fixed}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}.ic{transition:none}}
 </style>
 <style id="x-css">
+/* mappa: occupa esattamente lo schermo sotto la barra, la pagina non scorre e la mappa non passa sopra la barra */
+.mwrap{isolation:isolate;z-index:0;height:calc(100dvh - var(--barh,72px));min-height:360px}
+.bar{z-index:60}
+html:has(#v-mappa:not([hidden])),html:has(#v-mappa:not([hidden])) body{overflow:hidden;overscroll-behavior:none}
+@media(max-width:860px){.mwrap{height:calc(100dvh - var(--barh,128px) - var(--railh,76px))}}
 /* scorrimento foto fluido, una alla volta, anche dentro i caroselli della home */
 .strip{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scroll-behavior:smooth}
 .strip img{scroll-snap-stop:always}
@@ -1552,6 +1557,12 @@ addEventListener("resize",fit);setInterval(fit,3000);fit()})();
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,$=id=>document.getElementById(id);
 /* barra superiore compatta quando scorri */
 const bar=document.querySelector(".bar");let tk=false;
+/* misura barra in alto e barra in basso, per dare alla mappa l'altezza giusta */
+const railEl=document.querySelector(".rail");
+function measure(){const R=document.documentElement.style,b0=R.getPropertyValue("--barh")+R.getPropertyValue("--railh");if(bar)R.setProperty("--barh",Math.round(bar.getBoundingClientRect().height)+"px");if(railEl&&innerWidth<=860)R.setProperty("--railh",Math.round(railEl.getBoundingClientRect().height)+"px");if(b0&&b0!==R.getPropertyValue("--barh")+R.getPropertyValue("--railh"))dispatchEvent(new Event("resize"))}
+if(window.ResizeObserver){const ro=new ResizeObserver(measure);if(bar)ro.observe(bar);if(railEl)ro.observe(railEl)}addEventListener("resize",measure);
+addEventListener("hashchange",()=>{if(location.hash==="#mappa"){scrollTo(0,0);requestAnimationFrame(measure)}});
+measure();
 function onScroll(){tk=false;const y=scrollY;if(bar)bar.classList.toggle("compact",y>24);
   const h=document.querySelector("#v-immobili:not([hidden]) .hhero");if(h&&!RM){const r=h.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height||1)));h.style.setProperty("--hp",p.toFixed(3))}}
 addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
