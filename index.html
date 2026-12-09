@@ -2,7 +2,7 @@
 <html lang="it" data-build="20261202141506">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Immobiliare Timavo</title>
 <meta name="description" content="Immobili in vendita e in affitto a Reggio Emilia, Albinea e provincia. Valutazioni gratuite.">
 <meta name="theme-color" content="#fcc800">
@@ -366,6 +366,9 @@ dialog.sheet{position:fixed}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}.ic{transition:none}}
 </style>
 <style id="x-css">
+/* niente zoom involontario: niente doppio tocco, niente ingrandimento quando si tocca un campo */
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:860px){input,select,textarea{font-size:16px!important}}
 /* riferimento ben visibile */
 .refbig{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#fcc800;color:#17150f;border:0;border-radius:10px;padding:6px 12px;font:800 17px Archivo,sans-serif;font-stretch:108%;letter-spacing:.01em;cursor:pointer;font-variant-numeric:tabular-nums}
 .refbig:active{transform:scale(.97)}
@@ -1460,6 +1463,14 @@ Promise.all([fetch("data.json").then(r=>r.json()),fetch("zone.json").then(r=>r.j
 }
 </script>
 <script src="i18n.js"></script>
+<script>
+/* blocca lo zoom della pagina con due dita (Safari ignora user-scalable=no); restano lo zoom della mappa e delle foto a tutto schermo */
+(function(){const ok=t=>t&&t.closest&&t.closest("#map,.lbT,.leaflet-container");
+["gesturestart","gesturechange","gestureend"].forEach(ev=>document.addEventListener(ev,e=>{if(!ok(e.target))e.preventDefault()},{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1&&!ok(e.target))e.preventDefault()},{passive:false});
+let last=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-last<320&&!ok(e.target)&&!e.target.closest("input,textarea,select,button,a,label"))e.preventDefault();last=n},{passive:false});
+})();
+</script>
 <script>
 /* Badge "Powered by Netlify": se presente, alza il menu in basso sopra il badge */
 (function(){const R=document.documentElement;let ro;
