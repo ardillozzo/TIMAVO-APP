@@ -1322,9 +1322,12 @@ function renderSaved(){
 $("sList").onclick=e=>{const v=e.target.closest("[data-ss]"),d=e.target.closest("[data-ssdel]");
   if(d){SS=SS.filter(x=>x.id!==d.dataset.ssdel);saveSS();renderSaved();render();return}
   if(v){const x=SS.find(k=>k.id===v.dataset.ss);if(!x)return;const c=x.crit;
-    Object.assign(st,{o:c.o||"",c:c.c||"",com:c.com||"",tipo:c.tipo||"",min:c.min||"",max:c.max||"",cam:c.cam||"",g:!!c.g,q:c.q||""});
-    $("fCat").value=st.c;$("fCom").value=st.com;$("fTipo").value=st.tipo;$("fCam").value=st.cam;$("fGia").checked=st.g;$("fMin").value=fmt(st.min);$("fMax").value=fmt(st.max);$("q").value=st.q;
-    x.seen=D.filter(o=>critMatch(c,o)).map(o=>o.p);saveSS();location.hash="immobili";setO(st.o);setTimeout(()=>$("count").scrollIntoView({behavior:"smooth",block:"start"}),80)}};
+    x.seen=D.filter(o=>critMatch(c,o)).map(o=>o.p);saveSS();applyCrit(c)}};
+function applyCrit(c){Object.assign(st,{o:c.o||"",c:c.c||"",com:c.com||"",tipo:c.tipo||"",min:c.min||"",max:c.max||"",cam:c.cam||"",g:!!c.g,q:c.q||""});
+  $("fCat").value=st.c;$("fCom").value=st.com;$("fTipo").value=st.tipo;$("fCam").value=st.cam;$("fGia").checked=st.g;$("fMin").value=fmt(st.min);$("fMax").value=fmt(st.max);$("q").value=st.q;
+  location.hash="immobili";setO(st.o);setTimeout(()=>$("count").scrollIntoView({behavior:"smooth",block:"start"}),80)}
+/* funzioni messe a disposizione dell'assistente Timmy (timmy.js) */
+window.TMV={get D(){return D},openD,applyCrit,saveSearch,load,toast,critNow};
 let newShown=false;
 function checkNew(){if(newShown||!SS.length)return;const n=new Set(SS.flatMap(x=>ssNew(x).map(o=>o.p))).size;if(!n)return;newShown=true;
   const b=document.createElement("div");b.className="newbar";b.setAttribute("role","status");b.innerHTML=`<span>${n===1?"1 nuovo immobile":n+" nuovi immobili"} per le tue ricerche</span><a href="#preferiti">Vedi</a><button type="button" aria-label="Chiudi">✕</button>`;
@@ -1536,6 +1539,7 @@ Promise.all([fetch("data.json").then(r=>r.json()),fetch("zone.json").then(r=>r.j
 }
 </script>
 <script src="feste.js"></script>
+<script src="timmy.js" defer></script>
 <script src="i18n.js"></script>
 <script>
 /* blocca lo zoom della pagina con due dita (Safari ignora user-scalable=no); restano lo zoom della mappa e delle foto a tutto schermo */
