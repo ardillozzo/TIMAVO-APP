@@ -127,7 +127,7 @@ css.textContent = `
 .festa .ft{padding:18px 56px 18px 0}
 .festa h2{font:800 clamp(28px,4.4vw,44px)/1.05 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
 .festa p{margin:0;font-size:16.5px;line-height:1.5;max-width:36em;opacity:.92}
-.festa .sig{margin-top:12px;font-weight:700;font-size:14px;opacity:.85}
+.festa .sig{margin-top:14px;display:inline-block;background:#fcc800;border-radius:10px;padding:6px 10px;line-height:0}.festa .sig img{height:30px;width:auto}
 .festa .fx{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgb(255 255 255/.18);color:inherit;font-size:16px;cursor:pointer;backdrop-filter:blur(6px)}
 .festa.natale{--fbg:#0d1a30;--fink:#f6f1e4}.festa.capodanno{--fbg:#0e1424;--fink:#f6f1e4}
 .festa.pasqua{--fbg:#eaf6ee;--fink:#17311d}.festa.ferragosto{--fbg:#e6f5fc;--fink:#0f2e42}
@@ -172,8 +172,8 @@ css.textContent = `
  background:linear-gradient(100deg,#fcc800 20%,#fff6c9 40%,#fcc800 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .fintro h1 span.sp{width:.28em}
 @keyframes fiL{to{opacity:1;transform:none;background-position:-60% 0}}
-.fintro p{margin:0;font-size:17px;opacity:0;animation:fiPop .8s ease 1.4s forwards;display:flex;align-items:center;gap:8px}
-.fintro p img{height:26px;width:auto}
+.fintro p{margin:0;font-size:18px;font-weight:600;opacity:0;animation:fiPop .8s ease 1.4s forwards;display:flex;align-items:center;gap:8px}
+.fintro p img{height:40px;width:auto;display:block}.fintro .lb{display:inline-block;background:#fcc800;border-radius:12px;padding:8px 14px;box-shadow:0 6px 20px rgb(0 0 0/.35)}
 .fintro small{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:13px;opacity:0;animation:fiPop .6s ease 2s forwards}
 .fintro i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #fcc800;opacity:0;animation:spk 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * .23s)}
 @keyframes spk{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
@@ -189,7 +189,7 @@ if (hero && !dismissed) {
   const t = TXT[S];
   const card = document.createElement("section");
   card.className = "festa " + S; card.setAttribute("aria-label", t.t);
-  card.innerHTML = `<div class="fart">${ART[S]}${timmyHTML()}</div><div class="ft"><h2>${t.t}</h2><p>${t.p}</p><div class="sig" data-noi18n>Immobiliare Timavo</div><div class="ftap">Tocca Timmy ✨</div></div><button class="fx" type="button" aria-label="Chiudi gli auguri">✕</button>`;
+  card.innerHTML = `<div class="fart">${ART[S]}${timmyHTML()}</div><div class="ft"><h2>${t.t}</h2><p>${t.p}</p><div class="sig" data-noi18n><img src="site/logo.svg" alt="Immobiliare Timavo"></div><div class="ftap">Tocca Timmy ✨</div></div><button class="fx" type="button" aria-label="Chiudi gli auguri">✕</button>`;
   hero.before(card);
   card.querySelector(".fx").onclick = () => { card.remove(); try { localStorage.setItem(KEY, "x"); } catch (e) {} };
   const svg = card.querySelector(".fart svg"), tim = card.querySelector(".timmy");
@@ -230,7 +230,7 @@ if ((S === "natale" || S === "capodanno") && !RM && !introSeen && !/^#[ip]-/.tes
   const skip = lang === "en" ? "Tap to enter" : lang === "de" ? "Tippen zum Fortfahren" : "Tocca per entrare";
   const o = document.createElement("div"); o.className = "fintro" + (S === "capodanno" ? " cap" : ""); o.setAttribute("role", "dialog"); o.setAttribute("aria-label", w); o.dataset.noi18n = "";
   o.innerHTML = Array.from({ length: 18 }, (_, i) => `<i style="--i:${i};left:${(Math.random() * 96 + 2).toFixed(1)}%;top:${(Math.random() * 90 + 4).toFixed(1)}%"></i>`).join("") +
-    `<div class="fin">${timmyHTML()}<h1>${[...w].map((ch, i) => ch === " " ? '<span class="sp"> </span>' : `<span style="--i:${i}">${ch}</span>`).join("")}</h1><p>${sub} <img src="site/logo.svg" alt="Immobiliare Timavo"></p></div><small>${skip}</small>`;
+    `<div class="fin">${timmyHTML()}<h1>${[...w].map((ch, i) => ch === " " ? '<span class="sp"> </span>' : `<span style="--i:${i}">${ch}</span>`).join("")}</h1><p>${sub} <span class="lb"><img src="site/logo.svg" alt="Immobiliare Timavo"></span></p></div><small>${skip}</small>`;
   document.body.appendChild(o);
   try { localStorage.setItem(IKEY, "1"); } catch (e) {}
   const end = () => { if (o.classList.contains("out")) return; o.classList.add("out"); setTimeout(() => o.remove(), 800); };
