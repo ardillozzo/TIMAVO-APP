@@ -19,8 +19,8 @@ const TX = {
     peek: "Ciao! Posso aiutarti a trovare casa?",
     chips: ["🔎 Cerco casa", "🏷️ Voglio vendere", "📅 Prenota una visita", "🕘 Orari e sedi", "📞 Parla con un agente"],
     askSearch: "Perfetto! Dimmi <b>dove</b>, <b>che tipo di casa</b> e il <b>budget</b>. Per esempio: <i>«villa a Reggio Emilia con giardino fino a 500 mila»</i> o <i>«appartamento in affitto»</i>.",
-    found: (n, d) => `Ho trovato <b>${n}</b> ${n === 1 ? "immobile" : "immobili"}${d ? " " + d : ""}.` + (n > 5 ? " Ecco i primi:" : ""),
-    none: d => `Non ho trovato immobili${d ? " " + d : ""}. 😕`,
+    found: (n, d) => `Ho trovato <b>${n}</b> ${n === 1 ? "immobile" : "immobili"}${d ? ": <i>" + d + "</i>" : ""}.` + (n > 5 ? " Ecco i primi:" : ""),
+    none: d => `Non ho trovato immobili${d ? ": <i>" + d + "</i>" : ""}. 😕`,
     near: "Ecco quelli che ci vanno più vicino:",
     noneAll: "Al momento non ne abbiamo. Lasciaci una richiesta: ti avvisiamo noi appena arriva quello giusto!",
     seeAll: "📋 Vedi tutti nell'elenco", save: "🔔 Avvisami dei nuovi", saved: "Fatto! Ti avviso io quando arriva un immobile così. Trovi la ricerca in <b>Preferiti</b>.",
@@ -110,6 +110,7 @@ html:has(#v-mappa:not([hidden])) .tmy-fab,html:has(#v-mappa:not([hidden])) .tmy-
 .tmy-h .sp{flex:1}
 .tmy-h button{width:40px;height:40px;border-radius:50%;border:0;background:rgb(0 0 0/.08);color:#17150f;cursor:pointer;font-size:16px;display:grid;place-items:center}
 .tmy-b{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;scroll-behavior:smooth}
+.tmy-b>*{flex-shrink:0}
 .tmy-m{display:flex;gap:8px;align-items:flex-end;max-width:92%;animation:tmyMsg .35s cubic-bezier(.16,1,.3,1)}
 @keyframes tmyMsg{from{opacity:0;transform:translateY(8px)}}
 .tmy-m .av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#fcc800;flex:none}.tmy-m .av img{width:100%;height:135%;object-fit:cover;object-position:50% 2%}
@@ -163,7 +164,8 @@ function cards(list) {
 let typingEl = null;
 function typing(on) { if (on) { typingEl = document.createElement("div"); typingEl.className = "tmy-m"; typingEl.innerHTML = `<div class="av">${AV}</div><div class="bb tmy-typ" aria-label="${T().typing}"><i></i><i></i><i></i></div>`; B.appendChild(typingEl); scrollEnd(); } else if (typingEl) { typingEl.remove(); typingEl = null; } }
 const wait = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
-async function bot(fn) { typing(true); await wait(550 + Math.random() * 400); typing(false); fn(); }
+let Q = Promise.resolve();
+function bot(fn) { Q = Q.then(async () => { typing(true); await wait(550 + Math.random() * 400); typing(false); fn(); }); return Q; }
 
 /* ---------- capire la richiesta ---------- */
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, " ");
@@ -216,7 +218,7 @@ function parse(text) {
 function describe(f) {
   const t = T(), p = [];
   if (f.tp) p.push(f.tp.w); if (f.o) p.push(f.o === "A" ? t.rent : t.sale);
-  if (f.com) p.push((LANG() === "it" ? "a " : LANG() === "de" ? "in " : "in ") + f.com + (f.zona ? " (" + f.zona + ")" : "")); else if (f.zona) p.push("zona " + f.zona);
+  if (f.com) p.push((LANG() === "it" ? (/^[aeiou]/i.test(f.com) ? "ad " : "a ") : "in ") + f.com + (f.zona ? " (" + f.zona + ")" : "")); else if (f.zona) p.push("zona " + f.zona);
   if (f.cam) p.push(LANG() === "it" ? `con almeno ${f.cam} ${f.cam === 1 ? "camera" : "camere"}` : LANG() === "de" ? `mit mind. ${f.cam} Schlafzimmer` : `with ${f.cam}+ bedrooms`);
   if (f.g) p.push(LANG() === "it" ? "con giardino" : LANG() === "de" ? "mit Garten" : "with garden");
   if (f.mq) p.push(LANG() === "it" ? `da ${f.mq} m²` : `${f.mq}+ m²`);
