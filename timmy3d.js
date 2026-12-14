@@ -41,7 +41,7 @@ function build(THREE, hat) {
   // occhi
   const eyes = new THREE.Group(); body.add(eyes);
   const mkEye = x => {
-    const e = new THREE.Group(); e.position.set(x, .6, .33);
+    const e = new THREE.Group(); e.position.set(x, .62, .38);
     const ball = new THREE.Mesh(new THREE.SphereGeometry(.16, 24, 16), W); ball.scale.set(1, 1.18, .5); e.add(ball);
     const pup = new THREE.Mesh(new THREE.SphereGeometry(.085, 20, 14), K); pup.scale.set(1, 1.2, .5); pup.position.set(x > 0 ? .02 : .02, -.01, .06); e.add(pup);
     const hl = new THREE.Mesh(new THREE.SphereGeometry(.026, 10, 8), W); hl.position.set(.04, .05, .1); e.add(hl);
@@ -50,9 +50,9 @@ function build(THREE, hat) {
   };
   const eL = mkEye(-.24), eR = mkEye(.24);
   // naso a "c" e sorriso
-  const nose = new THREE.Mesh(new THREE.TorusGeometry(.045, .013, 6, 16, Math.PI * 1.4), K); nose.position.set(-.01, .41, .34); nose.rotation.z = Math.PI * .3; body.add(nose);
-  const smile = new THREE.Mesh(new THREE.TorusGeometry(.27, .02, 8, 32, Math.PI * .72), K); smile.position.set(0, .5, .335); smile.rotation.z = Math.PI + Math.PI * .14; body.add(smile);
-  const dimL = new THREE.Mesh(new THREE.TorusGeometry(.03, .01, 6, 12, Math.PI), K); dimL.position.set(-.27, .33, .335); dimL.rotation.z = -.4; body.add(dimL);
+  const nose = new THREE.Mesh(new THREE.TorusGeometry(.045, .013, 6, 16, Math.PI * 1.4), K); nose.position.set(-.01, .43, .365); nose.rotation.z = Math.PI * .3; body.add(nose);
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(.27, .02, 8, 32, Math.PI * .72), K); smile.position.set(0, .5, .362); smile.rotation.z = Math.PI + Math.PI * .14; body.add(smile);
+  const dimL = new THREE.Mesh(new THREE.TorusGeometry(.03, .01, 6, 12, Math.PI), K); dimL.position.set(-.27, .33, .362); dimL.rotation.z = -.4; body.add(dimL);
   // braccia
   const arm = (side) => {
     const sh = new THREE.Group(); sh.position.set(side * .42, -.12, 0); body.add(sh);
