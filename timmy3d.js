@@ -115,7 +115,7 @@ function mount(host, opts) {
     const cv = renderer.domElement; cv.style.cssText = "display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab"; cv.setAttribute("aria-label", "Timmy in 3D: trascina per girarlo"); cv.setAttribute("role", "img");
     host.innerHTML = ""; host.appendChild(cv);
     const scene = new THREE.Scene();
-    const cam = new THREE.PerspectiveCamera(30, W() / H(), .1, 50); cam.position.set(0, .25, 6.6); cam.lookAt(0, .1, 0);
+    const cam = new THREE.PerspectiveCamera(30, W() / H(), .1, 50); cam.position.set(0, .5, 7.7); cam.lookAt(0, .42, 0);
     scene.add(new THREE.HemisphereLight(0xfff6dd, 0x3a3226, .95));
     const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2.5, 4, 5); scene.add(key);
     const rim = new THREE.DirectionalLight(0xfff0b0, .7); rim.position.set(-3, 2, -4); scene.add(rim);
