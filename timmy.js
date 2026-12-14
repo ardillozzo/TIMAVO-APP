@@ -120,7 +120,7 @@ html:has(#v-mappa:not([hidden])) .tmy-fab,html:has(#v-mappa:not([hidden])) .tmy-
 .tmy-chips{display:flex;flex-wrap:wrap;gap:6px;padding-left:38px;animation:tmyMsg .4s}
 .tmy-chips button,.tmy-chips a{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:600 14px inherit;cursor:pointer;text-decoration:none;min-height:38px;display:inline-flex;align-items:center}
 .tmy-chips .pri{background:#fcc800;border-color:#fcc800;color:#17150f}
-.tmy-cards{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px 38px;scroll-snap-type:x mandatory;scrollbar-width:none;animation:tmyMsg .45s}
+.tmy-cards{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding:2px 2px 6px 38px;scroll-snap-type:x mandatory;scrollbar-width:none;animation:tmyMsg .45s}
 .tmy-cards::-webkit-scrollbar{display:none}
 .tmy-c{flex:0 0 190px;scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit}
 .tmy-c .im{height:110px;background:linear-gradient(90deg,var(--yt),var(--card),var(--yt));background-size:200% 100%;position:relative}
