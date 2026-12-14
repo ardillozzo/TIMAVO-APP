@@ -455,6 +455,7 @@ const FACTS = [
   [/^(\d+) (bagno|bagni)$/, m => [`${m[1]} ${pl(m[1], "bathroom", "bathrooms")}`, `${m[1]} ${pl(m[1], "Bad", "Bäder")}`]],
   [/^(\d+(?:,\d+)?) cam\.$/, m => [`${m[1]} bed.`, `${m[1]} Schlafz.`]]
 ];
+Object.assign(D, window.TMVfesteDict || {});
 const LOW = {}; Object.keys(D).forEach(k => { LOW[k.toLowerCase()] = D[k]; });
 let LANG = "it";
 const SKIP = ".desc,.leaflet-pane,.leaflet-control-attribution,script,style,[data-noi18n],.sgi em";

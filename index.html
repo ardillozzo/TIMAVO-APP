@@ -1535,6 +1535,7 @@ saveF();
 Promise.all([fetch("data.json").then(r=>r.json()),fetch("zone.json").then(r=>r.json()).catch(()=>({}))]).then(([j,z])=>{ZONE=z;D=j.map(prep);fillSelects();renderEv();$("nImm").textContent=D.length;render();route();liveSync()}).catch(()=>{$("grid").innerHTML='<div class="empty" style="grid-column:1/-1">Non è stato possibile caricare gli immobili. Riprova tra poco.</div>';route()});
 }
 </script>
+<script src="feste.js"></script>
 <script src="i18n.js"></script>
 <script>
 /* blocca lo zoom della pagina con due dita (Safari ignora user-scalable=no); restano lo zoom della mappa e delle foto a tutto schermo */
