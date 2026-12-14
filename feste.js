@@ -132,7 +132,7 @@ css.textContent = `
 .festa.natale{--fbg:#0d1a30;--fink:#f6f1e4}.festa.capodanno{--fbg:#0e1424;--fink:#f6f1e4}
 .festa.pasqua{--fbg:#eaf6ee;--fink:#17311d}.festa.ferragosto{--fbg:#e6f5fc;--fink:#0f2e42}
 .festa.pasqua .fx,.festa.ferragosto .fx{background:rgb(0 0 0/.07)}
-@media(max-width:640px){.festa{grid-template-columns:1fr}.festa .fart>svg{height:190px;aspect-ratio:auto}.festa .ft{padding:4px 20px 20px}}
+@media(max-width:640px){.festa .timmy{right:15%;width:24%;bottom:3%}.festa .fx{top:8px;right:8px;width:36px;height:36px}.festa{grid-template-columns:1fr}.festa .fart>svg{height:190px;aspect-ratio:auto}.festa .ft{padding:4px 20px 20px}}
 /* lucine sotto la barra gialla */
 .garland{position:absolute;left:0;right:0;bottom:-9px;height:18px;pointer-events:none;overflow:hidden;z-index:2}
 .garland svg{display:block;width:100%;height:18px}
