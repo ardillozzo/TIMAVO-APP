@@ -109,6 +109,9 @@ html:has(#v-mappa:not([hidden])) .tmy-fab,html:has(#v-mappa:not([hidden])) .tmy-
 .tmy-h small::before{content:"";width:8px;height:8px;border-radius:50%;background:#2c9a63}
 .tmy-h .sp{flex:1}
 .tmy-h button{width:40px;height:40px;border-radius:50%;border:0;background:rgb(0 0 0/.08);color:#17150f;cursor:pointer;font-size:16px;display:grid;place-items:center}
+.tmy-stage{flex:none;height:170px;background:radial-gradient(70% 90% at 50% 60%,rgb(252 200 0/.28),transparent 70%);position:relative;cursor:grab}
+.tmy-stage .hint{position:absolute;right:10px;bottom:6px;font-size:11.5px;opacity:.55;pointer-events:none}
+@media(max-width:600px){.tmy-stage{height:150px}}
 .tmy-b{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;scroll-behavior:smooth}
 .tmy-b>*{flex-shrink:0}
 .tmy-m{display:flex;gap:8px;align-items:flex-end;max-width:92%;animation:tmyMsg .35s cubic-bezier(.16,1,.3,1)}
@@ -143,6 +146,7 @@ const fab = document.createElement("button"); fab.className = "tmy-fab"; fab.typ
 fab.innerHTML = AV + '<span class="dot"></span>'; fab.setAttribute("aria-label", T().open); fab.title = T().open;
 const box = document.createElement("section"); box.className = "tmy"; box.hidden = true; box.dataset.noi18n = ""; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Timmy");
 box.innerHTML = `<div class="tmy-h"><div class="tmy-av">${AV}</div><div><b>Timmy</b><small id="tmySub"></small></div><div class="sp"></div><button type="button" id="tmyRe" aria-label="">↺</button><button type="button" id="tmyX" aria-label="">✕</button></div>
+ <div class="tmy-stage" id="tmyStage"></div>
  <div class="tmy-b" id="tmyB" aria-live="polite"></div>
  <form class="tmy-f" id="tmyF"><input id="tmyI" autocomplete="off" enterkeyhint="send"><button type="submit" id="tmyS"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z" fill="currentColor"/></svg></button></form>`;
 document.body.append(fab, box);
@@ -165,7 +169,7 @@ let typingEl = null;
 function typing(on) { if (on) { typingEl = document.createElement("div"); typingEl.className = "tmy-m"; typingEl.innerHTML = `<div class="av">${AV}</div><div class="bb tmy-typ" aria-label="${T().typing}"><i></i><i></i><i></i></div>`; B.appendChild(typingEl); scrollEnd(); } else if (typingEl) { typingEl.remove(); typingEl = null; } }
 const wait = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
 let Q = Promise.resolve();
-function bot(fn) { Q = Q.then(async () => { typing(true); await wait(550 + Math.random() * 400); typing(false); fn(); }); return Q; }
+function bot(fn) { Q = Q.then(async () => { typing(true); await wait(550 + Math.random() * 400); typing(false); fn(); if (stage && stage.talk) stage.talk(); }); return Q; }
 
 /* ---------- capire la richiesta ---------- */
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, " ");
@@ -307,14 +311,20 @@ function answer(text) {
 }
 
 /* ---------- apertura, chiusura, primo saluto ---------- */
-let started = false;
+let started = false, stage = null, s3p = null;
+/* Timmy in 3D nella parte alta della chat: si carica solo all'apertura e si libera alla chiusura */
+function load3d() { if (window.Timmy3D) return Promise.resolve(); if (!s3p) s3p = new Promise((ok, ko) => { const sc = document.createElement("script"); sc.src = "timmy3d.js"; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); }); return s3p; }
+function mount3d() { if (stage) return; const host = $("tmyStage"); stage = { talk() {} };
+  load3d().then(() => { if (box.hidden) { stage = null; return; } stage = Timmy3D.mount(host, { hat: window.TMVfesta === "natale" || window.TMVfesta === "capodanno" ? window.TMVfesta : "" }); })
+    .catch(() => { host.innerHTML = '<img src="site/timmy.webp" alt="Timmy" style="height:100%;display:block;margin:auto">'; }); }
+function unmount3d() { if (stage && stage.dispose) stage.dispose(); stage = null; $("tmyStage").innerHTML = ""; }
 function open() {
-  box.hidden = false; fab.hidden = true; peek && peek.remove(); fab.querySelector(".dot")?.remove();
+  box.hidden = false; fab.hidden = true; mount3d(); peek && peek.remove(); fab.querySelector(".dot")?.remove();
   try { sessionStorage.setItem("tmy-seen", "1"); } catch (e) {}
   if (!started) { started = true; bot(() => { say(T().hi); mainChips(); }); }
   setTimeout(() => { if (matchMedia("(hover:hover)").matches) $("tmyI").focus(); }, 300);
 }
-function close() { box.hidden = true; fab.hidden = false; }
+function close() { box.hidden = true; fab.hidden = false; unmount3d(); }
 fab.addEventListener("click", open);
 $("tmyX").addEventListener("click", close);
 $("tmyRe").addEventListener("click", () => { B.innerHTML = ""; last = null; lastF = null; started = false; open(); });

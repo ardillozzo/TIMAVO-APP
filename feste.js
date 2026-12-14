@@ -26,6 +26,7 @@ function season(now) {
   return null;
 }
 const now = new Date(), S = season(now);
+window.TMVfesta = S;
 if (!S) return;
 const year = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
 const KEY = "tmv-festa-" + S + "-" + year;
