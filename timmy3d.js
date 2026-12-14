@@ -12,6 +12,8 @@ function webgl() { try { const c = document.createElement("canvas"); return !!(c
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function build(THREE, hat) {
+  // colori corretti (altrimenti risultano sbiaditi)
+  if (THREE.ColorManagement) { if ("legacyMode" in THREE.ColorManagement) THREE.ColorManagement.legacyMode = false; else THREE.ColorManagement.enabled = true; }
   const Y = new THREE.MeshStandardMaterial({ color: 0xf6c400, roughness: .42, metalness: .02 });
   const K = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: .55 });
   const W = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .5 });
@@ -49,7 +51,7 @@ function build(THREE, hat) {
   const eL = mkEye(-.24), eR = mkEye(.24);
   // naso a "c" e sorriso
   const nose = new THREE.Mesh(new THREE.TorusGeometry(.045, .013, 6, 16, Math.PI * 1.4), K); nose.position.set(-.01, .41, .34); nose.rotation.z = Math.PI * .3; body.add(nose);
-  const smile = new THREE.Mesh(new THREE.TorusGeometry(.24, .017, 8, 32, Math.PI * .72), K); smile.position.set(0, .46, .335); smile.rotation.z = Math.PI + Math.PI * .14; body.add(smile);
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(.27, .02, 8, 32, Math.PI * .72), K); smile.position.set(0, .5, .335); smile.rotation.z = Math.PI + Math.PI * .14; body.add(smile);
   const dimL = new THREE.Mesh(new THREE.TorusGeometry(.03, .01, 6, 12, Math.PI), K); dimL.position.set(-.27, .33, .335); dimL.rotation.z = -.4; body.add(dimL);
   // braccia
   const arm = (side) => {
@@ -66,7 +68,7 @@ function build(THREE, hat) {
   };
   const aL = arm(-1), aR = arm(1);
   // braccio sinistro alzato per salutare, il destro tiene le chiavi
-  aL.sh.rotation.z = -2.35; aL.elbow.rotation.z = .55;
+  aL.sh.rotation.z = -2.6; aL.elbow.rotation.z = .35;
   aR.sh.rotation.z = .22; aR.elbow.rotation.z = -.1;
   const key = new THREE.Group(); key.position.set(0, -.2, .02); aR.hand.add(key);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(.03, .008, 6, 14), GOLD); ring.position.y = .02; key.add(ring);
@@ -109,11 +111,11 @@ function mount(host, opts) {
     const W = () => host.clientWidth || 300, H = () => host.clientHeight || 200;
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
     renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.setSize(W(), H());
-    renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
     const cv = renderer.domElement; cv.style.cssText = "display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab"; cv.setAttribute("aria-label", "Timmy in 3D: trascina per girarlo"); cv.setAttribute("role", "img");
     host.innerHTML = ""; host.appendChild(cv);
     const scene = new THREE.Scene();
-    const cam = new THREE.PerspectiveCamera(30, W() / H(), .1, 50); cam.position.set(0, .2, 8.4); cam.lookAt(0, .05, 0);
+    const cam = new THREE.PerspectiveCamera(30, W() / H(), .1, 50); cam.position.set(0, .25, 6.6); cam.lookAt(0, .1, 0);
     scene.add(new THREE.HemisphereLight(0xfff6dd, 0x3a3226, .95));
     const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2.5, 4, 5); scene.add(key);
     const rim = new THREE.DirectionalLight(0xfff0b0, .7); rim.position.set(-3, 2, -4); scene.add(rim);
@@ -141,7 +143,7 @@ function mount(host, opts) {
       T.shadow.scale.setScalar(1 - jump * .3);
       // saluto con la mano
       const wv = Math.max(0, 1 - (t - waveT) / 3.2), base = RM ? 0 : Math.sin(t * 6) * .25 * (.25 + wv);
-      T.aL.sh.rotation.z = -2.35 + base * .4; T.aL.elbow.rotation.z = .55 + base;
+      T.aL.sh.rotation.z = -2.6 + base * .35; T.aL.elbow.rotation.z = .35 + base;
       T.aR.sh.rotation.z = .22 + (RM ? 0 : Math.sin(t * 2.2 + .5) * .04);
       // occhi: sguardo e battito di ciglia
       const blink = t > blinkAt ? Math.max(.08, Math.abs(Math.cos((t - blinkAt) / .18 * Math.PI / 2))) : 1;

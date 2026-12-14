@@ -109,9 +109,9 @@ html:has(#v-mappa:not([hidden])) .tmy-fab,html:has(#v-mappa:not([hidden])) .tmy-
 .tmy-h small::before{content:"";width:8px;height:8px;border-radius:50%;background:#2c9a63}
 .tmy-h .sp{flex:1}
 .tmy-h button{width:40px;height:40px;border-radius:50%;border:0;background:rgb(0 0 0/.08);color:#17150f;cursor:pointer;font-size:16px;display:grid;place-items:center}
-.tmy-stage{flex:none;height:170px;background:radial-gradient(70% 90% at 50% 60%,rgb(252 200 0/.28),transparent 70%);position:relative;cursor:grab}
+.tmy-stage{flex:none;height:200px;background:radial-gradient(70% 90% at 50% 60%,rgb(252 200 0/.28),transparent 70%);position:relative;cursor:grab}
 .tmy-stage .hint{position:absolute;right:10px;bottom:6px;font-size:11.5px;opacity:.55;pointer-events:none}
-@media(max-width:600px){.tmy-stage{height:150px}}
+@media(max-width:600px){.tmy-stage{height:180px}}
 .tmy-b{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;scroll-behavior:smooth}
 .tmy-b>*{flex-shrink:0}
 .tmy-m{display:flex;gap:8px;align-items:flex-end;max-width:92%;animation:tmyMsg .35s cubic-bezier(.16,1,.3,1)}
