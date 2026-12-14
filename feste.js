@@ -64,7 +64,7 @@ const house = (roof, win) => `
     <circle cx="166" cy="188" r="2" fill="#fcc800"/>
   </g>`;
 const ART = {
-  natale: `<svg viewBox="0 0 320 220" aria-hidden="true">
+  natale: `<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><radialGradient id="fgN" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#25416b"/><stop offset="1" stop-color="#0d1a30"/></radialGradient>
     <radialGradient id="fgW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#fcc800"/></radialGradient></defs>
     <rect width="320" height="220" fill="url(#fgN)"/>
@@ -79,7 +79,7 @@ const ART = {
     <circle cx="160" cy="160" r="0" fill="none"/>
     <g transform="translate(160 186)"><circle r="9" fill="none" stroke="#1f6b45" stroke-width="5"/><circle cx="0" cy="-9" r="2.4" fill="#e2453b"/></g>
   </svg>`,
-  capodanno: `<svg viewBox="0 0 320 220" aria-hidden="true">
+  capodanno: `<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="320" height="220" fill="#0e1424"/>
     ${[[70,60,"#fcc800"],[240,50,"#f6f1e4"],[160,34,"#e2453b"],[290,110,"#fcc800"]].map(([x,y,c],k)=>`<g class="fw" style="--i:${k}" transform="translate(${x} ${y})">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${(Math.cos(a)*6).toFixed(1)}" y1="${(Math.sin(a)*6).toFixed(1)}" x2="${(Math.cos(a)*24).toFixed(1)}" y2="${(Math.sin(a)*24).toFixed(1)}" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`}).join("")}<circle r="3" fill="${c}"/></g>`).join("")}
     <path d="M0 200 Q160 186 320 200 V220 H0Z" fill="#1b2236"/>
@@ -87,14 +87,14 @@ const ART = {
     <g transform="translate(36 150)"><path d="M0 0 h16 l-3 40 h-10z" fill="#e8dcc0"/><path d="M3 4 h10" stroke="#fcc800" stroke-width="3"/><path d="M8 -2 q4 -14 14 -18" stroke="#f6f1e4" stroke-width="1.6" fill="none"/></g>
     <g transform="translate(262 150) rotate(12)"><path d="M0 0 h14 l-3 40 h-8z" fill="#e8dcc0"/><path d="M2 4 h10" stroke="#fcc800" stroke-width="3"/></g>
   </svg>`,
-  pasqua: `<svg viewBox="0 0 320 220" aria-hidden="true">
+  pasqua: `<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="320" height="220" fill="#dff0f7"/>
     <circle cx="268" cy="46" r="22" fill="#fcc800"/>
     <path d="M0 184 Q90 160 180 180 T320 172 V220 H0Z" fill="#9fd4a0"/><path d="M0 200 Q120 186 320 198 V220 H0Z" fill="#7cc07f"/>
     ${house(`<path d="M84 124 L160 66 L236 124 Z" fill="#c2563f"/>`, "#fff3c4")}
     ${[[40,188,"#f2a7c3"],[66,196,"#fcc800"],[262,192,"#9cc7f2"],[288,186,"#c8a8f0"]].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><ellipse rx="11" ry="14" fill="${c}"/><path d="M-10 -2 q5 4 10 0 t10 0" stroke="#fff" stroke-width="2.2" fill="none"/><circle cx="-3" cy="6" r="1.8" fill="#fff"/><circle cx="4" cy="6" r="1.8" fill="#fff"/></g>`).join("")}
   </svg>`,
-  ferragosto: `<svg viewBox="0 0 320 220" aria-hidden="true">
+  ferragosto: `<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><linearGradient id="fgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8f0"/><stop offset="1" stop-color="#cfeefc"/></linearGradient></defs>
     <rect width="320" height="220" fill="url(#fgS)"/>
     <circle cx="70" cy="52" r="24" fill="#fcc800"/>
@@ -118,7 +118,7 @@ css.textContent = `
 .festa.natale{--fbg:#0d1a30;--fink:#f6f1e4}.festa.capodanno{--fbg:#0e1424;--fink:#f6f1e4}
 .festa.pasqua{--fbg:#eaf6ee;--fink:#17311d}.festa.ferragosto{--fbg:#e6f5fc;--fink:#0f2e42}
 .festa.pasqua .fx,.festa.ferragosto .fx{background:rgb(0 0 0/.07)}
-@media(max-width:640px){.festa{grid-template-columns:1fr}.festa svg{max-height:200px;aspect-ratio:auto}.festa .ft{padding:4px 20px 20px}}
+@media(max-width:640px){.festa{grid-template-columns:1fr}.festa svg{height:190px;aspect-ratio:auto}.festa .ft{padding:4px 20px 20px}}
 /* lucine sotto la barra gialla */
 .garland{position:absolute;left:0;right:0;bottom:-9px;height:18px;pointer-events:none;overflow:hidden;z-index:2}
 .garland svg{display:block;width:100%;height:18px}
